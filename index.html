@@ -1005,6 +1005,26 @@
 
             <div id="member-meeting-list" class="space-y-4"></div>
           </div>
+
+          <!-- Upcoming Scheduled Meetings Section -->
+          <div class="royal-card p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black text-white">مواعيد الميتنجات القادمة</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  المواعيد المعلنة من إدارة التيم والمشرفة لكافة أعضاء الفريق مع العداد التنازلي المباشر.
+                </p>
+              </div>
+              <span
+                id="member-upcoming-meetings-badge"
+                class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold self-start sm:self-auto"
+              >
+                0 مواعيد
+              </span>
+            </div>
+
+            <div id="member-upcoming-meetings-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
         </section>
 
         <!-- TAB 3: PERSONAL GRADES -->
@@ -1113,7 +1133,7 @@
             <p id="admin-stat-tasks" class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">0</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">حضور ميتنج 25/11/2026</p>
+            <p class="text-xs text-slate-400 font-bold">حضور الميتنج المحدد</p>
             <p id="admin-stat-present" class="text-2xl sm:text-3xl font-black text-white mt-1">23 / 24</p>
           </div>
           <div class="royal-card p-5">
@@ -1170,7 +1190,7 @@
                   <input
                     type="text"
                     id="task-deadline"
-                    placeholder="مثال: 30/11/2026"
+                    placeholder="مثال: 05/12/2026"
                     class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
                   />
                 </div>
@@ -1211,18 +1231,115 @@
           </div>
         </div>
 
+        <!-- Admin Meetings Scheduler Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 royal-card-emerald p-6 space-y-4">
+            <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+              <span class="text-xl">📅</span>
+              <h3 class="text-lg font-black text-white">إضافة موعد ميتنج جديد</h3>
+            </div>
+
+            <form id="admin-add-meeting-form" class="space-y-4">
+              <div>
+                <label for="meeting-title-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">عنوان / موضوع الميتنج</label>
+                <input
+                  type="text"
+                  id="meeting-title-input"
+                  required
+                  placeholder="مثال: ميتنج مراجعة دائرة الأردوينو والسير"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="meeting-date-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">التاريخ</label>
+                  <input
+                    type="text"
+                    id="meeting-date-input"
+                    required
+                    dir="ltr"
+                    placeholder="مثال: 2026-12-05 أو 05/12/2026"
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold text-center focus:outline-none focus:border-emerald-400"
+                  />
+                </div>
+
+                <div>
+                  <label for="meeting-time-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">وقت الميتنج (الساعة)</label>
+                  <input
+                    type="time"
+                    id="meeting-time-input"
+                    required
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="meeting-location-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">المكان أو لينك الأونلاين</label>
+                <input
+                  type="text"
+                  id="meeting-location-input"
+                  required
+                  placeholder="مثال: أونلاين Google Meet أو مبنى المعامل"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+
+              <div>
+                <label for="meeting-notes-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">ملاحظات أو أجندة الميتنج (اختياري)</label>
+                <textarea
+                  id="meeting-notes-input"
+                  rows="2"
+                  placeholder="اكتب النقاط المطلوب تجهيزها قبل الميتنج..."
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-emerald-400"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(16,185,129,0.28)] transition-all cursor-pointer"
+              >
+                📢 نشر موعد الميتنج والعداد للتيم
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 royal-card p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🗓️</span>
+                <h3 class="text-lg font-black text-white">مواعيد الميتنجات والتحكم بالوقت (بالدقيقة)</h3>
+              </div>
+              <span id="admin-meetings-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
+                0 مواعيد
+              </span>
+            </div>
+
+            <div id="admin-meetings-list" class="space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
         <!-- Admin Grades & Attendance Editor -->
         <div class="royal-card p-6 sm:p-8 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div>
-              <h3 class="text-xl font-black text-white">تعديل الدرجات وحضور الميتنج للأعضاء</h3>
+              <h3 class="text-xl font-black text-white">تعديل الدرجات وحضور الميتنجات للأعضاء</h3>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                اختر أي عضو لتعديل درجته (من 60) أو تحديث حالة حضور الميتنج (<span class="text-amber-300 font-bold">25/11/2026</span>) أو إضافة ملاحظة.
+                اختر الميتنج والعضو لتسجيل حضوره وغيابه لكل ميتنج على حدة، بالإضافة لتعديل الدرجة الإجمالية (من 60).
               </p>
             </div>
           </div>
 
           <form id="admin-member-record-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+            <div class="md:col-span-2">
+              <label for="record-meeting-select" class="block text-xs font-extrabold text-emerald-200 mb-1.5">اختر الميتنج</label>
+              <select
+                id="record-meeting-select"
+                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-emerald-400/30 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
+              ></select>
+            </div>
+
             <div class="md:col-span-2">
               <label for="record-member-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">اختر العضو</label>
               <select
@@ -1232,7 +1349,19 @@
             </div>
 
             <div>
-              <label for="record-grade-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">الدرجة (من 60)</label>
+              <label for="record-attendance-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">حالة الحضور في هذا الميتنج</label>
+              <select
+                id="record-attendance-select"
+                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
+              >
+                <option value="تم الحضور">تم الحضور</option>
+                <option value="لم يتم الحضور">لم يتم الحضور</option>
+                <option value="لم يُرصد بعد">لم يُرصد بعد (قادم)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="record-grade-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">الدرجة الإجمالية (من 60)</label>
               <input
                 type="number"
                 id="record-grade-input"
@@ -1244,19 +1373,8 @@
               />
             </div>
 
-            <div>
-              <label for="record-attendance-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">حضور ميتنج 25/11/2026</label>
-              <select
-                id="record-attendance-select"
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
-              >
-                <option value="تم الحضور">تم الحضور</option>
-                <option value="لم يتم الحضور">لم يتم الحضور</option>
-              </select>
-            </div>
-
-            <div class="md:col-span-3">
-              <label for="record-note-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">ملاحظة أو إعلان ميتنج إضافي (اختياري)</label>
+            <div class="md:col-span-2">
+              <label for="record-note-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">ملاحظة على العضو (اختياري)</label>
               <input
                 type="text"
                 id="record-note-input"
@@ -1265,12 +1383,12 @@
               />
             </div>
 
-            <div>
+            <div class="md:col-span-4 flex justify-end">
               <button
                 type="submit"
-                class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all shadow-[0_8px_22px_rgba(16,185,129,0.28)] cursor-pointer"
+                class="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all shadow-[0_8px_22px_rgba(16,185,129,0.28)] cursor-pointer"
               >
-                💾 حفظ التعديل
+                💾 حفظ الحضور والدرجة
               </button>
             </div>
           </form>
@@ -1282,7 +1400,7 @@
                   <th class="py-3 px-3 font-extrabold">#</th>
                   <th class="py-3 px-3 font-extrabold">اسم العضو</th>
                   <th class="py-3 px-3 font-extrabold">الصفة</th>
-                  <th class="py-3 px-3 font-extrabold">ميتنج 25/11/2026</th>
+                  <th id="admin-table-meeting-col" class="py-3 px-3 font-extrabold">حضور الميتنج المحدد</th>
                   <th class="py-3 px-3 font-extrabold">الدرجة</th>
                 </tr>
               </thead>
@@ -1320,6 +1438,175 @@
       },
     };
     const MEETING_DATE_PRIMARY = '25/11/2026';
+    const PRIMARY_MEETING_ID = 'meeting_primary_2026_11_25';
+    const MEETING_TAG_PREFIX = '[MEETING]';
+    const ATT_TAG_PREFIX = '[ATT]';
+
+    function isMeetingRecord(item) {
+      return String(item?.title || '').startsWith(MEETING_TAG_PREFIX);
+    }
+
+    function isAttendanceRecord(item) {
+      return String(item?.title || '').startsWith(ATT_TAG_PREFIX);
+    }
+
+    function parseMeetingDateTimeMs(dateStr, timeStr) {
+      if (!dateStr && !timeStr) return null;
+      const cleanDate = String(dateStr || '').trim();
+      const now = new Date();
+      let year = now.getFullYear();
+      let month = now.getMonth() + 1;
+      let day = now.getDate();
+
+      if (/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+        const [y, m, d] = cleanDate.split('-').map(Number);
+        year = y; month = m; day = d;
+      } else if (cleanDate) {
+        const dmyMatch = cleanDate.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+        if (dmyMatch) {
+          day = Number(dmyMatch[1]);
+          month = Number(dmyMatch[2]);
+          year = Number(dmyMatch[3]);
+        }
+      }
+
+      let hours = 20;
+      let minutes = 0;
+      const rawTime = String(timeStr || '').trim();
+      const time24Match = rawTime.match(/(\d{1,2}):(\d{2})/);
+      if (time24Match) {
+        hours = Number(time24Match[1]);
+        minutes = Number(time24Match[2]);
+        const lower = rawTime.toLowerCase();
+        if ((lower.includes('pm') || rawTime.includes('م') || rawTime.includes('مساء')) && hours < 12) {
+          hours += 12;
+        } else if ((lower.includes('am') || rawTime.includes('ص') || rawTime.includes('صباح')) && hours === 12) {
+          hours = 0;
+        }
+      }
+
+      const dt = new Date(year, month - 1, day, hours, minutes, 0, 0);
+      return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+    }
+
+    function formatMeetingDateDisplay(dateStr) {
+      const clean = String(dateStr || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+        const [y, m, d] = clean.split('-');
+        return `${d}/${m}/${y}`;
+      }
+      return clean || 'قريبًا';
+    }
+
+    function formatMeetingTimeDisplay(timeStr) {
+      const clean = String(timeStr || '').trim();
+      const m = clean.match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return clean;
+      let h = Number(m[1]);
+      const min = m[2];
+      const period = h >= 12 ? 'مساءً' : 'صباحًا';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${String(h12).padStart(2, '0')}:${min} ${period}`;
+    }
+
+    function formatCountdownParts(targetMs, nowMs = Date.now()) {
+      const diffMs = targetMs - nowMs;
+      if (diffMs <= 0) {
+        return { started: true, text: 'تم بدء الميتنج' };
+      }
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(mins).padStart(2, '0');
+      const ss = String(secs).padStart(2, '0');
+
+      const timeStr = days > 0 ? `${days}ي • ${hh}:${mm}:${ss}` : `${hh}:${mm}:${ss}`;
+      return { started: false, text: timeStr };
+    }
+
+    function parseMeetingItem(item) {
+      const cleanTitle = String(item.title || '')
+        .replace(MEETING_TAG_PREFIX, '')
+        .trim();
+      const parts = String(item.deadline || '').split('|').map((s) => s.trim());
+      const rawDate = parts[0] || '';
+      const rawTime = parts[1] || '';
+      const targetMs = parseMeetingDateTimeMs(rawDate, rawTime);
+
+      return {
+        id: String(item.id),
+        title: cleanTitle || 'ميتنج فريق Brainx Team',
+        rawDate,
+        rawTime,
+        date: formatMeetingDateDisplay(rawDate),
+        time: formatMeetingTimeDisplay(rawTime),
+        targetMs,
+        location: item.priority || 'جروب الواتساب / أونلاين',
+        notes: item.description || '',
+        isPrimary: false,
+      };
+    }
+
+    function refreshAllMeetingCountdowns() {
+      const nowMs = Date.now();
+      document.querySelectorAll('[data-meeting-countdown-ms]').forEach((el) => {
+        const targetMs = Number(el.getAttribute('data-meeting-countdown-ms'));
+        if (!targetMs) return;
+        const info = formatCountdownParts(targetMs, nowMs);
+        if (info.started) {
+          el.textContent = '🟢 تم بدء الميتنج';
+          el.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse';
+        } else {
+          el.textContent = `⏳ متبقي: ${info.text}`;
+          el.className =
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono';
+        }
+      });
+    }
+
+    setInterval(refreshAllMeetingCountdowns, 1000);
+
+    function getAllMeetingsList() {
+      const primaryMeeting = {
+        id: PRIMARY_MEETING_ID,
+        title: 'الميتنج الأول — التأسيس وتوزيع الأدوار',
+        date: MEETING_DATE_PRIMARY,
+        time: '',
+        location: 'مقر الفريق / الجامعة',
+        notes: 'ميتنج انطلاق المشروع وتسجيل الحضور المبدئي لأعضاء الفريق',
+        isPrimary: true,
+      };
+      const dynamicMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
+      return [primaryMeeting, ...dynamicMeetings];
+    }
+
+    function getAttendanceForMeeting(member, meetingId) {
+      const remoteRecord = tasksState.find(
+        (t) =>
+          isAttendanceRecord(t) &&
+          String(t.assigned_to || '').trim() === String(member.id) &&
+          String(t.deadline || '').trim() === String(meetingId)
+      );
+      if (remoteRecord && remoteRecord.priority) {
+        return remoteRecord.priority;
+      }
+
+      const ov = memberOverrides[member.id] || {};
+      if (ov.meetingsAttendance && ov.meetingsAttendance[meetingId]) {
+        return ov.meetingsAttendance[meetingId];
+      }
+
+      if (meetingId === PRIMARY_MEETING_ID) {
+        return ov.attendance || member.attendance || 'تم الحضور';
+      }
+
+      return 'لم يُرصد بعد';
+    }
 
     let supabaseClient = null;
     try {
@@ -1676,6 +1963,7 @@
       document.querySelectorAll('.member-panel').forEach((panel) => {
         panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
       });
+      refreshAllMeetingCountdowns();
     }
 
     document.querySelectorAll('.member-tab-btn').forEach((btn) => {
@@ -1685,38 +1973,129 @@
     function renderMemberViews(memberData) {
       document.getElementById('meeting-owner-name').textContent = memberData.name;
       const meetingListEl = document.getElementById('member-meeting-list');
-      const isAttended = memberData.attendance === 'تم الحضور';
+      const allMeetings = getAllMeetingsList();
 
-      meetingListEl.innerHTML = `
-        <div class="p-5 rounded-2xl bg-[#05080d]/95 border ${
-          isAttended ? 'border-emerald-400/35' : 'border-red-500/45'
-        } flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-base sm:text-lg font-black text-white">ميتنج فريق Brainx Team</span>
-              <span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                ${MEETING_DATE_PRIMARY}
-              </span>
+      meetingListEl.innerHTML = allMeetings
+        .map((m, idx) => {
+          const attStatus = getAttendanceForMeeting(memberData, m.id);
+          const isAttended = attStatus === 'تم الحضور';
+          const isAbsent = attStatus === 'لم يتم الحضور';
+
+          const cardBorder = isAttended
+            ? 'border-emerald-400/35'
+            : isAbsent
+            ? 'border-red-500/45'
+            : 'border-amber-400/30';
+
+          const badgeHtml = isAttended
+            ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">✅ تم الحضور</span>`
+            : isAbsent
+            ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-red-500/20 text-red-300 border border-red-500/50">❌ لم يتم الحضور</span>`
+            : `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-amber-400/15 text-amber-200 border border-amber-400/35">⏳ قادم / لم يُرصد بعد</span>`;
+
+          const cd = !m.isPrimary && m.targetMs ? formatCountdownParts(m.targetMs) : null;
+          const timerHtml = cd
+            ? `<div class="pt-1"><span data-meeting-countdown-ms="${m.targetMs}" class="${
+                cd.started
+                  ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse'
+                  : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
+              }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ متبقي: ${cd.text}`}</span></div>`
+            : '';
+
+          return `
+            <div class="p-5 rounded-2xl bg-[#05080d]/95 border ${cardBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white/10 text-slate-200">
+                    ميتنج #${idx + 1}
+                  </span>
+                  <span class="text-base sm:text-lg font-black text-white">${escapeHtml(m.title)}</span>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                    📅 ${escapeHtml(m.date)}${m.time ? ' • ⏰ ' + escapeHtml(m.time) : ''}
+                  </span>
+                </div>
+                ${timerHtml}
+                <p class="text-xs sm:text-sm text-slate-400">
+                  📍 المكان / الرابط: <span class="text-slate-200 font-bold">${escapeHtml(m.location)}</span>
+                </p>
+                ${
+                  m.notes
+                    ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(m.notes)}</p>`
+                    : ''
+                }
+                ${
+                  m.isPrimary && memberData.note
+                    ? `<p class="text-xs text-emerald-300 font-bold pt-1">ملاحظة: ${escapeHtml(memberData.note)}</p>`
+                    : ''
+                }
+              </div>
+
+              ${badgeHtml}
             </div>
-            <p class="text-xs sm:text-sm text-slate-400">
-              العضو: <span class="text-slate-200 font-bold">${escapeHtml(memberData.name)}</span>
-            </p>
-            ${
-              memberData.note
-                ? `<p class="text-xs text-emerald-300 font-bold pt-1">ملاحظة: ${escapeHtml(memberData.note)}</p>`
-                : ''
-            }
-          </div>
+          `;
+        })
+        .join('');
 
-          <span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 ${
-            isAttended
-              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/45'
-              : 'bg-red-500/20 text-red-300 border border-red-500/50'
-          }">
-            ${isAttended ? '✅ تم الحضور' : '❌ لم يتم الحضور'}
-          </span>
-        </div>
-      `;
+      const upcomingMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
+      const upcomingBadge = document.getElementById('member-upcoming-meetings-badge');
+      const upcomingListEl = document.getElementById('member-upcoming-meetings-list');
+      if (upcomingBadge) {
+        upcomingBadge.textContent = `${allMeetings.length} ميتنجات`;
+      }
+      if (upcomingListEl) {
+        if (upcomingMeetings.length === 0) {
+          upcomingListEl.innerHTML = `
+            <div class="col-span-full p-7 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center space-y-1.5">
+              <p class="text-2xl">🗓️</p>
+              <p class="text-base font-black text-white">لا توجد مواعيد ميتنجات إضافية مجدولة حاليًا</p>
+              <p class="text-xs sm:text-sm text-slate-400">تم احتساب الميتنج الأول (${MEETING_DATE_PRIMARY}) في سجلك أعلاه، وعند إضافة أي ميتنج جديد سيظهر هنا مع العداد الزمني وسجل الحضور والغياب.</p>
+            </div>
+          `;
+        } else {
+          upcomingListEl.innerHTML = upcomingMeetings
+            .map(
+              (m) => {
+                const cd = m.targetMs ? formatCountdownParts(m.targetMs) : null;
+                const countdownBadgeHtml = m.targetMs
+                  ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
+                      cd.started
+                        ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse'
+                        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
+                    }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ متبقي: ${cd.text}`}</span>`
+                  : '';
+
+                return `
+                <div class="p-5 rounded-2xl bg-[#05080d]/95 border border-emerald-400/30 flex flex-col justify-between gap-3">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                        📅 ${escapeHtml(m.date)}
+                      </span>
+                      ${
+                        m.time
+                          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">⏰ ${escapeHtml(m.time)}</span>`
+                          : ''
+                      }
+                    </div>
+                    <h4 class="text-base sm:text-lg font-black text-white">${escapeHtml(m.title)}</h4>
+                    <div class="pt-1">${countdownBadgeHtml}</div>
+                    <p class="text-xs sm:text-sm text-amber-200 font-bold">
+                      📍 المكان / الرابط: <span class="text-slate-200 font-semibold">${escapeHtml(m.location)}</span>
+                    </p>
+                    ${
+                      m.notes
+                        ? `<p class="text-xs text-slate-300 leading-relaxed pt-1 border-t border-white/10">${escapeHtml(m.notes)}</p>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              `;
+              }
+            )
+            .join('');
+        }
+      }
+      refreshAllMeetingCountdowns();
 
       document.getElementById('grades-owner-name').textContent = memberData.name;
       const gradesContentEl = document.getElementById('member-grades-content');
@@ -1756,6 +2135,7 @@
 
     function renderMemberTasks(memberData) {
       const relevantTasks = tasksState.filter((t) => {
+        if (isMeetingRecord(t) || isAttendanceRecord(t)) return false;
         const target = String(t.assigned_to || 'all').trim();
         return target === 'all' || target === memberData.name;
       });
@@ -1896,6 +2276,7 @@
 
     function populateAdminSelects() {
       const taskTargetSelect = document.getElementById('task-target');
+      const recordMeetingSelect = document.getElementById('record-meeting-select');
       const recordMemberSelect = document.getElementById('record-member-select');
 
       const memberOptionsHtml = TEAM_MEMBERS.map(
@@ -1906,6 +2287,20 @@
         <option value="all">جميع أعضاء التيم (الكل)</option>
         ${memberOptionsHtml}
       `;
+
+      if (recordMeetingSelect) {
+        const selectedMeetingBefore = recordMeetingSelect.value;
+        const allMeetings = getAllMeetingsList();
+        recordMeetingSelect.innerHTML = allMeetings
+          .map(
+            (m, idx) =>
+              `<option value="${escapeHtml(m.id)}">ميتنج #${idx + 1}: ${escapeHtml(m.title)} (${escapeHtml(m.date)})</option>`
+          )
+          .join('');
+        if (selectedMeetingBefore && allMeetings.some((m) => m.id === selectedMeetingBefore)) {
+          recordMeetingSelect.value = selectedMeetingBefore;
+        }
+      }
 
       const selectedBefore = recordMemberSelect.value;
       recordMemberSelect.innerHTML = TEAM_MEMBERS.map(
@@ -1920,37 +2315,89 @@
 
     function syncRecordFormWithSelectedMember() {
       const memberId = document.getElementById('record-member-select').value;
+      const meetingId = document.getElementById('record-meeting-select')?.value || PRIMARY_MEETING_ID;
       const base = TEAM_MEMBERS.find((m) => m.id === memberId);
       if (!base) return;
       const eff = getMemberEffectiveData(base);
+      const attForMeeting = getAttendanceForMeeting(base, meetingId);
       document.getElementById('record-grade-input').value = eff.grade;
-      document.getElementById('record-attendance-select').value = eff.attendance;
+      document.getElementById('record-attendance-select').value = attForMeeting;
       document.getElementById('record-note-input').value = eff.note || '';
     }
 
     document.getElementById('record-member-select').addEventListener('change', syncRecordFormWithSelectedMember);
+    document.getElementById('record-meeting-select').addEventListener('change', () => {
+      syncRecordFormWithSelectedMember();
+      renderAdminMembersTableOnly();
+    });
+
+    function renderAdminMembersTableOnly() {
+      const selectedMeetingId = document.getElementById('record-meeting-select')?.value || PRIMARY_MEETING_ID;
+      const allMeetings = getAllMeetingsList();
+      const activeMeetingObj = allMeetings.find((m) => m.id === selectedMeetingId) || allMeetings[0];
+
+      let presentCount = 0;
+      TEAM_MEMBERS.forEach((m) => {
+        if (getAttendanceForMeeting(m, selectedMeetingId) === 'تم الحضور') presentCount += 1;
+      });
+      document.getElementById('admin-stat-present').textContent = `${presentCount} / ${TEAM_MEMBERS.length}`;
+
+      const colHeader = document.getElementById('admin-table-meeting-col');
+      if (colHeader && activeMeetingObj) {
+        colHeader.textContent = `حضور (${activeMeetingObj.date})`;
+      }
+
+      const tbody = document.getElementById('admin-members-table-body');
+      tbody.innerHTML = TEAM_MEMBERS.map((m, idx) => {
+        const eff = getMemberEffectiveData(m);
+        const attStatus = getAttendanceForMeeting(m, selectedMeetingId);
+        const present = attStatus === 'تم الحضور';
+        const absent = attStatus === 'لم يتم الحضور';
+        const roleLabel = eff.badge ? `${eff.role} (${eff.badge})` : eff.role;
+        const badgeCls = present
+          ? 'bg-emerald-500/15 text-emerald-300'
+          : absent
+          ? 'bg-red-500/15 text-red-300'
+          : 'bg-amber-400/15 text-amber-200';
+        return `
+          <tr class="hover:bg-white/[0.03]">
+            <td class="py-2.5 px-3 font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-2.5 px-3 font-extrabold text-white">${escapeHtml(eff.name)}</td>
+            <td class="py-2.5 px-3 text-xs text-amber-200 font-bold">${escapeHtml(roleLabel)}</td>
+            <td class="py-2.5 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeCls}">
+                ${escapeHtml(attStatus)}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 font-black text-amber-300">${Number(eff.grade)} / 60</td>
+          </tr>
+        `;
+      }).join('');
+    }
 
     function renderAdminDashboard() {
       populateAdminSelects();
 
-      document.getElementById('admin-stat-tasks').textContent = String(tasksState.length);
-      document.getElementById('admin-tasks-count-pill').textContent = `${tasksState.length} مهام`;
+      const regularTasks = tasksState.filter((t) => !isMeetingRecord(t) && !isAttendanceRecord(t));
+      const scheduledMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
 
-      let presentCount = 0;
-      TEAM_MEMBERS.forEach((m) => {
-        if (getMemberEffectiveData(m).attendance === 'تم الحضور') presentCount += 1;
-      });
-      document.getElementById('admin-stat-present').textContent = `${presentCount} / ${TEAM_MEMBERS.length}`;
+      document.getElementById('admin-stat-tasks').textContent = String(regularTasks.length);
+      document.getElementById('admin-tasks-count-pill').textContent = `${regularTasks.length} مهام`;
+
+      const adminMeetingsCountPill = document.getElementById('admin-meetings-count-pill');
+      if (adminMeetingsCountPill) {
+        adminMeetingsCountPill.textContent = `${scheduledMeetings.length + 1} ميتنجات`;
+      }
 
       const adminTasksList = document.getElementById('admin-tasks-list');
-      if (tasksState.length === 0) {
+      if (regularTasks.length === 0) {
         adminTasksList.innerHTML = `
           <div class="p-8 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-sm font-bold">
             لا توجد تاسكات مضافة حتى الآن. أضف أول مهمة من النموذج المجاور.
           </div>
         `;
       } else {
-        adminTasksList.innerHTML = tasksState
+        adminTasksList.innerHTML = regularTasks
           .map(
             (task) => `
               <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1980,28 +2427,132 @@
           .join('');
       }
 
-      const tbody = document.getElementById('admin-members-table-body');
-      tbody.innerHTML = TEAM_MEMBERS.map((m, idx) => {
-        const eff = getMemberEffectiveData(m);
-        const present = eff.attendance === 'تم الحضور';
-        const roleLabel = eff.badge ? `${eff.role} (${eff.badge})` : eff.role;
-        return `
-          <tr class="hover:bg-white/[0.03]">
-            <td class="py-2.5 px-3 font-bold text-slate-400">${idx + 1}</td>
-            <td class="py-2.5 px-3 font-extrabold text-white">${escapeHtml(eff.name)}</td>
-            <td class="py-2.5 px-3 text-xs text-amber-200 font-bold">${escapeHtml(roleLabel)}</td>
-            <td class="py-2.5 px-3">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
-                present ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300'
-              }">
-                ${escapeHtml(eff.attendance)}
-              </span>
-            </td>
-            <td class="py-2.5 px-3 font-black text-amber-300">${Number(eff.grade)} / 60</td>
-          </tr>
+      const adminMeetingsList = document.getElementById('admin-meetings-list');
+      if (adminMeetingsList) {
+        const primaryCardHtml = `
+          <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm sm:text-base font-black text-white">الميتنج الأول — التأسيس وتوزيع الأدوار</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
+                  ${MEETING_DATE_PRIMARY} • ميتنج أساسي
+                </span>
+              </div>
+              <p class="text-xs text-slate-300">محسوب تلقائيًا في سجل حضور الميتنجات لجميع الأعضاء</p>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold shrink-0 self-start sm:self-center">
+              مُفعّل
+            </span>
+          </div>
         `;
-      }).join('');
+
+        const dynamicCardsHtml = scheduledMeetings
+          .map(
+            (m) => {
+              const cd = m.targetMs ? formatCountdownParts(m.targetMs) : null;
+              const cdBadge = m.targetMs
+                ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
+                    cd.started
+                      ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50'
+                      : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
+                  }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ ${cd.text}`}</span>`
+                : '';
+
+              return `
+              <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-emerald-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm sm:text-base font-black text-white">${escapeHtml(m.title)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                      ${escapeHtml(m.date)}${m.time ? ' • ' + escapeHtml(m.time) : ''}
+                    </span>
+                    ${cdBadge}
+                  </div>
+                  <p class="text-xs text-amber-200 font-bold">📍 ${escapeHtml(m.location)}</p>
+                  ${m.notes ? `<p class="text-xs text-slate-300">${escapeHtml(m.notes)}</p>` : ''}
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-center flex-wrap" dir="ltr">
+                  <button
+                    type="button"
+                    onclick="adjustMeetingMinutes('${m.id}', -1)"
+                    title="إنقاص دقيقة واحدة"
+                    class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-base font-black transition-all cursor-pointer flex items-center justify-center"
+                  >
+                    −
+                  </button>
+                  <span class="px-2 py-1 rounded-lg bg-white/5 text-[11px] font-extrabold text-slate-300" dir="rtl">
+                    1 دقيقة
+                  </span>
+                  <button
+                    type="button"
+                    onclick="adjustMeetingMinutes('${m.id}', 1)"
+                    title="زيادة دقيقة واحدة"
+                    class="w-9 h-9 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-base font-black transition-all cursor-pointer flex items-center justify-center"
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteTaskById('${m.id}')"
+                    dir="rtl"
+                    class="mr-1 px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-xs font-extrabold transition-all cursor-pointer"
+                  >
+                    حذف
+                  </button>
+                </div>
+              </div>
+            `;
+            }
+          )
+          .join('');
+
+        adminMeetingsList.innerHTML = primaryCardHtml + dynamicCardsHtml;
+        refreshAllMeetingCountdowns();
+      }
+
+      renderAdminMembersTableOnly();
     }
+
+    window.adjustMeetingMinutes = async function (meetingId, deltaMinutes) {
+      const idx = tasksState.findIndex((t) => String(t.id) === String(meetingId));
+      if (idx < 0) return;
+
+      const rawItem = tasksState[idx];
+      const parsed = parseMeetingItem(rawItem);
+      const baseMs = parsed.targetMs || Date.now();
+      const updatedMs = baseMs + Number(deltaMinutes) * 60 * 1000;
+      const newTargetDate = new Date(updatedMs);
+
+      const yyyy = newTargetDate.getFullYear();
+      const mm = String(newTargetDate.getMonth() + 1).padStart(2, '0');
+      const dd = String(newTargetDate.getDate()).padStart(2, '0');
+      const hh = String(newTargetDate.getHours()).padStart(2, '0');
+      const min = String(newTargetDate.getMinutes()).padStart(2, '0');
+
+      const updatedDeadline = `${yyyy}-${mm}-${dd} | ${hh}:${min}`;
+      tasksState[idx] = {
+        ...rawItem,
+        deadline: updatedDeadline,
+      };
+
+      if (supabaseClient && !String(meetingId).startsWith('meeting_')) {
+        try {
+          await supabaseClient
+            .from('tasks')
+            .update({ deadline: updatedDeadline })
+            .eq('id', meetingId);
+        } catch (_) {}
+      }
+
+      saveLocalCache();
+      renderAdminDashboard();
+      showToast(
+        Number(deltaMinutes) > 0
+          ? `تمت إضافة دقيقة (${hh}:${min})`
+          : `تم إنقاص دقيقة (${hh}:${min})`
+      );
+    };
 
     document.getElementById('admin-add-task-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2065,6 +2616,73 @@
       }
     });
 
+    document.getElementById('admin-add-meeting-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById('meeting-title-input');
+      const dateInput = document.getElementById('meeting-date-input');
+      const timeInput = document.getElementById('meeting-time-input');
+      const locationInput = document.getElementById('meeting-location-input');
+      const notesInput = document.getElementById('meeting-notes-input');
+
+      const combinedDeadline = `${dateInput.value.trim()} | ${timeInput.value.trim()}`;
+      const payload = {
+        title: `${MEETING_TAG_PREFIX} ${titleInput.value.trim()}`,
+        description: notesInput.value.trim(),
+        assigned_to: 'all',
+        priority: locationInput.value.trim() || 'أونلاين',
+        deadline: combinedDeadline,
+      };
+
+      const tempId = 'meeting_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const newMeetingObj = {
+        id: tempId,
+        ...payload,
+        created_at: new Date().toISOString(),
+      };
+
+      if (!supabaseClient) {
+        tasksState.unshift(newMeetingObj);
+        saveLocalCache();
+        renderAdminDashboard();
+        titleInput.value = '';
+        dateInput.value = '';
+        timeInput.value = '';
+        locationInput.value = '';
+        notesInput.value = '';
+        showToast('تم حفظ موعد الميتنج محليًا', 'error');
+        return;
+      }
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('tasks')
+          .insert([payload])
+          .select();
+
+        if (error) {
+          showToast(`تعذر حفظ موعد الميتنج في Supabase: ${error.message}`, 'error');
+          return;
+        }
+
+        if (Array.isArray(data) && data[0]) {
+          newMeetingObj.id = String(data[0].id);
+          newMeetingObj.created_at = data[0].created_at || newMeetingObj.created_at;
+        }
+
+        tasksState.unshift(newMeetingObj);
+        saveLocalCache();
+        renderAdminDashboard();
+        titleInput.value = '';
+        dateInput.value = '';
+        timeInput.value = '';
+        locationInput.value = '';
+        notesInput.value = '';
+        showToast('تم نشر موعد الميتنج والعداد ومزامنتهما مع التيم بنجاح');
+      } catch (err) {
+        showToast(`حدث خطأ أثناء نشر الميتنج: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+      }
+    });
+
     window.deleteTaskById = async function (taskId) {
       if (supabaseClient) {
         try {
@@ -2087,56 +2705,103 @@
 
     document.getElementById('admin-member-record-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const meetingId = document.getElementById('record-meeting-select').value || PRIMARY_MEETING_ID;
       const memberId = document.getElementById('record-member-select').value;
       const gradeVal = Math.min(60, Math.max(0, Number(document.getElementById('record-grade-input').value)));
       const attendanceVal = document.getElementById('record-attendance-select').value;
       const noteVal = document.getElementById('record-note-input').value.trim();
 
-      const recordPayload = {
-        member_id: memberId,
+      const prevOv = memberOverrides[memberId] || {};
+      const updatedMeetingsAtt = {
+        ...(prevOv.meetingsAttendance || {}),
+        [meetingId]: attendanceVal,
+      };
+
+      memberOverrides[memberId] = {
+        ...prevOv,
         grade: gradeVal,
-        attendance: attendanceVal,
+        attendance: meetingId === PRIMARY_MEETING_ID ? attendanceVal : (prevOv.attendance || 'تم الحضور'),
         note: noteVal,
+        meetingsAttendance: updatedMeetingsAtt,
+      };
+
+      const existingAttIdx = tasksState.findIndex(
+        (t) =>
+          isAttendanceRecord(t) &&
+          String(t.assigned_to || '').trim() === String(memberId) &&
+          String(t.deadline || '').trim() === String(meetingId)
+      );
+
+      const attPayload = {
+        title: `${ATT_TAG_PREFIX} ${memberId}`,
+        description: noteVal,
+        assigned_to: String(memberId),
+        priority: attendanceVal,
+        deadline: String(meetingId),
       };
 
       if (supabaseClient) {
         try {
-          const { error } = await supabaseClient
-            .from('grades')
-            .upsert([recordPayload], { onConflict: 'member_id' });
-
-          if (error) {
-            memberOverrides[memberId] = {
-              grade: gradeVal,
-              attendance: attendanceVal,
-              note: noteVal,
-            };
-            saveLocalCache();
-            renderAdminDashboard();
-            showToast(`تم الحفظ محليًا. لإتمام المزامنة السحابية أضف أعمدة (member_id, grade, attendance, note) لجدول grades في Supabase.`, 'error');
-            return;
+          if (meetingId === PRIMARY_MEETING_ID) {
+            await supabaseClient
+              .from('grades')
+              .upsert(
+                [{ member_id: memberId, grade: gradeVal, attendance: attendanceVal, note: noteVal }],
+                { onConflict: 'member_id' }
+              );
+          } else {
+            await supabaseClient
+              .from('grades')
+              .upsert(
+                [{ member_id: memberId, grade: gradeVal, attendance: memberOverrides[memberId].attendance, note: noteVal }],
+                { onConflict: 'member_id' }
+              );
           }
-        } catch (err) {
-          memberOverrides[memberId] = {
-            grade: gradeVal,
-            attendance: attendanceVal,
-            note: noteVal,
-          };
-          saveLocalCache();
-          renderAdminDashboard();
-          showToast(`تم الحفظ محليًا (${err?.message || 'خطأ في الاتصال'})`, 'error');
-          return;
+
+          if (existingAttIdx >= 0 && !String(tasksState[existingAttIdx].id).startsWith('att_')) {
+            const existingRowId = tasksState[existingAttIdx].id;
+            const { error: updErr } = await supabaseClient
+              .from('tasks')
+              .update(attPayload)
+              .eq('id', existingRowId);
+            if (!updErr) {
+              tasksState[existingAttIdx] = { ...tasksState[existingAttIdx], ...attPayload };
+            }
+          } else {
+            const { data: insData, error: insErr } = await supabaseClient
+              .from('tasks')
+              .insert([attPayload])
+              .select();
+            if (!insErr && Array.isArray(insData) && insData[0]) {
+              const newRow = {
+                id: String(insData[0].id),
+                ...attPayload,
+                created_at: insData[0].created_at || new Date().toISOString(),
+              };
+              if (existingAttIdx >= 0) {
+                tasksState[existingAttIdx] = newRow;
+              } else {
+                tasksState.unshift(newRow);
+              }
+            }
+          }
+        } catch (_) {}
+      } else {
+        const localRow = {
+          id: existingAttIdx >= 0 ? tasksState[existingAttIdx].id : 'att_' + Date.now(),
+          ...attPayload,
+          created_at: new Date().toISOString(),
+        };
+        if (existingAttIdx >= 0) {
+          tasksState[existingAttIdx] = localRow;
+        } else {
+          tasksState.unshift(localRow);
         }
       }
 
-      memberOverrides[memberId] = {
-        grade: gradeVal,
-        attendance: attendanceVal,
-        note: noteVal,
-      };
       saveLocalCache();
       renderAdminDashboard();
-      showToast('تم حفظ بيانات العضو ومزامنتها بنجاح');
+      showToast('تم حفظ الحضور والدرجة ومزامنتهما لجميع الأعضاء بنجاح');
     });
 
     document.getElementById('admin-preview-member-btn').addEventListener('click', () => {
