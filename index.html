@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brainx Team — منصة مشروع التخرج الذكية</title>
+  <title>Brainx Team — منصة مشروع التخرج</title>
 
   <!-- Google Fonts: Cairo, Tajawal & Orbitron -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,11 +28,11 @@
             orbitron: ['Orbitron', 'sans-serif'],
           },
           colors: {
-            obsidian: '#050608',
-            obsidianCard: '#0B0E14',
-            champagne: '#E5C158',
-            champagneBright: '#FDE047',
-            emeraldRoyal: '#10B981',
+            obsidian: '#06080c',
+            obsidianCard: '#0c1018',
+            champagne: '#e5c158',
+            champagneBright: '#fde047',
+            emeraldRoyal: '#10b981',
           },
         },
       },
@@ -41,7 +41,7 @@
 
   <style>
     :root {
-      --bg-obsidian: #050608;
+      --bg-obsidian: #06080c;
       --gold-primary: #e5c158;
       --gold-bright: #fde047;
       --emerald-primary: #10b981;
@@ -71,27 +71,27 @@
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
+      50% { transform: translateY(-6px); }
     }
 
     @keyframes auroraMoveA {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-36px, 28px) scale(1.12); }
+      50% { transform: translate(-30px, 24px) scale(1.08); }
     }
 
     @keyframes auroraMoveB {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(38px, -26px) scale(1.15); }
+      50% { transform: translate(32px, -22px) scale(1.1); }
     }
 
     @keyframes shakeInvalid {
       0%, 100% { transform: translateX(0); }
-      15%, 45%, 75% { transform: translateX(-9px); }
-      30%, 60%, 90% { transform: translateX(9px); }
+      15%, 45%, 75% { transform: translateX(-8px); }
+      30%, 60%, 90% { transform: translateX(8px); }
     }
 
     @keyframes fadeUpIn {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -125,60 +125,74 @@
       overflow-x: hidden;
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #050608; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #06080c; }
     ::-webkit-scrollbar-thumb {
       background: linear-gradient(180deg, #e5c158, #10b981);
       border-radius: 9999px;
     }
 
     .royal-card {
-      background: linear-gradient(155deg, rgba(16, 20, 29, 0.88), rgba(7, 9, 14, 0.95));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(229, 193, 88, 0.2);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: linear-gradient(160deg, rgba(17, 22, 33, 0.92), rgba(8, 11, 17, 0.96));
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(229, 193, 88, 0.18);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       border-radius: 1.5rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .royal-card:hover {
+      border-color: rgba(229, 193, 88, 0.32);
     }
 
     .royal-card-emerald {
-      background: linear-gradient(155deg, rgba(9, 26, 23, 0.82), rgba(7, 9, 14, 0.95));
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: linear-gradient(160deg, rgba(10, 27, 24, 0.88), rgba(8, 11, 17, 0.96));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(16, 185, 129, 0.14);
+      border-radius: 1.5rem;
+    }
+
+    .royal-card-sky {
+      background: linear-gradient(160deg, rgba(11, 24, 38, 0.88), rgba(8, 11, 17, 0.96));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(56, 189, 248, 0.14);
       border-radius: 1.5rem;
     }
 
     .login-hologram-shell {
       position: relative;
       border-radius: 2rem;
-      padding: 2px;
+      padding: 1.5px;
       background: conic-gradient(
         from var(--gold-angle),
         #e5c158 0%,
-        #10b981 32%,
+        #10b981 35%,
         #fef08a 55%,
-        #059669 78%,
+        #0284c7 78%,
         #e5c158 100%
       );
-      animation: spinGoldRing 8s linear infinite;
+      animation: spinGoldRing 9s linear infinite;
       box-shadow:
-        0 30px 90px -15px rgba(0, 0, 0, 0.92),
-        0 0 42px rgba(229, 193, 88, 0.2),
-        0 0 36px rgba(16, 185, 129, 0.16);
+        0 30px 85px -15px rgba(0, 0, 0, 0.92),
+        0 0 38px rgba(229, 193, 88, 0.16),
+        0 0 32px rgba(16, 185, 129, 0.14);
       transform-style: preserve-3d;
       transition: transform 0.16s ease-out, box-shadow 0.3s ease;
     }
 
     .login-hologram-inner {
       position: relative;
-      border-radius: calc(2rem - 2px);
+      border-radius: calc(2rem - 1.5px);
       background: radial-gradient(
         circle at 50% 0%,
-        rgba(30, 27, 16, 0.9) 0%,
-        rgba(9, 12, 18, 0.97) 62%,
-        rgba(5, 6, 8, 0.99) 100%
+        rgba(28, 26, 18, 0.92) 0%,
+        rgba(10, 13, 20, 0.98) 60%,
+        rgba(6, 8, 12, 1) 100%
       );
       backdrop-filter: blur(28px);
       -webkit-backdrop-filter: blur(28px);
@@ -190,9 +204,9 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        400px circle at var(--spot-x, 50%) var(--spot-y, 20%),
-        rgba(229, 193, 88, 0.16),
-        rgba(16, 185, 129, 0.1) 42%,
+        380px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+        rgba(229, 193, 88, 0.14),
+        rgba(16, 185, 129, 0.08) 45%,
         transparent 75%
       );
       z-index: 1;
@@ -204,41 +218,41 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(229, 193, 88, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
-      background-size: 54px 54px;
-      mask-image: radial-gradient(ellipse 78% 70% at 50% 50%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 78% 70% at 50% 50%, #000 35%, transparent 100%);
+        linear-gradient(to right, rgba(229, 193, 88, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 50%, #000 35%, transparent 100%);
     }
 
     .aurora-orb {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(130px);
+      filter: blur(135px);
       pointer-events: none;
       z-index: 0;
     }
 
     .aurora-gold {
-      width: 32rem;
-      height: 32rem;
+      width: 30rem;
+      height: 30rem;
       top: -9rem;
       right: -7rem;
-      background: rgba(229, 193, 88, 0.19);
-      animation: auroraMoveA 12s ease-in-out infinite;
+      background: rgba(229, 193, 88, 0.16);
+      animation: auroraMoveA 13s ease-in-out infinite;
     }
 
     .aurora-emerald {
-      width: 34rem;
-      height: 34rem;
+      width: 32rem;
+      height: 32rem;
       bottom: -9rem;
       left: -8rem;
-      background: rgba(16, 185, 129, 0.2);
-      animation: auroraMoveB 14s ease-in-out infinite;
+      background: rgba(16, 185, 129, 0.17);
+      animation: auroraMoveB 15s ease-in-out infinite;
     }
 
     .royal-gradient-text {
-      background: linear-gradient(125deg, #fffbeb 0%, #e5c158 32%, #34d399 68%, #fde047 100%);
+      background: linear-gradient(125deg, #fffbeb 0%, #e5c158 35%, #34d399 70%, #fde047 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-size: 200% auto;
@@ -256,7 +270,7 @@
       left: 0;
       width: 45%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
       transform: translateX(130%) skewX(-22deg);
     }
 
@@ -266,24 +280,24 @@
 
     .orbit-cw {
       transform-origin: 70px 70px;
-      animation: orbitClockwise 14s linear infinite;
+      animation: orbitClockwise 15s linear infinite;
     }
 
     .orbit-ccw {
       transform-origin: 70px 70px;
-      animation: orbitCounterClockwise 9s linear infinite;
+      animation: orbitCounterClockwise 10s linear infinite;
     }
 
     .animate-float-slow {
-      animation: floatSlow 4.2s ease-in-out infinite;
+      animation: floatSlow 4.5s ease-in-out infinite;
     }
 
     .animate-shake-invalid {
-      animation: shakeInvalid 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      animation: shakeInvalid 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
     .animate-panel-in {
-      animation: fadeUpIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeUpIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .verification-laser {
@@ -305,14 +319,14 @@
     }
   </style>
 </head>
-<body class="selection:bg-amber-300 selection:text-slate-950">
-  <!-- Interactive Neural Network Canvas -->
+<body class="selection:bg-emerald-500 selection:text-white">
+  <!-- Interactive Background Canvas -->
   <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- Subtle Perspective Grid -->
+  <!-- Subtle Grid -->
   <div class="obsidian-grid"></div>
 
-  <!-- Ambient Royal Aurora Glows -->
+  <!-- Ambient Glows -->
   <div class="aurora-orb aurora-gold"></div>
   <div class="aurora-orb aurora-emerald"></div>
 
@@ -326,6 +340,60 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- IN-APP REPORT PREVIEW & PRINT MODAL (بديل النوافذ المنبثقة) -->
+  <!-- ========================================================= -->
+  <div
+    id="report-preview-modal"
+    class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+  >
+    <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl bg-[#0c1018] border border-amber-400/40 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden">
+      <!-- Modal Top Actions Bar -->
+      <div class="px-5 py-4 bg-[#070a10] border-b border-amber-400/20 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🖨️</span>
+          <div>
+            <h4 id="report-modal-title" class="text-sm sm:text-base font-black text-white">معاينة التقرير الرسمي</h4>
+            <p class="text-[11px] text-slate-400">اضغط طباعة واختر Save as PDF لحفظ الملف على جهازك</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="report-modal-print-btn"
+            type="button"
+            class="gold-shimmer-btn px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 text-xs sm:text-sm font-black cursor-pointer"
+          >
+            🖨️ طباعة / حفظ PDF
+          </button>
+          <button
+            id="report-modal-download-html-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            📥 تنزيل كملف جاهز
+          </button>
+          <button
+            id="report-modal-close-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-500/25 border border-white/15 text-slate-200 hover:text-red-200 text-xs sm:text-sm font-extrabold cursor-pointer"
+          >
+            ✕ إغلاق
+          </button>
+        </div>
+      </div>
+
+      <!-- Report Preview Frame -->
+      <div class="flex-1 bg-slate-200 overflow-hidden">
+        <iframe
+          id="report-preview-iframe"
+          title="معاينة التقرير"
+          class="w-full h-[74vh] border-0 bg-white"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- 1. LOGIN GATE VIEW (بوابة تسجيل الدخول)                 -->
   <!-- ========================================================= -->
   <main
@@ -335,15 +403,15 @@
   >
     <!-- University & Department Badge -->
     <div
-      class="mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-full royal-card border border-amber-400/35 text-xs sm:text-sm text-slate-200"
+      class="mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-full royal-card border border-amber-400/30 text-xs sm:text-sm text-slate-200"
     >
       <span class="relative flex h-2.5 w-2.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
       </span>
       <span class="font-extrabold text-amber-200">جامعة برج العرب التكنولوجية</span>
-      <span class="text-amber-400/50">|</span>
-      <span class="font-bold text-emerald-300">تكنولوجيا المعلومات • المستوى الثاني</span>
+      <span class="text-amber-400/40">|</span>
+      <span class="font-bold text-emerald-300">تكنولوجيا المعلومات • الفرقة الثانية</span>
     </div>
 
     <!-- 3D Tilt Holographic Card -->
@@ -355,11 +423,11 @@
         <!-- Verification Scan Overlay -->
         <div
           id="verify-overlay"
-          class="hidden absolute inset-0 z-30 bg-[#050608]/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
+          class="hidden absolute inset-0 z-30 bg-[#06080c]/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
         >
           <div class="verification-laser"></div>
           <div
-            class="w-16 h-16 rounded-2xl border-2 border-amber-400/75 bg-amber-400/10 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(229,193,88,0.45)] animate-pulse"
+            class="w-16 h-16 rounded-2xl border-2 border-amber-400/75 bg-amber-400/10 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(229,193,88,0.4)] animate-pulse"
           >
             <svg class="w-9 h-9 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -370,25 +438,25 @@
               />
             </svg>
           </div>
-          <p class="text-amber-200 font-black text-lg mb-1">جاري التحقق من الهوية...</p>
+          <p class="text-amber-200 font-black text-lg mb-1">جاري التحقق من البيانات...</p>
           <p id="verify-greeting" class="text-emerald-300 text-sm font-bold"></p>
         </div>
 
         <!-- HUD Corner Framing Accents -->
-        <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-amber-400/65 rounded-tr-lg pointer-events-none z-10"></div>
-        <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-emerald-400/65 rounded-tl-lg pointer-events-none z-10"></div>
-        <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-emerald-400/65 rounded-br-lg pointer-events-none z-10"></div>
-        <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-amber-400/65 rounded-bl-lg pointer-events-none z-10"></div>
+        <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-amber-400/60 rounded-tr-lg pointer-events-none z-10"></div>
+        <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-emerald-400/60 rounded-tl-lg pointer-events-none z-10"></div>
+        <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-emerald-400/60 rounded-br-lg pointer-events-none z-10"></div>
+        <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-amber-400/60 rounded-bl-lg pointer-events-none z-10"></div>
 
         <!-- Card Content -->
         <div class="relative z-10">
           <!-- Orbital Logo & Team Brand -->
           <div class="flex flex-col items-center text-center mb-8">
             <div class="relative w-32 h-32 mb-4 animate-float-slow flex items-center justify-center">
-              <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-amber-400/25 via-emerald-500/20 to-amber-200/20 blur-xl"></div>
+              <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-amber-400/20 via-emerald-500/15 to-amber-200/15 blur-xl"></div>
               <svg
                 viewBox="0 0 140 140"
-                class="w-32 h-32 relative z-10 drop-shadow-[0_0_20px_rgba(229,193,88,0.42)]"
+                class="w-32 h-32 relative z-10 drop-shadow-[0_0_20px_rgba(229,193,88,0.38)]"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
@@ -464,9 +532,9 @@
             </div>
 
             <div
-              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold tracking-wider mb-2"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-extrabold tracking-wider mb-2"
             >
-              <span>⚡ BRAINX ROYAL GATEWAY ⚡</span>
+              <span>BRAINX TEAM PORTAL</span>
             </div>
 
             <h1
@@ -476,7 +544,7 @@
               Brainx Team
             </h1>
             <p class="text-slate-300 text-xs sm:text-sm font-semibold">
-              بوابة مشروع التخرج الذكية • نظام فرز المخلفات الآلي
+              منصة متابعة مشروع التخرج • نظام فرز المخلفات الآلي
             </p>
           </div>
 
@@ -486,14 +554,14 @@
               <label for="id-input" class="block text-sm font-extrabold text-amber-200 mb-2.5 flex items-center justify-between">
                 <span class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>ادخل الايدي</span>
+                  <span>ادخل الايدي الخاص بك</span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-semibold">تحقق فوري</span>
+                <span class="text-[11px] text-slate-400 font-semibold">دخول الأعضاء والليدرز</span>
               </label>
 
               <div class="relative group">
                 <div
-                  class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-amber-300 opacity-20 group-focus-within:opacity-80 blur transition duration-300"
+                  class="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-amber-300 opacity-20 group-focus-within:opacity-75 blur transition duration-300"
                 ></div>
                 <div class="relative flex items-center">
                   <input
@@ -501,8 +569,8 @@
                     id="id-input"
                     inputmode="numeric"
                     autocomplete="off"
-                    placeholder="ادخل الايدي"
-                    class="w-full px-5 py-4 rounded-2xl bg-[#05070c]/95 border border-amber-400/25 text-white placeholder-slate-400 text-lg sm:text-xl font-black tracking-widest text-center focus:outline-none focus:border-amber-300 transition-all"
+                    placeholder="اكتب الايدي هنا..."
+                    class="w-full px-5 py-4 rounded-2xl bg-[#05070c]/95 border border-amber-400/25 text-white placeholder-slate-500 text-lg sm:text-xl font-black tracking-widest text-center focus:outline-none focus:border-amber-300 transition-all"
                   />
                 </div>
               </div>
@@ -521,15 +589,15 @@
                   d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                 />
               </svg>
-              <span>هذا الايدي غير موجود بالتيم</span>
+              <span>الايدي ده مش مسجل في التيم، اتأكد من الرقم وجرب تاني</span>
             </div>
 
             <!-- Submit Button -->
             <button
               type="submit"
-              class="gold-shimmer-btn w-full py-4 px-6 rounded-2xl font-black text-base sm:text-lg text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 hover:from-amber-200 hover:to-emerald-200 active:scale-[0.98] transition-all shadow-[0_12px_32px_rgba(229,193,88,0.3)] flex items-center justify-center gap-2.5 cursor-pointer"
+              class="gold-shimmer-btn w-full py-4 px-6 rounded-2xl font-black text-base sm:text-lg text-slate-950 bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 hover:from-amber-200 hover:to-emerald-200 active:scale-[0.98] transition-all shadow-[0_12px_32px_rgba(229,193,88,0.28)] flex items-center justify-center gap-2.5 cursor-pointer"
             >
-              <span>دخول إلى المنصة</span>
+              <span>تسجيل الدخول</span>
               <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
@@ -543,7 +611,7 @@
               <span>مشروع التخرج • الفرقة الثانية</span>
             </div>
             <p class="text-[11px] text-slate-400">
-              نظام ذكي لفرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل
+              نظام فرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل
             </p>
           </div>
         </div>
@@ -556,12 +624,12 @@
   <!-- ========================================================= -->
   <div id="workspace-view" class="hidden relative z-10 min-h-screen flex flex-col">
     <!-- Top Sticky Royal Header -->
-    <header class="sticky top-0 z-40 border-b border-amber-400/20 bg-[#050608]/85 backdrop-blur-2xl">
+    <header class="sticky top-0 z-40 border-b border-amber-400/20 bg-[#06080c]/90 backdrop-blur-2xl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <!-- Brand & Current User Name -->
         <div class="flex items-center gap-3 min-w-0">
           <div
-            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-500/20 border border-amber-400/45 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(229,193,88,0.2)]"
+            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 to-emerald-500/20 border border-amber-400/45 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(229,193,88,0.18)]"
           >
             <span class="font-orbitron font-black text-amber-300 text-lg">BX</span>
           </div>
@@ -584,7 +652,7 @@
             class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-bold"
           >
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span>متصل ومزامن</span>
+            <span>محدّث تلقائيًا</span>
           </div>
 
           <button
@@ -600,12 +668,12 @@
                 d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
               />
             </svg>
-            <span>تسجيل خروج</span>
+            <span>خروج</span>
           </button>
         </div>
       </div>
 
-      <!-- Member Navigation Tabs (Shown for Team Members) -->
+      <!-- Member Navigation Tabs (Shown for Team Members & Track Leaders) -->
       <nav id="member-tabs-bar" class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
         <button
           type="button"
@@ -613,7 +681,7 @@
           class="member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
         >
           <span>🏗️</span>
-          <span>تفاصيل المشروع</span>
+          <span>فكرة المشروع</span>
         </button>
         <button
           type="button"
@@ -621,7 +689,7 @@
           class="member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
         >
           <span>📅</span>
-          <span>الميتنج</span>
+          <span>الميتنجات</span>
         </button>
         <button
           type="button"
@@ -629,7 +697,7 @@
           class="member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
         >
           <span>🏅</span>
-          <span>الدرجات</span>
+          <span>درجاتي</span>
         </button>
         <button
           type="button"
@@ -651,6 +719,17 @@
           <span>👥</span>
           <span>أعضاء التيم</span>
         </button>
+
+        <!-- Track Leader Exclusive Tab (Only visible for Mohamed Mounir & Razan) -->
+        <button
+          id="leader-manage-tab-btn"
+          type="button"
+          data-tab="leaderManage"
+          class="member-tab-btn hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 border border-sky-400/45 bg-sky-500/15 text-sky-200"
+        >
+          <span>👑</span>
+          <span id="leader-manage-tab-label">إدارة تيمي</span>
+        </button>
       </nav>
     </header>
 
@@ -670,7 +749,7 @@
                     مقترح مشروع التخرج
                   </span>
                   <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                    قيد مراجعة رئيس القسم
+                    قيد المراجعة
                   </span>
                   <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/5 text-slate-300 border border-white/10">
                     26 نوفمبر 2026
@@ -682,39 +761,39 @@
                 </h2>
 
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  يهدف المشروع إلى تصميم وتنفيذ نموذج أولي لنظام آلي يقوم بفرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل وحساس للكشف عن المعادن ووحدة تحكم إلكترونية <span class="text-amber-300 font-bold" dir="ltr">Arduino</span>، مع توجيه البلاستيك إلى صندوق مخصص ونقل المعادن عبر عربة متحركة تتبع الخط إلى محطة تفريغ محددة.
+                  فكرة المشروع ببساطة هي عمل نموذج مصغر لخط فرز آلي بيفصل البلاستيك عن المعادن لوحده. القطع بتتحرك على سير ناقل وتعدي على حساس معادن متوصل بـ <span class="text-amber-300 font-bold" dir="ltr">Arduino</span>؛ لو القطعة بلاستيك بتروح لصندوق البلاستيك، ولو معدن البوابة بتفتح وتنزلها على عربية صغيرة ماشية بنظام تتبع الخط (<span class="text-emerald-300 font-bold" dir="ltr">Line Follower</span>) توصلها لمكان التفريغ وترجع تاني.
                 </p>
               </div>
 
               <div class="grid grid-cols-2 gap-3 lg:w-80 shrink-0">
                 <div class="p-4 rounded-2xl bg-[#06080d]/90 border border-amber-400/20">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">اسم الفريق</p>
+                  <p class="text-[11px] text-slate-400 font-bold mb-1">اسم التيم</p>
                   <p class="text-sm font-black text-amber-300" dir="ltr">Brainx Team</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-[#06080d]/90 border border-emerald-400/20">
                   <p class="text-[11px] text-slate-400 font-bold mb-1">عدد الأعضاء</p>
-                  <p class="text-sm font-black text-emerald-300">24 عضوًا</p>
+                  <p class="text-sm font-black text-emerald-300">24 عضو</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-[#06080d]/90 border border-white/10">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">البرنامج والفرقة</p>
-                  <p class="text-xs font-extrabold text-white">IT • المستوى الثاني</p>
+                  <p class="text-[11px] text-slate-400 font-bold mb-1">القسم والفرقة</p>
+                  <p class="text-xs font-extrabold text-white">IT • الفرقة الثانية</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-[#06080d]/90 border border-white/10">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">قائد الفريق</p>
+                  <p class="text-[11px] text-slate-400 font-bold mb-1">ليدر التيم</p>
                   <p class="text-xs font-extrabold text-amber-200 truncate">مازن محمد فوزي</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Interactive Imaginary Project Diagram ("الصورة التخيلية للمشروع") -->
+          <!-- Interactive Imaginary Project Diagram -->
           <div class="royal-card-emerald p-6 sm:p-8 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <span class="text-xs font-extrabold text-emerald-300 uppercase tracking-wider">محاكاة هندسية تفاعلية</span>
-                <h3 class="text-xl sm:text-2xl font-black text-white mt-0.5">الصورة التخيلية للمشروع</h3>
+                <span class="text-xs font-extrabold text-emerald-300 tracking-wider">محاكاة لشكل المشروع</span>
+                <h3 class="text-xl sm:text-2xl font-black text-white mt-0.5">الشكل التخيلي لخط الفرز</h3>
                 <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                  تصور متكامل لحركة القطع على السير الناقل، استشعار المعادن، حركة بوابة السيرفو، والعربة المتحركة المتتبعة للخط نحو محطة التفريغ.
+                  جرّب تضغط على اختبار قطعة بلاستيك أو معدن وشوف حركة السير والبوابة والعربية وهي بتتحرك.
                 </p>
               </div>
 
@@ -724,21 +803,21 @@
                   type="button"
                   class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/45 text-sky-200 text-xs font-extrabold transition-all cursor-pointer"
                 >
-                  🍾 اختبار قطعة بلاستيك
+                  🍾 تجربة قطعة بلاستيك
                 </button>
                 <button
                   id="sim-metal-btn"
                   type="button"
                   class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-xs font-extrabold transition-all cursor-pointer"
                 >
-                  🥫 اختبار قطعة معدن
+                  🥫 تجربة قطعة معدن
                 </button>
                 <button
                   id="sim-toggle-btn"
                   type="button"
                   class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-xs font-extrabold transition-all cursor-pointer"
                 >
-                  ⏸️ إيقاف / تشغيل
+                  ⏸️ إيقاف / تشغيل السير
                 </button>
               </div>
             </div>
@@ -749,10 +828,10 @@
             >
               <div class="flex items-center gap-2 font-extrabold text-amber-200">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                <span id="sim-status-text">السير الناقل يعمل — تمر القطع أمام حساس الكشف عن المعادن (Inductive Sensor)</span>
+                <span id="sim-status-text">السير شغال — مستني قطعة تعدي قدام حساس المعادن</span>
               </div>
               <span id="sim-action-pill" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-bold text-xs self-start sm:self-auto">
-                النظام جاهز للفرز الآلي
+                جاهز للتشغيل
               </span>
             </div>
 
@@ -901,19 +980,19 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
               <div class="p-3.5 rounded-xl bg-[#06090e]/90 border border-white/10">
                 <span class="font-black text-amber-300">1.</span>
-                <span class="text-slate-200 font-semibold">وضع القطعة (بلاستيك أو معدن) على السير الناقل.</span>
+                <span class="text-slate-200 font-semibold">وضع القطعة (بلاستيك أو معدن) على بداية السير الناقل.</span>
               </div>
               <div class="p-3.5 rounded-xl bg-[#06090e]/90 border border-white/10">
                 <span class="font-black text-amber-300">2.</span>
-                <span class="text-slate-200 font-semibold">حساس المعادن يحدد نوع القطعة ويرسل الإشارة للـ Arduino.</span>
+                <span class="text-slate-200 font-semibold">حساس المعادن بيكتشف نوع القطعة ويبعت إشارة للـ Arduino.</span>
               </div>
               <div class="p-3.5 rounded-xl bg-[#06090e]/90 border border-white/10">
                 <span class="font-black text-sky-300">3.</span>
-                <span class="text-slate-200 font-semibold">البلاستيك يتوجه بالبوابة إلى صندوق البلاستيك المخصص.</span>
+                <span class="text-slate-200 font-semibold">لو بلاستيك، البوابة بتوجهها مباشرة لصندوق البلاستيك.</span>
               </div>
               <div class="p-3.5 rounded-xl bg-[#06090e]/90 border border-white/10">
                 <span class="font-black text-emerald-300">4.</span>
-                <span class="text-slate-200 font-semibold">المعدن يكمل مساره وينقل عبر عربة تتبع الخط لمحطة التفريغ.</span>
+                <span class="text-slate-200 font-semibold">لو معدن، بتكمل لعربية تتبع الخط وتروح لمحطة التفريغ.</span>
               </div>
             </div>
           </div>
@@ -922,20 +1001,20 @@
             <div class="royal-card p-6 space-y-3">
               <div class="flex items-center gap-2.5 text-amber-300">
                 <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center font-black">⚠️</span>
-                <h3 class="text-lg font-black text-white">المشكلة التي يعالجها المشروع</h3>
+                <h3 class="text-lg font-black text-white">المشكلة اللي بنحلها</h3>
               </div>
               <p class="text-slate-300 text-sm leading-relaxed">
-                تتمثل المشكلة في صعوبة فرز المخلفات البلاستيكية والمعدنية يدويًا، وما تتطلبه هذه العملية من وقت وجهد مستمر، بالإضافة إلى اختلاط المواد القابلة لإعادة التدوير مما يؤدي إلى صعوبة جمعها والاستفادة منها، كما أن نقل المخلفات المعدنية إلى أماكن التجميع والتفريغ يتطلب تدخلاً بشريًا مستمرًا.
+                فصل المخلفات البلاستيكية عن المعدنية يدويًا بياخد وقت ومجهود كبير جدًا، واختلاطهم ببعض بيصعّب عملية إعادة التدوير. كمان نقل المعادن المتجمعة لمكان التفريغ بيحتاج متابعة مستمرة من العمال.
               </p>
             </div>
 
             <div class="royal-card p-6 space-y-3">
               <div class="flex items-center gap-2.5 text-emerald-300">
                 <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center font-black">💡</span>
-                <h3 class="text-lg font-black text-white">الحل المقترح</h3>
+                <h3 class="text-lg font-black text-white">الحل اللي بنقدمه</h3>
               </div>
               <p class="text-slate-300 text-sm leading-relaxed">
-                يقدم المشروع نظامًا آليًا منخفض التكلفة نسبيًا يساعد على فصل المخلفات البلاستيكية عن المعدنية، وتقليل التدخل البشري في عملية الفرز، وتنظيم عملية جمع ونقل المعادن إلى محطة تفريغ محددة، بما يساهم في تحسين كفاءة إدارة المخلفات القابلة لإعادة التدوير.
+                صممنا نظام فرز آلي بتكلفة مناسبة يفصل البلاستيك عن المعدن أوتوماتيك من غير تدخل بشري، وينقل المعادن بعربية ذاتية الحركة لمكان التفريغ المخصص ليها بكل سهولة.
               </p>
             </div>
 
@@ -945,21 +1024,21 @@
                 <h3 class="text-lg font-black text-white">أهداف المشروع</h3>
               </div>
               <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-amber-400">
-                <li>أتمتة عملية فرز المخلفات البلاستيكية والمعدنية.</li>
-                <li>تقليل الوقت والجهد المستخدمين في الفرز اليدوي.</li>
-                <li>تحسين تنظيم جمع المخلفات القابلة لإعادة التدوير.</li>
-                <li>تنفيذ نظام آلي لنقل المعادن إلى محطة تفريغ.</li>
-                <li>تطبيق مفاهيم الأنظمة المدمجة والحساسات والتحكم في نموذج عملي قابل للتطوير.</li>
+                <li>أتمتة فرز البلاستيك والمعادن بدقة وسرعة.</li>
+                <li>توفير الوقت والمجهود المبذول في الفرز اليدوي.</li>
+                <li>تسهيل تجميع المواد القابلة لإعادة التدوير.</li>
+                <li>نقل المعادن تلقائيًا لمحطة التفريغ بعربية تتبع الخط.</li>
+                <li>تطبيق عملي للأنظمة المدمجة والحساسات والتحكم بالـ Arduino.</li>
               </ul>
             </div>
 
             <div class="royal-card p-6 space-y-3">
               <div class="flex items-center gap-2.5 text-emerald-300">
                 <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center font-black">⚙️</span>
-                <h3 class="text-lg font-black text-white">طريقة التنفيذ</h3>
+                <h3 class="text-lg font-black text-white">خطوات التنفيذ</h3>
               </div>
               <p class="text-slate-300 text-sm leading-relaxed">
-                يتم تنفيذ نموذج أولي لنظام فرز آلي يتكون من سير ناقل رئيسي، وحساس للكشف عن المعادن، وبوابة ميكانيكية بمحرك سيرفو، ووحدة تحكم إلكترونية <span class="text-amber-300 font-bold" dir="ltr">Arduino</span>. تُوجّه البلاستيك إلى صندوق البلاستيك، بينما تمر القطعة المعدنية عند فتح البوابة لتنزل عبر مسار مائل إلى عربة بعجلات تتحرك بنظام تتبع الخط نحو محطة التفريغ ثم تعود تلقائيًا لاستكمال التجميع.
+                المشروع مكون من سير ناقل رئيسي وحساس كشف معادن وبوابة بتتحرك بموتور سيرفو متوصلين بـ <span class="text-amber-300 font-bold" dir="ltr">Arduino</span>. البلاستيك بيتوجه لصندوقه، والمعدن بيكمل على مجرى مائل ينزل جوه عربية تتبع الخط اللي بتوصله لمحطة التفريغ وترجع مكانها تاني.
               </p>
             </div>
           </div>
@@ -977,29 +1056,29 @@
                 💬
               </div>
               <div>
-                <span class="text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider">تنبيه رسمي للفريق</span>
+                <span class="text-[11px] font-extrabold text-emerald-300 tracking-wider">تنبيه مهم</span>
                 <p class="text-base sm:text-lg font-black text-white mt-0.5">
-                  تابع جروب التيم علي واتساب علشان تعرف ميعاد الميتنج القادم
+                  تابع جروب التيم على واتساب أول بأول علشان تعرف ميعاد الميتنج الجاي
                 </p>
               </div>
             </div>
             <span
               class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold self-start sm:self-auto shrink-0"
             >
-              WhatsApp Group Active
+              جروب التيم
             </span>
           </div>
 
           <div class="royal-card p-6 sm:p-8 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">سجل حضور الميتنج الخاص بك</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-white">سجل حضورك في الميتنجات</h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  يظهر هنا سجل الحضور الخاص بـ <span id="meeting-owner-name" class="text-amber-300 font-bold"></span> فقط.
+                  حالة الحضور والغياب الخاصة بـ <span id="meeting-owner-name" class="text-amber-300 font-bold"></span>.
                 </p>
               </div>
               <span class="px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-extrabold self-start sm:self-auto">
-                سجل شخصي آمن
+                سجلك الشخصي
               </span>
             </div>
 
@@ -1010,9 +1089,9 @@
           <div class="royal-card p-6 sm:p-8 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">مواعيد الميتنجات القادمة</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-white">مواعيد الميتنجات الجاية</h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  المواعيد المعلنة من إدارة التيم والمشرفة لكافة أعضاء الفريق مع العداد التنازلي المباشر.
+                  المواعيد اللي بيحددها الليدرز أو المشرفة للتيم بالعداد التنازلي.
                 </p>
               </div>
               <span
@@ -1032,13 +1111,13 @@
           <div class="royal-card p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">الدرجات والتقييم الشخصي</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-white">درجاتك وتقييمك في المشروع</h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  عرض الدرجة الخاصة بحسابك فقط (<span id="grades-owner-name" class="text-amber-300 font-bold"></span>).
+                  الدرجة المسجلة لحساب <span id="grades-owner-name" class="text-amber-300 font-bold"></span>.
                 </p>
               </div>
               <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold self-start sm:self-auto">
-                تقييم معتمد للفريق
+                تقييم التيم
               </span>
             </div>
 
@@ -1051,9 +1130,9 @@
           <div class="royal-card p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">المهام والتاسكات المطلوبة</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-white">التاسكات المطلوبة منك</h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  المهام الموجهة للتيم بالكامل أو المخصصة لك شخصيًا.
+                  التاسكات العامة للتيم، أو تاسكات تيم السوفت والهارد، أو تاسكات خاصة بيك.
                 </p>
               </div>
               <button
@@ -1061,7 +1140,7 @@
                 type="button"
                 class="px-4 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/35 text-amber-200 text-xs font-extrabold transition-all cursor-pointer self-start sm:self-auto"
               >
-                🔄 تحديث المهام
+                🔄 تحديث التاسكات
               </button>
             </div>
 
@@ -1074,33 +1153,183 @@
           <div class="royal-card p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
-                <h3 class="text-xl sm:text-2xl font-black text-white">قائمة أعضاء فريق Brainx Team</h3>
+                <h3 class="text-xl sm:text-2xl font-black text-white">أعضاء Brainx Team</h3>
                 <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  جميع أعضاء الفريق (24 عضوًا) — الفرقة الثانية، تكنولوجيا المعلومات، جامعة برج العرب التكنولوجية.
+                  كل أعضاء الفريق (24 عضو) وتقسيمهم بين تيم السوفت وير وتيم الهارد وير.
                 </p>
               </div>
-              <span class="px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold self-start sm:self-auto">
-                24 عضوًا
-              </span>
+              <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold">
+                  24 عضو
+                </span>
+              </div>
+            </div>
+
+            <!-- Filter Pills for Team Members Directory -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-dir-filter="all"
+                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 transition-all cursor-pointer"
+              >
+                الكل (24)
+              </button>
+              <button
+                type="button"
+                data-dir-filter="soft"
+                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-200 transition-all cursor-pointer"
+              >
+                💻 تيم السوفت وير
+              </button>
+              <button
+                type="button"
+                data-dir-filter="hard"
+                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 transition-all cursor-pointer"
+              >
+                🔧 تيم الهارد وير
+              </button>
             </div>
 
             <div id="team-members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
           </div>
         </section>
+
+        <!-- TAB 6: TRACK LEADER MANAGEMENT PANEL (إدارة تيم السوفت / الهارد) -->
+        <section id="panel-leaderManage" class="member-panel hidden animate-panel-in space-y-6">
+          <div id="leader-panel-banner" class="royal-card-sky p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-black">
+                <span id="leader-panel-badge">💻 صلاحية ليدر تيم السوفت</span>
+              </div>
+              <h3 id="leader-panel-heading" class="text-xl sm:text-2xl font-black text-white">
+                إدارة تاسكات وأعضاء تيم السوفت وير
+              </h3>
+              <p id="leader-panel-sub" class="text-xs sm:text-sm text-slate-300">
+                من هنا تقدر تضيف تاسكات لتيمك أو لعضو معين في التيم، وتتابع حالة تسليم التاسكات عندهم.
+              </p>
+            </div>
+            <span
+              id="leader-team-count-pill"
+              class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-amber-200 text-xs sm:text-sm font-black self-start sm:self-center shrink-0"
+            >
+              0 أعضاء في تيمك
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Add Task Form for Track Leader -->
+            <div class="lg:col-span-5 royal-card p-6 space-y-4">
+              <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+                <span class="text-xl">➕</span>
+                <h4 id="leader-add-task-title" class="text-lg font-black text-white">إضافة تاسك جديد لتيمك</h4>
+              </div>
+
+              <form id="leader-add-task-form" class="space-y-4">
+                <div>
+                  <label for="leader-task-title" class="block text-xs font-extrabold text-amber-200 mb-1.5">عنوان التاسك</label>
+                  <input
+                    type="text"
+                    id="leader-task-title"
+                    required
+                    placeholder="اكتب اسم التاسك..."
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                  />
+                </div>
+
+                <div>
+                  <label for="leader-task-target" class="block text-xs font-extrabold text-amber-200 mb-1.5">التاسك لمين؟</label>
+                  <select
+                    id="leader-task-target"
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                  ></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="leader-task-priority" class="block text-xs font-extrabold text-amber-200 mb-1.5">الأهمية</label>
+                    <select
+                      id="leader-task-priority"
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                    >
+                      <option value="عالية">عالية</option>
+                      <option value="متوسطة" selected>متوسطة</option>
+                      <option value="عادية">عادية</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="leader-task-deadline" class="block text-xs font-extrabold text-amber-200 mb-1.5">آخر ميعاد للتسليم</label>
+                    <input
+                      type="text"
+                      id="leader-task-deadline"
+                      placeholder="مثال: 05/12/2026"
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="leader-task-desc" class="block text-xs font-extrabold text-amber-200 mb-1.5">تفاصيل المطلوب</label>
+                  <textarea
+                    id="leader-task-desc"
+                    rows="3"
+                    required
+                    placeholder="اشرح المطلوب تنفيذه في التاسك..."
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(56,189,248,0.25)] hover:from-sky-300 hover:to-emerald-300 transition-all cursor-pointer"
+                >
+                  🚀 نشر التاسك للتيم
+                </button>
+              </form>
+            </div>
+
+            <!-- Tasks List & Team Members Overview for Track Leader -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="royal-card p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">📋</span>
+                    <h4 class="text-lg font-black text-white">تاسكات تيمك الحالية</h4>
+                  </div>
+                  <span id="leader-tasks-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                    0 تاسكات
+                  </span>
+                </div>
+
+                <div id="leader-tasks-list" class="space-y-3 max-h-[340px] overflow-y-auto pr-1"></div>
+              </div>
+
+              <div class="royal-card p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">👥</span>
+                    <h4 id="leader-members-list-title" class="text-lg font-black text-white">أعضاء تيمك</h4>
+                  </div>
+                </div>
+                <div id="leader-team-members-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- ======================================================= -->
-      <!-- ADMIN COMMAND DASHBOARD (لوحة تحكم الأدمن)              -->
+      <!-- ADMIN COMMAND DASHBOARD (لوحة تحكم الأدمن - نظام السلايدات) -->
       <!-- ======================================================= -->
       <div id="admin-workspace" class="hidden animate-panel-in space-y-6">
         <div class="royal-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 border border-amber-400/35">
           <div class="space-y-1.5">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-black">
-              <span id="admin-banner-badge">👑 لوحة قيادة الأدمن الملكية</span>
+              <span id="admin-banner-badge">👑 لوحة تحكم الأدمن</span>
             </div>
             <h2 id="admin-main-heading" class="text-2xl sm:text-3xl font-black text-white">إدارة مهام ودرجات وحضور Brainx Team</h2>
             <p class="text-xs sm:text-sm text-slate-300">
-              أي تاسك أو درجة أو تحديث حضور تضيفه هنا يتم حفظه ومزامنته مباشرة مع أعضاء الفريق.
+              اختار السلايد اللي عايز تعدل فيه: التاسكات، الميتنجات، توزيع تيم السوفت والهارد، أو الدرجات والحضور وتصدير التقارير.
             </p>
           </div>
 
@@ -1110,14 +1339,14 @@
               type="button"
               class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
             >
-              👁️ معاينة واجهة العضو
+              👁️ عرض واجهة العضو
             </button>
             <button
               id="admin-reload-data-btn"
               type="button"
               class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
             >
-              🔄 مزامنة البيانات
+              🔄 تحديث البيانات
             </button>
           </div>
         </div>
@@ -1125,11 +1354,11 @@
         <!-- Admin KPI Summary Cards -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">إجمالي أعضاء الفريق</p>
+            <p class="text-xs text-slate-400 font-bold">عدد أعضاء التيم</p>
             <p class="text-2xl sm:text-3xl font-black text-amber-300 mt-1">24</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">التاسكات النشطة</p>
+            <p class="text-xs text-slate-400 font-bold">التاسكات الحالية</p>
             <p id="admin-stat-tasks" class="text-2xl sm:text-3xl font-black text-emerald-300 mt-1">0</p>
           </div>
           <div class="royal-card p-5">
@@ -1137,275 +1366,508 @@
             <p id="admin-stat-present" class="text-2xl sm:text-3xl font-black text-white mt-1">23 / 24</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">الدرجة القياسية</p>
-            <p class="text-2xl sm:text-3xl font-black text-amber-200 mt-1">60 / 60</p>
+            <p class="text-xs text-slate-400 font-bold">تيم السوفت / الهارد</p>
+            <p id="admin-stat-tracks" class="text-lg sm:text-xl font-black text-sky-300 mt-1.5">0 سوفت • 0 هارد</p>
           </div>
         </div>
 
-        <!-- Admin Main Grid: Add Task + Manage Existing Tasks -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 royal-card p-6 space-y-4">
-            <div class="flex items-center gap-2 border-b border-white/10 pb-3">
-              <span class="text-xl">➕</span>
-              <h3 class="text-lg font-black text-white">إضافة تاسك جديد</h3>
-            </div>
+        <!-- Admin Slides Navigation Bar -->
+        <div class="royal-card p-2.5 flex items-center gap-2 overflow-x-auto border border-amber-400/25">
+          <button
+            type="button"
+            data-admin-slide="tasks"
+            class="admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>📋</span>
+            <span>التاسكات</span>
+          </button>
+          <button
+            type="button"
+            data-admin-slide="meetings"
+            class="admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>📅</span>
+            <span>الميتنجات</span>
+          </button>
+          <button
+            type="button"
+            data-admin-slide="tracks"
+            class="admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>💻🔧</span>
+            <span>توزيع السوفت والهارد</span>
+          </button>
+          <button
+            type="button"
+            data-admin-slide="grades"
+            class="admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>🏅</span>
+            <span>الدرجات والحضور</span>
+          </button>
+          <button
+            type="button"
+            data-admin-slide="reports"
+            class="admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2"
+          >
+            <span>🖨️</span>
+            <span>التقارير والطباعة PDF</span>
+          </button>
+        </div>
 
-            <form id="admin-add-task-form" class="space-y-4">
-              <div>
-                <label for="task-title" class="block text-xs font-extrabold text-amber-200 mb-1.5">عنوان التاسك</label>
-                <input
-                  type="text"
-                  id="task-title"
-                  required
-                  placeholder="مثال: تجهيز دائرة حساس المعادن"
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
-                />
+        <!-- ===================================================== -->
+        <!-- SLIDE 1: TASKS MANAGEMENT (إدارة التاسكات)            -->
+        <!-- ===================================================== -->
+        <div id="admin-slide-tasks" class="admin-slide-panel animate-panel-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 royal-card p-6 space-y-4">
+              <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+                <span class="text-xl">➕</span>
+                <h3 class="text-lg font-black text-white">إضافة تاسك جديد</h3>
               </div>
 
-              <div>
-                <label for="task-target" class="block text-xs font-extrabold text-amber-200 mb-1.5">توجيه التاسك إلى</label>
-                <select
-                  id="task-target"
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
-                >
-                  <option value="all">جميع أعضاء التيم (الكل)</option>
-                </select>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form id="admin-add-task-form" class="space-y-4">
                 <div>
-                  <label for="task-priority" class="block text-xs font-extrabold text-amber-200 mb-1.5">الأولوية</label>
-                  <select
-                    id="task-priority"
-                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
-                  >
-                    <option value="عالية">عالية</option>
-                    <option value="متوسطة" selected>متوسطة</option>
-                    <option value="عادية">عادية</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label for="task-deadline" class="block text-xs font-extrabold text-amber-200 mb-1.5">موعد التسليم</label>
+                  <label for="task-title" class="block text-xs font-extrabold text-amber-200 mb-1.5">عنوان التاسك</label>
                   <input
                     type="text"
-                    id="task-deadline"
-                    placeholder="مثال: 05/12/2026"
+                    id="task-title"
+                    required
+                    placeholder="مثال: تجهيز دائرة حساس المعادن أو كود الأردوينو"
                     class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label for="task-desc" class="block text-xs font-extrabold text-amber-200 mb-1.5">تفاصيل التاسك</label>
-                <textarea
-                  id="task-desc"
-                  rows="3"
-                  required
-                  placeholder="اكتب شرحًا واضحًا للمطلوب تنفيذه..."
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-amber-400"
-                ></textarea>
-              </div>
+                <div>
+                  <label for="task-target" class="block text-xs font-extrabold text-amber-200 mb-1.5">التاسك لمين؟</label>
+                  <select
+                    id="task-target"
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
+                  >
+                    <option value="all">جميع أعضاء التيم (الكل)</option>
+                    <option value="team:soft">💻 تيم السوفت وير بالكامل</option>
+                    <option value="team:hard">🔧 تيم الهارد وير بالكامل</option>
+                    <option value="team:both">⚡ تيم السوفت والهارد معًا</option>
+                  </select>
+                </div>
 
-              <button
-                type="submit"
-                class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(229,193,88,0.25)] hover:from-amber-200 hover:to-emerald-200 transition-all cursor-pointer"
-              >
-                🚀 نشر التاسك للفريق
-              </button>
-            </form>
-          </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="task-priority" class="block text-xs font-extrabold text-amber-200 mb-1.5">الأهمية</label>
+                    <select
+                      id="task-priority"
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
+                    >
+                      <option value="عالية">عالية</option>
+                      <option value="متوسطة" selected>متوسطة</option>
+                      <option value="عادية">عادية</option>
+                    </select>
+                  </div>
 
-          <div class="lg:col-span-7 royal-card p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-xl">📋</span>
-                <h3 class="text-lg font-black text-white">المهام المضافة حاليًا</h3>
-              </div>
-              <span id="admin-tasks-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                0 مهام
-              </span>
+                  <div>
+                    <label for="task-deadline" class="block text-xs font-extrabold text-amber-200 mb-1.5">آخر ميعاد للتسليم</label>
+                    <input
+                      type="text"
+                      id="task-deadline"
+                      placeholder="مثال: 05/12/2026"
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="task-desc" class="block text-xs font-extrabold text-amber-200 mb-1.5">تفاصيل التاسك</label>
+                  <textarea
+                    id="task-desc"
+                    rows="3"
+                    required
+                    placeholder="اكتب المطلوب تنفيذه بوضوح..."
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-amber-400"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(229,193,88,0.25)] hover:from-amber-200 hover:to-emerald-200 transition-all cursor-pointer"
+                >
+                  🚀 نشر التاسك للتيم
+                </button>
+              </form>
             </div>
 
-            <div id="admin-tasks-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+            <div class="lg:col-span-7 royal-card p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">📋</span>
+                  <h3 class="text-lg font-black text-white">التاسكات المنشورة حاليًا</h3>
+                </div>
+                <span id="admin-tasks-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+                  0 تاسكات
+                </span>
+              </div>
+
+              <div id="admin-tasks-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Admin Meetings Scheduler Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 royal-card-emerald p-6 space-y-4">
-            <div class="flex items-center gap-2 border-b border-white/10 pb-3">
-              <span class="text-xl">📅</span>
-              <h3 class="text-lg font-black text-white">إضافة موعد ميتنج جديد</h3>
-            </div>
-
-            <form id="admin-add-meeting-form" class="space-y-4">
-              <div>
-                <label for="meeting-title-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">عنوان / موضوع الميتنج</label>
-                <input
-                  type="text"
-                  id="meeting-title-input"
-                  required
-                  placeholder="مثال: ميتنج مراجعة دائرة الأردوينو والسير"
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
-                />
+        <!-- ===================================================== -->
+        <!-- SLIDE 2: MEETINGS SCHEDULER (إدارة الميتنجات)         -->
+        <!-- ===================================================== -->
+        <div id="admin-slide-meetings" class="admin-slide-panel hidden animate-panel-in">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 royal-card-emerald p-6 space-y-4">
+              <div class="flex items-center gap-2 border-b border-white/10 pb-3">
+                <span class="text-xl">📅</span>
+                <h3 class="text-lg font-black text-white">إضافة ميعاد ميتنج جديد</h3>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form id="admin-add-meeting-form" class="space-y-4">
                 <div>
-                  <label for="meeting-date-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">التاريخ</label>
+                  <label for="meeting-title-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">موضوع الميتنج</label>
                   <input
                     type="text"
-                    id="meeting-date-input"
+                    id="meeting-title-input"
                     required
-                    dir="ltr"
-                    placeholder="مثال: 2026-12-05 أو 05/12/2026"
-                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold text-center focus:outline-none focus:border-emerald-400"
+                    placeholder="مثال: ميتنج مراجعة كود الأردوينو والسير"
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="meeting-date-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">التاريخ</label>
+                    <input
+                      type="text"
+                      id="meeting-date-input"
+                      required
+                      dir="ltr"
+                      placeholder="مثال: 2026-12-05 أو 05/12/2026"
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold text-center focus:outline-none focus:border-emerald-400"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="meeting-time-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">الساعة</label>
+                    <input
+                      type="time"
+                      id="meeting-time-input"
+                      required
+                      class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="meeting-location-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">المكان أو لينك الميتنج</label>
+                  <input
+                    type="text"
+                    id="meeting-location-input"
+                    required
+                    placeholder="مثال: أونلاين Google Meet أو مبنى المعامل"
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
                   />
                 </div>
 
                 <div>
-                  <label for="meeting-time-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">وقت الميتنج (الساعة)</label>
-                  <input
-                    type="time"
-                    id="meeting-time-input"
-                    required
-                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
-                  />
+                  <label for="meeting-notes-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">ملاحظات (اختياري)</label>
+                  <textarea
+                    id="meeting-notes-input"
+                    rows="2"
+                    placeholder="اكتب الحاجات المطلوب تجهيزها قبل الميتنج..."
+                    class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-emerald-400"
+                  ></textarea>
                 </div>
-              </div>
 
-              <div>
-                <label for="meeting-location-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">المكان أو لينك الأونلاين</label>
-                <input
-                  type="text"
-                  id="meeting-location-input"
-                  required
-                  placeholder="مثال: أونلاين Google Meet أو مبنى المعامل"
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-emerald-400"
-                />
-              </div>
-
-              <div>
-                <label for="meeting-notes-input" class="block text-xs font-extrabold text-emerald-200 mb-1.5">ملاحظات أو أجندة الميتنج (اختياري)</label>
-                <textarea
-                  id="meeting-notes-input"
-                  rows="2"
-                  placeholder="اكتب النقاط المطلوب تجهيزها قبل الميتنج..."
-                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-emerald-400"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(16,185,129,0.28)] transition-all cursor-pointer"
-              >
-                📢 نشر موعد الميتنج والعداد للتيم
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-7 royal-card p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-xl">🗓️</span>
-                <h3 class="text-lg font-black text-white">مواعيد الميتنجات والتحكم بالوقت (بالدقيقة)</h3>
-              </div>
-              <span id="admin-meetings-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
-                0 مواعيد
-              </span>
+                <button
+                  type="submit"
+                  class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(16,185,129,0.28)] transition-all cursor-pointer"
+                >
+                  📢 نشر ميعاد الميتنج
+                </button>
+              </form>
             </div>
 
-            <div id="admin-meetings-list" class="space-y-3 max-h-[450px] overflow-y-auto pr-1"></div>
+            <div class="lg:col-span-7 royal-card p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🗓️</span>
+                  <h3 class="text-lg font-black text-white">مواعيد الميتنجات وتعديل الوقت بالدقيقة</h3>
+                </div>
+                <span id="admin-meetings-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
+                  0 مواعيد
+                </span>
+              </div>
+
+              <div id="admin-meetings-list" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
           </div>
         </div>
 
-        <!-- Admin Grades & Attendance Editor -->
-        <div class="royal-card p-6 sm:p-8 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
-            <div>
-              <h3 class="text-xl font-black text-white">تعديل الدرجات وحضور الميتنجات للأعضاء</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                اختر الميتنج والعضو لتسجيل حضوره وغيابه لكل ميتنج على حدة، بالإضافة لتعديل الدرجة الإجمالية (من 60).
-              </p>
+        <!-- ===================================================== -->
+        <!-- SLIDE 3: SOFT & HARD TEAMS ASSIGNMENT (توزيع التيمات) -->
+        <!-- ===================================================== -->
+        <div id="admin-slide-tracks" class="admin-slide-panel hidden animate-panel-in space-y-6">
+          <div class="royal-card p-6 sm:p-8 space-y-5 border border-sky-400/30">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <h3 class="text-xl font-black text-white">توزيع الأعضاء على تيم السوفت وتيم الهارد</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  اختار العضو وحدد مكانه (سوفت وير، هارد وير، أو الاتنين مع بعض علشان يظهر في القائمتين وتوصله تاسكاتهم).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-black">
+                <span class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-200 border border-sky-400/35">💻 ليدر السوفت: محمد منير</span>
+                <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-200 border border-amber-400/35">🔧 ليدر الهارد: رزان</span>
+              </div>
             </div>
+
+            <form id="admin-track-assign-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-5">
+                <label for="track-member-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">اختار العضو</label>
+                <select
+                  id="track-member-select"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                ></select>
+              </div>
+
+              <div class="md:col-span-4">
+                <label for="track-type-select" class="block text-xs font-extrabold text-sky-200 mb-1.5">التيم</label>
+                <select
+                  id="track-type-select"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-sky-400/35 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                >
+                  <option value="soft">💻 تيم السوفت وير (Software)</option>
+                  <option value="hard">🔧 تيم الهارد وير (Hardware)</option>
+                  <option value="both">⚡ تيم السوفت والهارد مع بعض (الاتنين)</option>
+                  <option value="none">➖ لسه متحددش</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <button
+                  type="submit"
+                  class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:from-sky-300 hover:to-emerald-300 text-slate-950 font-black text-sm transition-all shadow-[0_8px_22px_rgba(56,189,248,0.28)] cursor-pointer"
+                >
+                  💾 حفظ التوزيع
+                </button>
+              </div>
+            </form>
           </div>
 
-          <form id="admin-member-record-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-            <div class="md:col-span-2">
-              <label for="record-meeting-select" class="block text-xs font-extrabold text-emerald-200 mb-1.5">اختر الميتنج</label>
-              <select
-                id="record-meeting-select"
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-emerald-400/30 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
-              ></select>
+          <!-- Dual Side-by-Side Lists for Soft Team & Hard Team -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Soft Team Column -->
+            <div class="royal-card p-6 space-y-4 border border-sky-400/30">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">💻</span>
+                  <h4 class="text-lg font-black text-sky-200">تيم السوفت وير (Software Team)</h4>
+                </div>
+                <span id="soft-team-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 text-sky-200 border border-sky-400/35">
+                  0 أعضاء
+                </span>
+              </div>
+              <div id="admin-soft-team-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
             </div>
 
-            <div class="md:col-span-2">
-              <label for="record-member-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">اختر العضو</label>
-              <select
-                id="record-member-select"
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
-              ></select>
+            <!-- Hard Team Column -->
+            <div class="royal-card p-6 space-y-4 border border-amber-400/30">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">🔧</span>
+                  <h4 class="text-lg font-black text-amber-200">تيم الهارد وير (Hardware Team)</h4>
+                </div>
+                <span id="hard-team-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
+                  0 أعضاء
+                </span>
+              </div>
+              <div id="admin-hard-team-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
             </div>
+          </div>
+        </div>
 
-            <div>
-              <label for="record-attendance-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">حالة الحضور في هذا الميتنج</label>
-              <select
-                id="record-attendance-select"
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
-              >
-                <option value="تم الحضور">تم الحضور</option>
-                <option value="لم يتم الحضور">لم يتم الحضور</option>
-                <option value="لم يُرصد بعد">لم يُرصد بعد (قادم)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="record-grade-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">الدرجة الإجمالية (من 60)</label>
-              <input
-                type="number"
-                id="record-grade-input"
-                min="0"
-                max="60"
-                step="0.5"
-                required
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-black focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="record-note-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">ملاحظة على العضو (اختياري)</label>
-              <input
-                type="text"
-                id="record-note-input"
-                placeholder="مثال: التزام ممتاز بتسليم أجزاء النموذج الأولي"
-                class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div class="md:col-span-4 flex justify-end">
+        <!-- ===================================================== -->
+        <!-- SLIDE 4: GRADES & ATTENDANCE (الدرجات والحضور)        -->
+        <!-- ===================================================== -->
+        <div id="admin-slide-grades" class="admin-slide-panel hidden animate-panel-in">
+          <div class="royal-card p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <h3 class="text-xl font-black text-white">تعديل الدرجات وحضور الميتنجات</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                  اختار الميتنج والعضو علشان تسجل حضوره أو غيابه في الميتنج ده، وتعدل درجته الإجمالية (من 60).
+                </p>
+              </div>
               <button
-                type="submit"
-                class="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all shadow-[0_8px_22px_rgba(16,185,129,0.28)] cursor-pointer"
+                type="button"
+                onclick="printGradesAndAttendanceReport()"
+                class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-200 text-xs font-black transition-all cursor-pointer self-start sm:self-auto"
               >
-                💾 حفظ الحضور والدرجة
+                🖨️ طباعة كشف الدرجات والحضور PDF
               </button>
             </div>
-          </form>
 
-          <div class="overflow-x-auto pt-2">
-            <table class="w-full text-right border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="border-b border-amber-400/20 text-amber-200">
-                  <th class="py-3 px-3 font-extrabold">#</th>
-                  <th class="py-3 px-3 font-extrabold">اسم العضو</th>
-                  <th class="py-3 px-3 font-extrabold">الصفة</th>
-                  <th id="admin-table-meeting-col" class="py-3 px-3 font-extrabold">حضور الميتنج المحدد</th>
-                  <th class="py-3 px-3 font-extrabold">الدرجة</th>
-                </tr>
-              </thead>
-              <tbody id="admin-members-table-body" class="divide-y divide-white/5 text-slate-200"></tbody>
-            </table>
+            <form id="admin-member-record-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+              <div class="md:col-span-2">
+                <label for="record-meeting-select" class="block text-xs font-extrabold text-emerald-200 mb-1.5">اختار الميتنج</label>
+                <select
+                  id="record-meeting-select"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-emerald-400/30 text-white text-sm font-bold focus:outline-none focus:border-emerald-400"
+                ></select>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="record-member-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">اختار العضو</label>
+                <select
+                  id="record-member-select"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
+                ></select>
+              </div>
+
+              <div>
+                <label for="record-attendance-select" class="block text-xs font-extrabold text-amber-200 mb-1.5">الحضور في الميتنج ده</label>
+                <select
+                  id="record-attendance-select"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-amber-400"
+                >
+                  <option value="تم الحضور">تم الحضور</option>
+                  <option value="لم يتم الحضور">لم يتم الحضور</option>
+                  <option value="لم يُرصد بعد">لسه متسجلش (قادم)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="record-grade-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">الدرجة (من 60)</label>
+                <input
+                  type="number"
+                  id="record-grade-input"
+                  min="0"
+                  max="60"
+                  step="0.5"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white text-sm font-black focus:outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="record-note-input" class="block text-xs font-extrabold text-amber-200 mb-1.5">ملاحظة للعضو (اختياري)</label>
+                <input
+                  type="text"
+                  id="record-note-input"
+                  placeholder="مثال: التزام ممتاز في تسليم الشغل"
+                  class="w-full px-4 py-3 rounded-xl bg-[#05070c] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-amber-400"
+                />
+              </div>
+
+              <div class="md:col-span-4 flex justify-end">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all shadow-[0_8px_22px_rgba(16,185,129,0.28)] cursor-pointer"
+                >
+                  💾 حفظ الحضور والدرجة
+                </button>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-amber-400/20 text-amber-200">
+                    <th class="py-3 px-3 font-extrabold">#</th>
+                    <th class="py-3 px-3 font-extrabold">اسم العضو</th>
+                    <th class="py-3 px-3 font-extrabold">الصفة والتيم</th>
+                    <th id="admin-table-meeting-col" class="py-3 px-3 font-extrabold">حضور الميتنج</th>
+                    <th class="py-3 px-3 font-extrabold">الدرجة</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-members-table-body" class="divide-y divide-white/5 text-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- SLIDE 5: PRINT & PDF REPORTS EXPORT (تصدير التقارير)   -->
+        <!-- ===================================================== -->
+        <div id="admin-slide-reports" class="admin-slide-panel hidden animate-panel-in space-y-6">
+          <div class="royal-card p-6 sm:p-8 space-y-6 border border-amber-400/35">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-black mb-1.5">
+                  <span>🖨️ تقارير رسمية جاهزة للطباعة أو الحفظ كـ PDF</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-white">تصدير كشوفات Brainx Team للدكتور المشرف ورئيس القسم</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  اختر نوع الكشف المطلوب وستفتح لك معاينة التقرير مباشرة داخل الصفحة للطباعة أو الحفظ كـ PDF بدون حظر من المتصفح.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Report Card 1: Grades & Attendance -->
+              <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-emerald-400/35 flex flex-col justify-between gap-5">
+                <div class="space-y-2.5">
+                  <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-2xl">
+                    📊
+                  </div>
+                  <h4 class="text-lg font-black text-white">كشف الحضور والدرجات الشامل</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    جدول رسمي يضم الـ 24 عضوًا بالأرقام الجامعية والصفة وحالة الحضور في جميع الميتنجات المسجلة والدرجة النهائية من 60.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="printGradesAndAttendanceReport()"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(16,185,129,0.25)] cursor-pointer"
+                >
+                  🖨️ معاينة وطباعة PDF
+                </button>
+              </div>
+
+              <!-- Report Card 2: Soft & Hard Teams Distribution -->
+              <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-sky-400/35 flex flex-col justify-between gap-5">
+                <div class="space-y-2.5">
+                  <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-2xl">
+                    💻🔧
+                  </div>
+                  <h4 class="text-lg font-black text-white">كشف توزيع تيم السوفت والهارد</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    تقرير منظم يوضح أعضاء تيم السوفت وير بقيادة محمد منير، وأعضاء تيم الهارد وير بقيادة رزان، والأعضاء المشتركين بين التيمين.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="printTeamsDistributionReport()"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-300 text-slate-950 font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(56,189,248,0.25)] cursor-pointer"
+                >
+                  🖨️ معاينة وطباعة PDF
+                </button>
+              </div>
+
+              <!-- Report Card 3: Full Project & Tasks Summary -->
+              <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-amber-400/35 flex flex-col justify-between gap-5">
+                <div class="space-y-2.5">
+                  <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-2xl">
+                    📑
+                  </div>
+                  <h4 class="text-lg font-black text-white">التقرير المتكامل للمشروع والتاسكات</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    ملف شامل يجمع ملخص فكرة مشروع فرز المخلفات، قائمة المهام المنفذة والجارية، وكشف أعضاء الفريق بالكامل للتسليم الرسمي.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="printFullProjectReport()"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-300 text-slate-950 font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(229,193,88,0.25)] cursor-pointer"
+                >
+                  🖨️ معاينة وطباعة PDF
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1422,25 +1884,44 @@
     const ADMIN_ACCOUNTS = {
       '01095088768': {
         name: 'حساب الأدمن — إدارة Brainx Team',
-        roleLabel: 'أدمن النظام',
-        bannerBadge: '👑 لوحة قيادة الأدمن الملكية',
-        heading: 'إدارة مهام ودرجات وحضور Brainx Team',
-        greeting: 'مرحباً بك في لوحة قيادة الأدمن',
+        roleLabel: 'أدمن التيم',
+        bannerBadge: '👑 لوحة تحكم الأدمن',
+        heading: 'إدارة تاسكات ودرجات وحضور Brainx Team',
+        greeting: 'أهلاً بيك في لوحة تحكم الأدمن',
         previewMemberId: '2520734',
       },
       '3061219': {
         name: 'كارما هاني محمود انور — مشرفة التيم',
         roleLabel: 'مشرف التيم • أدمن',
         bannerBadge: '🌟 لوحة تحكم المشرفة — كارما هاني محمود انور',
-        heading: 'إدارة مهام ودرجات وحضور Brainx Team (مشرفة التيم)',
-        greeting: 'أهلاً بكِ، كارما هاني محمود انور (مشرفة التيم)',
+        heading: 'إدارة تاسكات ودرجات وحضور Brainx Team',
+        greeting: 'أهلاً بيكي يا كارما (مشرفة التيم)',
         previewMemberId: '2520698',
       },
     };
+
+    const TRACK_LEADER_ACCOUNTS = {
+      '01229506254': {
+        memberId: '2520836',
+        track: 'soft',
+        trackLabel: 'تيم السوفت وير',
+        leaderTitle: 'ليدر تيم السوفت',
+        greeting: 'أهلاً بيك يا محمد منير (ليدر تيم السوفت)',
+      },
+      '29102015': {
+        memberId: '2520402',
+        track: 'hard',
+        trackLabel: 'تيم الهارد وير',
+        leaderTitle: 'ليدر تيم الهارد',
+        greeting: 'أهلاً بيكي يا رزان (ليدر تيم الهارد)',
+      },
+    };
+
     const MEETING_DATE_PRIMARY = '25/11/2026';
     const PRIMARY_MEETING_ID = 'meeting_primary_2026_11_25';
     const MEETING_TAG_PREFIX = '[MEETING]';
     const ATT_TAG_PREFIX = '[ATT]';
+    const TRACK_TAG_PREFIX = '[TRACK]';
 
     function isMeetingRecord(item) {
       return String(item?.title || '').startsWith(MEETING_TAG_PREFIX);
@@ -1448,6 +1929,59 @@
 
     function isAttendanceRecord(item) {
       return String(item?.title || '').startsWith(ATT_TAG_PREFIX);
+    }
+
+    function isTrackRecord(item) {
+      return String(item?.title || '').startsWith(TRACK_TAG_PREFIX);
+    }
+
+    function isSystemRecord(item) {
+      return isMeetingRecord(item) || isAttendanceRecord(item) || isTrackRecord(item);
+    }
+
+    function normalizeTrackValue(rawVal) {
+      const v = String(rawVal || '').trim().toLowerCase();
+      if (v === 'soft' || v === 'سوفت') return 'soft';
+      if (v === 'hard' || v === 'هارد') return 'hard';
+      if (v === 'both' || v === 'سوفت وهارد') return 'both';
+      return 'none';
+    }
+
+    function getMemberTrack(member) {
+      const remoteRec = tasksState.find(
+        (t) => isTrackRecord(t) && String(t.assigned_to || '').trim() === String(member.id)
+      );
+      if (remoteRec && remoteRec.priority) {
+        return normalizeTrackValue(remoteRec.priority);
+      }
+      const ov = memberOverrides[member.id] || {};
+      if (ov.track) {
+        return normalizeTrackValue(ov.track);
+      }
+      return normalizeTrackValue(member.defaultTrack || 'none');
+    }
+
+    function getTrackBadgesHtml(track) {
+      if (track === 'both') {
+        return `
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40">💻 سوفت</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-200 border border-amber-400/40">🔧 هارد</span>
+        `;
+      }
+      if (track === 'soft') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40">💻 تيم السوفت</span>`;
+      }
+      if (track === 'hard') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400/20 text-amber-200 border border-amber-400/40">🔧 تيم الهارد</span>`;
+      }
+      return '';
+    }
+
+    function getTrackLabelText(track) {
+      if (track === 'both') return 'سوفت وهارد معًا';
+      if (track === 'soft') return 'تيم السوفت';
+      if (track === 'hard') return 'تيم الهارد';
+      return '';
     }
 
     function parseMeetingDateTimeMs(dateStr, timeStr) {
@@ -1512,7 +2046,7 @@
     function formatCountdownParts(targetMs, nowMs = Date.now()) {
       const diffMs = targetMs - nowMs;
       if (diffMs <= 0) {
-        return { started: true, text: 'تم بدء الميتنج' };
+        return { started: true, text: 'الميتنج بدأ دلوقتي' };
       }
       const totalSec = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSec / 86400);
@@ -1539,7 +2073,7 @@
 
       return {
         id: String(item.id),
-        title: cleanTitle || 'ميتنج فريق Brainx Team',
+        title: cleanTitle || 'ميتنج Brainx Team',
         rawDate,
         rawTime,
         date: formatMeetingDateDisplay(rawDate),
@@ -1558,11 +2092,11 @@
         if (!targetMs) return;
         const info = formatCountdownParts(targetMs, nowMs);
         if (info.started) {
-          el.textContent = '🟢 تم بدء الميتنج';
+          el.textContent = '🟢 الميتنج بدأ دلوقتي';
           el.className =
             'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse';
         } else {
-          el.textContent = `⏳ متبقي: ${info.text}`;
+          el.textContent = `⏳ باقي: ${info.text}`;
           el.className =
             'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono';
         }
@@ -1578,7 +2112,7 @@
         date: MEETING_DATE_PRIMARY,
         time: '',
         location: 'مقر الفريق / الجامعة',
-        notes: 'ميتنج انطلاق المشروع وتسجيل الحضور المبدئي لأعضاء الفريق',
+        notes: 'ميتنج بداية المشروع وتسجيل الحضور المبدئي لأعضاء التيم',
         isPrimary: true,
       };
       const dynamicMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
@@ -1618,30 +2152,30 @@
     }
 
     const TEAM_MEMBERS = [
-      { id: '2520734', name: 'مازن محمد فوزي ابراهيم عثمان', role: 'قائد الفريق', badge: 'ليدر التيم', attendance: 'تم الحضور', grade: 60 },
-      { id: '2460146', name: 'ملك محمد سيد علي', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2460108', name: 'فاطمة رضا محمود ابو الفتوح', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520836', name: 'محمد منير سعيد رمضان', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520885', name: 'مروان عبد الغفور حسن عبد الرحيم', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521146', name: 'يوسف خميس حامد', role: 'عضو', badge: '', attendance: 'لم يتم الحضور', grade: 57 },
-      { id: '2520259', name: 'بسنت اشرف فتحي خليل', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520281', name: 'جنا محمد السيد محمد احمد موسي', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520437', name: 'زياد أسامة محي محمد علي', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521145', name: 'يوسف خالد إبراهيم محمد', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521137', name: 'يوسف إسماعيل احمد إسماعيل', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520796', name: 'محمد سعيد إبراهيم', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520906', name: 'مريم رجب مرسي اسماعيل', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520709', name: 'كمال الدين محمود محمد محمد', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520698', name: 'كارما هاني محمود انور', role: 'عضو', badge: 'مشرف التيم', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521077', name: 'هاجر حسني ابراهيم علي', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521023', name: 'ندى علي مسعود', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520402', name: 'رزان محمد عبد العاطي محمد السيد رجب', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520925', name: 'مريم هاني مرسي عبد النبي مرسي غنيم', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520404', name: 'رفعت محمد عبد الحسيب', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2520913', name: 'مريم محمد سيد علي احمد سلامه', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2521198', name: 'امينه محمد عبد الستار قطب عوض', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
-      { id: '2540038', name: 'احمد مصطفي فرغلي محمد حسين', role: 'عضو', badge: '', attendance: 60 },
-      { id: '2560056', name: 'جنى ايمن رزق صبرة', role: 'عضو', badge: '', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520734', name: 'مازن محمد فوزي ابراهيم عثمان', role: 'ليدر التيم', badge: 'ليدر التيم', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2460146', name: 'ملك محمد سيد علي', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2460108', name: 'فاطمة رضا محمود ابو الفتوح', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520836', name: 'محمد منير سعيد رمضان', role: 'ليدر تيم السوفت', badge: 'ليدر تيم السوفت', defaultTrack: 'soft', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520885', name: 'مروان عبد الغفور حسن عبد الرحيم', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521146', name: 'يوسف خميس حامد', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'لم يتم الحضور', grade: 57 },
+      { id: '2520259', name: 'بسنت اشرف فتحي خليل', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520281', name: 'جنا محمد السيد محمد احمد موسي', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520437', name: 'زياد أسامة محي محمد علي', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521145', name: 'يوسف خالد إبراهيم محمد', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521137', name: 'يوسف إسماعيل احمد إسماعيل', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520796', name: 'محمد سعيد إبراهيم', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520906', name: 'مريم رجب مرسي اسماعيل', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520709', name: 'كمال الدين محمود محمد محمد', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520698', name: 'كارما هاني محمود انور', role: 'عضو', badge: 'مشرف التيم', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521077', name: 'هاجر حسني ابراهيم علي', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521023', name: 'ندى علي مسعود', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520402', name: 'رزان محمد عبد العاطي محمد السيد رجب', role: 'ليدر تيم الهارد', badge: 'ليدر تيم الهارد', defaultTrack: 'hard', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520925', name: 'مريم هاني مرسي عبد النبي مرسي غنيم', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520404', name: 'رفعت محمد عبد الحسيب', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2520913', name: 'مريم محمد سيد علي احمد سلامه', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2521198', name: 'امينه محمد عبد الستار قطب عوض', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2540038', name: 'احمد مصطفي فرغلي محمد حسين', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
+      { id: '2560056', name: 'جنى ايمن رزق صبرة', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
     ];
 
     function normalizeDigits(rawValue) {
@@ -1677,8 +2211,10 @@
     let tasksState = [];
     let memberOverrides = {};
     let completedTaskIds = new Set();
+    let currentAdminSlide = 'tasks';
+    let currentDirFilter = 'all';
 
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'info') {
       const toast = document.getElementById('royal-toast');
       const toastMsg = document.getElementById('royal-toast-msg');
       const dotEl = toast.querySelector('span:first-child');
@@ -1729,7 +2265,7 @@
 
     async function syncFromSupabase() {
       loadLocalCache();
-      if (!supabaseClient) return { ok: false, error: 'تعذر تهيئة عميل Supabase' };
+      if (!supabaseClient) return { ok: false, error: 'تعذر تهيئة الاتصال بقاعدة البيانات' };
 
       let hadError = false;
       let lastErrorMsg = '';
@@ -1742,11 +2278,11 @@
 
         if (tasksErr) {
           hadError = true;
-          lastErrorMsg = tasksErr.message || 'خطأ في قراءة المهام';
+          lastErrorMsg = tasksErr.message || 'خطأ في قراءة التاسكات';
         } else if (Array.isArray(remoteTasks)) {
           tasksState = remoteTasks.map((t) => ({
             id: String(t.id),
-            title: t.title || 'مهمة جديدة',
+            title: t.title || 'تاسك جديد',
             description: t.description || '',
             assigned_to: t.assigned_to || 'all',
             priority: t.priority || 'متوسطة',
@@ -1756,7 +2292,7 @@
         }
       } catch (err) {
         hadError = true;
-        lastErrorMsg = err?.message || 'تعذر الاتصال بجدول المهام';
+        lastErrorMsg = err?.message || 'تعذر تحميل التاسكات';
       }
 
       try {
@@ -1804,7 +2340,7 @@
         }
       } catch (err) {
         hadError = true;
-        lastErrorMsg = err?.message || 'تعذر الاتصال بجدول الدرجات';
+        lastErrorMsg = err?.message || 'تعذر تحميل الدرجات';
       }
 
       saveLocalCache();
@@ -1813,8 +2349,10 @@
 
     function getMemberEffectiveData(member) {
       const ov = memberOverrides[member.id] || {};
+      const track = getMemberTrack(member);
       return {
         ...member,
+        track,
         grade: ov.grade !== undefined ? Number(ov.grade) : member.grade,
         attendance: ov.attendance || member.attendance,
         note: ov.note || '',
@@ -1835,8 +2373,8 @@
       const rect = loginCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -5.5;
-      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5.5;
+      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 5;
       loginCard.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       loginSpotlight.style.setProperty('--spot-x', `${x}px`);
       loginSpotlight.style.setProperty('--spot-y', `${y}px`);
@@ -1873,8 +2411,31 @@
           previewAsMember = null;
           currentSession = { type: 'admin', admin: adminAccount };
           openWorkspace();
-        }, 650);
+        }, 600);
         return;
+      }
+
+      if (TRACK_LEADER_ACCOUNTS[entered]) {
+        const leaderCfg = TRACK_LEADER_ACCOUNTS[entered];
+        const leaderMember = TEAM_MEMBERS.find((m) => m.id === leaderCfg.memberId);
+        if (leaderMember) {
+          loginError.classList.add('hidden');
+          verifyGreeting.textContent = leaderCfg.greeting;
+          verifyOverlay.classList.remove('hidden');
+          await syncFromSupabase();
+
+          setTimeout(() => {
+            verifyOverlay.classList.add('hidden');
+            previewAsMember = null;
+            currentSession = {
+              type: 'track_leader',
+              member: leaderMember,
+              leaderConfig: leaderCfg,
+            };
+            openWorkspace();
+          }, 600);
+          return;
+        }
       }
 
       const foundMember = TEAM_MEMBERS.find((m) => m.id === entered);
@@ -1884,7 +2445,7 @@
       }
 
       loginError.classList.add('hidden');
-      verifyGreeting.textContent = `أهلاً بك، ${foundMember.name}`;
+      verifyGreeting.textContent = `أهلاً بيك، ${foundMember.name}`;
       verifyOverlay.classList.remove('hidden');
       await syncFromSupabase();
 
@@ -1893,7 +2454,7 @@
         previewAsMember = null;
         currentSession = { type: 'member', member: foundMember };
         openWorkspace();
-      }, 650);
+      }, 600);
     });
 
     function triggerInvalidId() {
@@ -1939,25 +2500,80 @@
         renderAdminDashboard();
       } else {
         const activeMember = previewAsMember || currentSession.member;
+        const isTrackLeader = currentSession?.type === 'track_leader' && !previewAsMember;
+        const leaderCfg = isTrackLeader ? currentSession.leaderConfig : null;
         const data = getMemberEffectiveData(activeMember);
+        const trackTxt = getTrackLabelText(data.track);
+
         headerUserName.textContent = data.name;
-        headerRolePill.textContent = data.badge ? `${data.role} • ${data.badge}` : data.role;
-        headerRolePill.className =
-          'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+        const pillParts = [data.badge || data.role];
+        if (trackTxt && !String(data.badge || '').includes('السوفت') && !String(data.badge || '').includes('الهارد')) {
+          pillParts.push(trackTxt);
+        }
+        headerRolePill.textContent = pillParts.filter(Boolean).join(' • ');
+        headerRolePill.className = isTrackLeader
+          ? 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/45'
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+
+        const leaderTabBtn = document.getElementById('leader-manage-tab-btn');
+        const leaderTabLabel = document.getElementById('leader-manage-tab-label');
+        if (leaderTabBtn) {
+          if (isTrackLeader && leaderCfg) {
+            leaderTabBtn.classList.remove('hidden');
+            leaderTabLabel.textContent =
+              leaderCfg.track === 'soft' ? 'إدارة تيم السوفت' : 'إدارة تيم الهارد';
+          } else {
+            leaderTabBtn.classList.add('hidden');
+          }
+        }
+
         memberTabsBar.classList.remove('hidden');
         adminWorkspace.classList.add('hidden');
         memberWorkspace.classList.remove('hidden');
         renderMemberViews(data);
-        switchMemberTab('project');
+
+        if (isTrackLeader && leaderCfg) {
+          renderTrackLeaderManageView(leaderCfg);
+          switchMemberTab('leaderManage');
+        } else {
+          switchMemberTab('project');
+        }
       }
     }
 
+    function switchAdminSlide(slideName) {
+      currentAdminSlide = slideName || 'tasks';
+      document.querySelectorAll('.admin-slide-btn').forEach((btn) => {
+        const isActive = btn.dataset.adminSlide === currentAdminSlide;
+        btn.className = isActive
+          ? 'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 shadow-[0_6px_20px_rgba(229,193,88,0.28)]'
+          : 'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+      });
+
+      document.querySelectorAll('.admin-slide-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== `admin-slide-${currentAdminSlide}`);
+      });
+      refreshAllMeetingCountdowns();
+    }
+
+    document.querySelectorAll('.admin-slide-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchAdminSlide(btn.dataset.adminSlide));
+    });
+
     function switchMemberTab(tabName) {
       document.querySelectorAll('.member-tab-btn').forEach((btn) => {
+        if (btn.classList.contains('hidden')) return;
         const isActive = btn.dataset.tab === tabName;
-        btn.className = isActive
-          ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 shadow-[0_6px_20px_rgba(229,193,88,0.28)]'
-          : 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+        const isLeaderTab = btn.dataset.tab === 'leaderManage';
+        if (isActive) {
+          btn.className = isLeaderTab
+            ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-sky-300 to-emerald-300 text-slate-950 shadow-[0_6px_20px_rgba(56,189,248,0.28)]'
+            : 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 shadow-[0_6px_20px_rgba(229,193,88,0.28)]';
+        } else {
+          btn.className = isLeaderTab
+            ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/40'
+            : 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+        }
       });
 
       document.querySelectorAll('.member-panel').forEach((panel) => {
@@ -1969,6 +2585,250 @@
     document.querySelectorAll('.member-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchMemberTab(btn.dataset.tab));
     });
+
+    function getTrackMembersList(trackType) {
+      return TEAM_MEMBERS.filter((m) => {
+        const t = getMemberTrack(m);
+        return t === trackType || t === 'both';
+      });
+    }
+
+    function renderTrackLeaderManageView(leaderCfg) {
+      const isSoft = leaderCfg.track === 'soft';
+      const teamMembers = getTrackMembersList(leaderCfg.track);
+      const bannerEl = document.getElementById('leader-panel-banner');
+      const badgeEl = document.getElementById('leader-panel-badge');
+      const headingEl = document.getElementById('leader-panel-heading');
+      const subEl = document.getElementById('leader-panel-sub');
+      const countPillEl = document.getElementById('leader-team-count-pill');
+      const addTaskTitleEl = document.getElementById('leader-add-task-title');
+      const targetSelectEl = document.getElementById('leader-task-target');
+      const membersTitleEl = document.getElementById('leader-members-list-title');
+
+      if (bannerEl) {
+        bannerEl.className = isSoft
+          ? 'royal-card-sky p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4'
+          : 'royal-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-400/40';
+      }
+      if (badgeEl) {
+        badgeEl.textContent = isSoft ? '💻 صلاحية ليدر تيم السوفت' : '🔧 صلاحية ليدر تيم الهارد';
+        badgeEl.className = isSoft
+          ? 'px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-black'
+          : 'px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-black';
+      }
+      if (headingEl) {
+        headingEl.textContent = isSoft
+          ? 'إدارة تاسكات وأعضاء تيم السوفت وير'
+          : 'إدارة تاسكات وأعضاء تيم الهارد وير';
+      }
+      if (subEl) {
+        subEl.textContent = isSoft
+          ? 'من هنا تقدر تنزل تاسكات لتيم السوفت كله أو لعضو معين في التيم، وتتابع شغلهم.'
+          : 'من هنا تقدر تنزل تاسكات لتيم الهارد كله أو لعضو معين في التيم، وتتابع شغلهم.';
+      }
+      if (countPillEl) {
+        countPillEl.textContent = `${teamMembers.length} أعضاء في تيمك`;
+      }
+      if (addTaskTitleEl) {
+        addTaskTitleEl.textContent = isSoft
+          ? 'إضافة تاسك لتيم السوفت'
+          : 'إضافة تاسك لتيم الهارد';
+      }
+      if (membersTitleEl) {
+        membersTitleEl.textContent = isSoft
+          ? 'أعضاء تيم السوفت وير'
+          : 'أعضاء تيم الهارد وير';
+      }
+
+      if (targetSelectEl) {
+        const teamOptionVal = isSoft ? 'team:soft' : 'team:hard';
+        const teamOptionText = isSoft
+          ? '💻 تيم السوفت وير بالكامل'
+          : '🔧 تيم الهارد وير بالكامل';
+
+        const memberOpts = teamMembers
+          .map(
+            (m) =>
+              `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}${
+                m.badge ? ' (' + escapeHtml(m.badge) + ')' : ''
+              }</option>`
+          )
+          .join('');
+
+        targetSelectEl.innerHTML = `
+          <option value="${teamOptionVal}">${teamOptionText}</option>
+          ${
+            teamMembers.length > 0
+              ? `<optgroup label="── أو اختار عضو من تيمك ──">${memberOpts}</optgroup>`
+              : ''
+          }
+        `;
+      }
+
+      const teamMemberNames = new Set(teamMembers.map((m) => m.name));
+      const trackTargetCode = isSoft ? 'team:soft' : 'team:hard';
+      const leaderRelevantTasks = tasksState.filter((t) => {
+        if (isSystemRecord(t)) return false;
+        const target = String(t.assigned_to || '').trim();
+        return (
+          target === trackTargetCode ||
+          target === 'team:both' ||
+          teamMemberNames.has(target)
+        );
+      });
+
+      const tasksCountPill = document.getElementById('leader-tasks-count-pill');
+      if (tasksCountPill) {
+        tasksCountPill.textContent = `${leaderRelevantTasks.length} تاسكات`;
+      }
+
+      const leaderTasksListEl = document.getElementById('leader-tasks-list');
+      if (leaderTasksListEl) {
+        if (leaderRelevantTasks.length === 0) {
+          leaderTasksListEl.innerHTML = `
+            <div class="p-7 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-xs sm:text-sm font-bold">
+              مفيش تاسكات مضافة لتيمك لحد دلوقتي. ضيف أول تاسك من الفورم اللي جنبك.
+            </div>
+          `;
+        } else {
+          leaderTasksListEl.innerHTML = leaderRelevantTasks
+            .map(
+              (task) => `
+                <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-sm sm:text-base font-black text-white">${escapeHtml(task.title)}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-200 border border-sky-400/35">
+                        ${escapeHtml(formatTaskTargetBadge(task.assigned_to))}
+                      </span>
+                      <span class="text-[11px] text-emerald-300 font-bold">
+                        ${escapeHtml(task.priority || 'متوسطة')} • ${escapeHtml(task.deadline || 'مفتوح')}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-300">${escapeHtml(task.description)}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="deleteLeaderTaskById('${task.id}')"
+                    class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-xs font-extrabold transition-all shrink-0 cursor-pointer self-start sm:self-center"
+                  >
+                    حذف
+                  </button>
+                </div>
+              `
+            )
+            .join('');
+        }
+      }
+
+      const membersListEl = document.getElementById('leader-team-members-list');
+      if (membersListEl) {
+        if (teamMembers.length === 0) {
+          membersListEl.innerHTML = `
+            <div class="col-span-full p-5 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">
+              لسه مفيش أعضاء متوزعين على تيمك من لوحة الأدمن.
+            </div>
+          `;
+        } else {
+          membersListEl.innerHTML = teamMembers
+            .map(
+              (m, idx) => `
+                <div class="p-3.5 rounded-xl bg-[#05080d]/95 border border-white/10 flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-white/10 text-amber-300 text-xs font-black flex items-center justify-center shrink-0">
+                    ${idx + 1}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</p>
+                    <p class="text-[11px] text-slate-400">${escapeHtml(m.badge || m.role)}</p>
+                  </div>
+                </div>
+              `
+            )
+            .join('');
+        }
+      }
+    }
+
+    document.getElementById('leader-add-task-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (currentSession?.type !== 'track_leader' || !currentSession.leaderConfig) return;
+
+      const titleInput = document.getElementById('leader-task-title');
+      const targetSelect = document.getElementById('leader-task-target');
+      const prioritySelect = document.getElementById('leader-task-priority');
+      const deadlineInput = document.getElementById('leader-task-deadline');
+      const descInput = document.getElementById('leader-task-desc');
+
+      const payload = {
+        title: titleInput.value.trim(),
+        description: descInput.value.trim(),
+        assigned_to: targetSelect.value,
+        priority: prioritySelect.value,
+        deadline: deadlineInput.value.trim() || 'مفتوح',
+      };
+
+      const tempId = 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const newTaskObj = {
+        id: tempId,
+        ...payload,
+        created_at: new Date().toISOString(),
+      };
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('tasks')
+            .insert([payload])
+            .select();
+
+          if (error) {
+            showToast(`حصلت مشكلة في حفظ التاسك: ${error.message}`, 'error');
+            return;
+          }
+
+          if (Array.isArray(data) && data[0]) {
+            newTaskObj.id = String(data[0].id);
+            newTaskObj.created_at = data[0].created_at || newTaskObj.created_at;
+          }
+        } catch (err) {
+          showToast(`حصل خطأ أثناء إرسال التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
+        }
+      }
+
+      tasksState.unshift(newTaskObj);
+      saveLocalCache();
+      renderTrackLeaderManageView(currentSession.leaderConfig);
+      renderMemberTasks(getMemberEffectiveData(currentSession.member));
+      titleInput.value = '';
+      deadlineInput.value = '';
+      descInput.value = '';
+      showToast('تم نشر التاسك لتيمك بنجاح');
+    });
+
+    window.deleteLeaderTaskById = async function (taskId) {
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient.from('tasks').delete().eq('id', taskId);
+          if (error) {
+            showToast(`تعذر حذف التاسك: ${error.message}`, 'error');
+            return;
+          }
+        } catch (err) {
+          showToast(`خطأ أثناء الحذف: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
+        }
+      }
+
+      tasksState = tasksState.filter((t) => String(t.id) !== String(taskId));
+      saveLocalCache();
+      if (currentSession?.type === 'track_leader' && currentSession.leaderConfig) {
+        renderTrackLeaderManageView(currentSession.leaderConfig);
+        renderMemberTasks(getMemberEffectiveData(currentSession.member));
+      }
+      showToast('تم حذف التاسك');
+    };
 
     function renderMemberViews(memberData) {
       document.getElementById('meeting-owner-name').textContent = memberData.name;
@@ -1991,7 +2851,7 @@
             ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">✅ تم الحضور</span>`
             : isAbsent
             ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-red-500/20 text-red-300 border border-red-500/50">❌ لم يتم الحضور</span>`
-            : `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-amber-400/15 text-amber-200 border border-amber-400/35">⏳ قادم / لم يُرصد بعد</span>`;
+            : `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-amber-400/15 text-amber-200 border border-amber-400/35">⏳ قادم / لسه متسجلش</span>`;
 
           const cd = !m.isPrimary && m.targetMs ? formatCountdownParts(m.targetMs) : null;
           const timerHtml = cd
@@ -1999,7 +2859,7 @@
                 cd.started
                   ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse'
                   : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
-              }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ متبقي: ${cd.text}`}</span></div>`
+              }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ باقي: ${cd.text}`}</span></div>`
             : '';
 
           return `
@@ -2047,8 +2907,8 @@
           upcomingListEl.innerHTML = `
             <div class="col-span-full p-7 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center space-y-1.5">
               <p class="text-2xl">🗓️</p>
-              <p class="text-base font-black text-white">لا توجد مواعيد ميتنجات إضافية مجدولة حاليًا</p>
-              <p class="text-xs sm:text-sm text-slate-400">تم احتساب الميتنج الأول (${MEETING_DATE_PRIMARY}) في سجلك أعلاه، وعند إضافة أي ميتنج جديد سيظهر هنا مع العداد الزمني وسجل الحضور والغياب.</p>
+              <p class="text-base font-black text-white">مفيش مواعيد ميتنجات جديدة متسجلة دلوقتي</p>
+              <p class="text-xs sm:text-sm text-slate-400">أول ما يتحدد ميعاد جديد هيظهرلك هنا بالعداد التنازلي.</p>
             </div>
           `;
         } else {
@@ -2061,7 +2921,7 @@
                       cd.started
                         ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/25 text-emerald-200 border border-emerald-400/60 animate-pulse'
                         : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
-                    }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ متبقي: ${cd.text}`}</span>`
+                    }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ باقي: ${cd.text}`}</span>`
                   : '';
 
                 return `
@@ -2104,7 +2964,7 @@
 
       gradesContentEl.innerHTML = `
         <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-amber-400/35 flex flex-col justify-between">
-          <span class="text-xs font-extrabold text-amber-300">الدرجة الإجمالية</span>
+          <span class="text-xs font-extrabold text-amber-300">درجتك الحالية</span>
           <div class="my-3">
             <span class="text-4xl font-black text-white">${gradeNum}</span>
             <span class="text-lg font-extrabold text-amber-300"> من 60</span>
@@ -2117,14 +2977,14 @@
         <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-emerald-400/25 flex flex-col justify-between">
           <span class="text-xs font-extrabold text-emerald-300">النسبة المئوية</span>
           <p class="text-4xl font-black text-emerald-300 my-3">${pct}%</p>
-          <p class="text-xs text-slate-400 font-semibold">تقييم مستمر لمشروع التخرج</p>
+          <p class="text-xs text-slate-400 font-semibold">تقييم مستمر طول فترة المشروع</p>
         </div>
 
         <div class="p-6 rounded-2xl bg-[#05080d]/95 border border-white/10 flex flex-col justify-between">
-          <span class="text-xs font-extrabold text-slate-300">بيان العضو</span>
+          <span class="text-xs font-extrabold text-slate-300">بيانات العضو</span>
           <p class="text-base font-black text-white my-2">${escapeHtml(memberData.name)}</p>
           <p class="text-xs text-amber-200 font-bold">
-            ${memberData.note ? escapeHtml(memberData.note) : 'لا توجد ملاحظات إضافية مسجلة حاليًا'}
+            ${memberData.note ? escapeHtml(memberData.note) : 'مفيش ملاحظات إضافية مسجلة لحد دلوقتي'}
           </p>
         </div>
       `;
@@ -2134,10 +2994,22 @@
     }
 
     function renderMemberTasks(memberData) {
+      const memberTrack = memberData.track || getMemberTrack(memberData);
       const relevantTasks = tasksState.filter((t) => {
-        if (isMeetingRecord(t) || isAttendanceRecord(t)) return false;
+        if (isSystemRecord(t)) return false;
         const target = String(t.assigned_to || 'all').trim();
-        return target === 'all' || target === memberData.name;
+        if (target === 'all') return true;
+        if (target === memberData.name) return true;
+        if (target === 'team:soft') {
+          return memberTrack === 'soft' || memberTrack === 'both';
+        }
+        if (target === 'team:hard') {
+          return memberTrack === 'hard' || memberTrack === 'both';
+        }
+        if (target === 'team:both') {
+          return memberTrack === 'soft' || memberTrack === 'hard' || memberTrack === 'both';
+        }
+        return false;
       });
 
       const badgeEl = document.getElementById('member-tasks-badge');
@@ -2148,8 +3020,8 @@
         listEl.innerHTML = `
           <div class="col-span-full p-8 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center space-y-2">
             <p class="text-2xl">📭</p>
-            <p class="text-base font-black text-white">لا توجد تاسكات مضافة حاليًا</p>
-            <p class="text-xs sm:text-sm text-slate-400">عند إضافة أي مهمة جديدة من الأدمن ستظهر لك هنا مباشرة.</p>
+            <p class="text-base font-black text-white">مفيش تاسكات مطلوبة منك دلوقتي</p>
+            <p class="text-xs sm:text-sm text-slate-400">أول ما ينزل تاسك جديد للتيم أو لتخصصك هيظهرلك هنا علطول.</p>
           </div>
         `;
         return;
@@ -2158,22 +3030,35 @@
       listEl.innerHTML = relevantTasks
         .map((task) => {
           const isDone = completedTaskIds.has(task.id);
-          const isPersonal = task.assigned_to && task.assigned_to !== 'all';
+          const target = String(task.assigned_to || 'all').trim();
+          let targetBadgeText = 'لكل التيم';
+          let targetBadgeCls = 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35';
+
+          if (target === 'team:soft') {
+            targetBadgeText = '💻 تيم السوفت';
+            targetBadgeCls = 'bg-sky-500/20 text-sky-200 border border-sky-400/40';
+          } else if (target === 'team:hard') {
+            targetBadgeText = '🔧 تيم الهارد';
+            targetBadgeCls = 'bg-amber-400/20 text-amber-200 border border-amber-400/40';
+          } else if (target === 'team:both') {
+            targetBadgeText = '⚡ السوفت والهارد';
+            targetBadgeCls = 'bg-purple-500/20 text-purple-200 border border-purple-400/40';
+          } else if (target !== 'all') {
+            targetBadgeText = 'تاسك خاص بيك';
+            targetBadgeCls = 'bg-amber-400/20 text-amber-200 border border-amber-400/40';
+          }
+
           return `
             <div class="p-5 rounded-2xl bg-[#05080d]/95 border ${
               isDone ? 'border-emerald-400/45' : 'border-amber-400/25'
             } flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
-                    isPersonal
-                      ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40'
-                      : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/35'
-                  }">
-                    ${isPersonal ? 'مهمة خاصة بك' : 'لكل أعضاء التيم'}
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${targetBadgeCls}">
+                    ${targetBadgeText}
                   </span>
                   <span class="text-[11px] font-bold text-slate-400">
-                    الأولوية: <strong class="text-amber-200">${escapeHtml(task.priority || 'متوسطة')}</strong>
+                    الأهمية: <strong class="text-amber-200">${escapeHtml(task.priority || 'متوسطة')}</strong>
                   </span>
                 </div>
 
@@ -2199,7 +3084,7 @@
                       : 'bg-white/10 hover:bg-amber-400/20 text-slate-200 hover:text-amber-200 border border-white/15'
                   }"
                 >
-                  ${isDone ? '✓ مكتمل' : 'تحديد كمكتمل'}
+                  ${isDone ? '✓ خلصته' : 'علم كـ خلص'}
                 </button>
               </div>
             </div>
@@ -2227,66 +3112,134 @@
       if (activeMember) {
         renderMemberTasks(getMemberEffectiveData(activeMember));
       }
-      showToast('تم تحديث المهام بنجاح');
+      if (currentSession?.type === 'track_leader' && currentSession.leaderConfig) {
+        renderTrackLeaderManageView(currentSession.leaderConfig);
+      }
+      showToast('تم تحديث التاسكات بنجاح');
     });
 
     function renderMembersDirectory() {
       const grid = document.getElementById('team-members-grid');
-      grid.innerHTML = TEAM_MEMBERS.map((m, idx) => {
-        const isLeader = m.badge === 'ليدر التيم';
+      const filteredMembers = TEAM_MEMBERS.filter((m) => {
+        const track = getMemberTrack(m);
+        if (currentDirFilter === 'soft') return track === 'soft' || track === 'both';
+        if (currentDirFilter === 'hard') return track === 'hard' || track === 'both';
+        return true;
+      });
+
+      if (filteredMembers.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-sm font-bold">
+            لسه مفيش أعضاء متسجلين في القسم ده.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filteredMembers.map((m, idx) => {
+        const track = getMemberTrack(m);
+        const isTeamLeader = m.badge === 'ليدر التيم';
         const isSupervisor = m.badge === 'مشرف التيم';
+        const isSoftLeader = m.badge === 'ليدر تيم السوفت';
+        const isHardLeader = m.badge === 'ليدر تيم الهارد';
 
         let specialBadgeHtml = '';
-        if (isLeader) {
+        if (isTeamLeader) {
           specialBadgeHtml = `
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-400/20 text-amber-200 border border-amber-400/45">
-              ليدر التيم
+              👑 ليدر التيم
             </span>
           `;
         } else if (isSupervisor) {
           specialBadgeHtml = `
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/45">
-              مشرف التيم
+              🌟 مشرف التيم
+            </span>
+          `;
+        } else if (isSoftLeader) {
+          specialBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-sky-500/25 text-sky-200 border border-sky-400/50">
+              💻 ليدر تيم السوفت
+            </span>
+          `;
+        } else if (isHardLeader) {
+          specialBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/25 text-amber-200 border border-amber-400/50">
+              🔧 ليدر تيم الهارد
             </span>
           `;
         }
 
+        const trackBadges = getTrackBadgesHtml(track);
+        const borderClass = isTeamLeader
+          ? 'border-amber-400/50'
+          : isSupervisor
+          ? 'border-emerald-400/50'
+          : isSoftLeader
+          ? 'border-sky-400/50'
+          : isHardLeader
+          ? 'border-amber-400/50'
+          : 'border-white/10';
+
         return `
-          <div class="p-4 rounded-2xl bg-[#05080d]/90 border ${
-            isLeader
-              ? 'border-amber-400/45'
-              : isSupervisor
-              ? 'border-emerald-400/45'
-              : 'border-white/10'
-          } flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs font-black text-amber-300 shrink-0">
-                ${idx + 1}
-              </span>
-              <div class="min-w-0">
-                <p class="text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</p>
-                <p class="text-[11px] text-slate-400 font-semibold">${escapeHtml(m.role)}</p>
+          <div class="p-4 rounded-2xl bg-[#05080d]/90 border ${borderClass} flex flex-col justify-between gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs font-black text-amber-300 shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</p>
+                  <p class="text-[11px] text-slate-400 font-semibold">${escapeHtml(m.role)}</p>
+                </div>
               </div>
             </div>
-            ${specialBadgeHtml}
+            ${
+              specialBadgeHtml || trackBadges
+                ? `<div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/5">${specialBadgeHtml}${trackBadges}</div>`
+                : ''
+            }
           </div>
         `;
       }).join('');
     }
 
+    document.querySelectorAll('.dir-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentDirFilter = btn.dataset.dirFilter || 'all';
+        document.querySelectorAll('.dir-filter-btn').forEach((b) => {
+          const active = b.dataset.dirFilter === currentDirFilter;
+          b.className = active
+            ? 'dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-300 to-emerald-300 text-slate-950 transition-all cursor-pointer'
+            : 'dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 transition-all cursor-pointer';
+        });
+        renderMembersDirectory();
+      });
+    });
+
     function populateAdminSelects() {
       const taskTargetSelect = document.getElementById('task-target');
       const recordMeetingSelect = document.getElementById('record-meeting-select');
       const recordMemberSelect = document.getElementById('record-member-select');
+      const trackMemberSelect = document.getElementById('track-member-select');
 
       const memberOptionsHtml = TEAM_MEMBERS.map(
-        (m) => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}</option>`
+        (m) => `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)}${m.badge ? ' (' + escapeHtml(m.badge) + ')' : ''}</option>`
       ).join('');
 
+      const selectedTaskTargetBefore = taskTargetSelect.value;
       taskTargetSelect.innerHTML = `
         <option value="all">جميع أعضاء التيم (الكل)</option>
-        ${memberOptionsHtml}
+        <option value="team:soft">💻 تيم السوفت وير بالكامل</option>
+        <option value="team:hard">🔧 تيم الهارد وير بالكامل</option>
+        <option value="team:both">⚡ تيم السوفت والهارد معًا</option>
+        <optgroup label="── أو اختار عضو معين ──">
+          ${memberOptionsHtml}
+        </optgroup>
       `;
+      if (selectedTaskTargetBefore) {
+        taskTargetSelect.value = selectedTaskTargetBefore;
+      }
 
       if (recordMeetingSelect) {
         const selectedMeetingBefore = recordMeetingSelect.value;
@@ -2306,46 +3259,250 @@
       recordMemberSelect.innerHTML = TEAM_MEMBERS.map(
         (m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`
       ).join('');
-
       if (selectedBefore) {
         recordMemberSelect.value = selectedBefore;
       }
+
+      if (trackMemberSelect) {
+        const selectedTrackMemberBefore = trackMemberSelect.value;
+        trackMemberSelect.innerHTML = TEAM_MEMBERS.map(
+          (m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.badge ? ' — ' + escapeHtml(m.badge) : ''}</option>`
+        ).join('');
+        if (selectedTrackMemberBefore) {
+          trackMemberSelect.value = selectedTrackMemberBefore;
+        }
+        syncTrackFormWithSelectedMember();
+      }
+
       syncRecordFormWithSelectedMember();
     }
 
+    function syncTrackFormWithSelectedMember() {
+      const trackMemberSelect = document.getElementById('track-member-select');
+      const trackTypeSelect = document.getElementById('track-type-select');
+      if (!trackMemberSelect || !trackTypeSelect) return;
+      const memberObj = TEAM_MEMBERS.find((m) => m.id === trackMemberSelect.value);
+      if (!memberObj) return;
+      trackTypeSelect.value = getMemberTrack(memberObj);
+    }
+
+    document.getElementById('track-member-select').addEventListener('change', syncTrackFormWithSelectedMember);
+
+    function renderAdminTracksSlide() {
+      const softMembers = [];
+      const hardMembers = [];
+
+      TEAM_MEMBERS.forEach((m) => {
+        const track = getMemberTrack(m);
+        if (track === 'soft' || track === 'both') {
+          softMembers.push({ ...m, track });
+        }
+        if (track === 'hard' || track === 'both') {
+          hardMembers.push({ ...m, track });
+        }
+      });
+
+      const kpiTracksEl = document.getElementById('admin-stat-tracks');
+      if (kpiTracksEl) {
+        kpiTracksEl.textContent = `${softMembers.length} سوفت • ${hardMembers.length} هارد`;
+      }
+
+      const softPill = document.getElementById('soft-team-count-pill');
+      const hardPill = document.getElementById('hard-team-count-pill');
+      if (softPill) softPill.textContent = `${softMembers.length} أعضاء`;
+      if (hardPill) hardPill.textContent = `${hardMembers.length} أعضاء`;
+
+      const softListEl = document.getElementById('admin-soft-team-list');
+      const hardListEl = document.getElementById('admin-hard-team-list');
+
+      if (softListEl) {
+        softListEl.innerHTML =
+          softMembers.length === 0
+            ? `<div class="p-6 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">مفيش أعضاء في تيم السوفت لحد دلوقتي.</div>`
+            : softMembers
+                .map(
+                  (m, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-[#05080d]/95 border border-sky-400/25 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-200 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs sm:text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
+                        <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                          ${m.badge ? `<span class="text-[10px] font-extrabold text-amber-300">${escapeHtml(m.badge)}</span>` : ''}
+                          ${m.track === 'both' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/35">⚡ مشترك سوفت وهارد</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="removeMemberFromTrack('${m.id}', 'soft')"
+                      class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-[11px] font-extrabold cursor-pointer shrink-0"
+                    >
+                      شيل
+                    </button>
+                  </div>
+                `
+                )
+                .join('');
+      }
+
+      if (hardListEl) {
+        hardListEl.innerHTML =
+          hardMembers.length === 0
+            ? `<div class="p-6 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">مفيش أعضاء في تيم الهارد لحد دلوقتي.</div>`
+            : hardMembers
+                .map(
+                  (m, idx) => `
+                  <div class="p-3.5 rounded-2xl bg-[#05080d]/95 border border-amber-400/25 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-7 h-7 rounded-lg bg-amber-400/15 text-amber-200 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <div class="min-w-0">
+                        <p class="text-xs sm:text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
+                        <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                          ${m.badge ? `<span class="text-[10px] font-extrabold text-amber-300">${escapeHtml(m.badge)}</span>` : ''}
+                          ${m.track === 'both' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/35">⚡ مشترك سوفت وهارد</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="removeMemberFromTrack('${m.id}', 'hard')"
+                      class="px-2.5 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-[11px] font-extrabold cursor-pointer shrink-0"
+                    >
+                      شيل
+                    </button>
+                  </div>
+                `
+                )
+                .join('');
+      }
+    }
+
+    async function saveMemberTrackAssignment(memberId, newTrack) {
+      const normalized = normalizeTrackValue(newTrack);
+      memberOverrides[memberId] = {
+        ...(memberOverrides[memberId] || {}),
+        track: normalized,
+      };
+
+      const existingIdx = tasksState.findIndex(
+        (t) => isTrackRecord(t) && String(t.assigned_to || '').trim() === String(memberId)
+      );
+
+      const trackPayload = {
+        title: `${TRACK_TAG_PREFIX} ${memberId}`,
+        description: normalized,
+        assigned_to: String(memberId),
+        priority: normalized,
+        deadline: 'track',
+      };
+
+      if (supabaseClient) {
+        try {
+          if (existingIdx >= 0 && !String(tasksState[existingIdx].id).startsWith('track_')) {
+            const rowId = tasksState[existingIdx].id;
+            const { error } = await supabaseClient
+              .from('tasks')
+              .update(trackPayload)
+              .eq('id', rowId);
+            if (!error) {
+              tasksState[existingIdx] = { ...tasksState[existingIdx], ...trackPayload };
+            }
+          } else {
+            const { data, error } = await supabaseClient
+              .from('tasks')
+              .insert([trackPayload])
+              .select();
+            if (!error && Array.isArray(data) && data[0]) {
+              const row = {
+                id: String(data[0].id),
+                ...trackPayload,
+                created_at: data[0].created_at || new Date().toISOString(),
+              };
+              if (existingIdx >= 0) {
+                tasksState[existingIdx] = row;
+              } else {
+                tasksState.unshift(row);
+              }
+            }
+          }
+        } catch (_) {}
+      } else {
+        const localRow = {
+          id: existingIdx >= 0 ? tasksState[existingIdx].id : 'track_' + Date.now(),
+          ...trackPayload,
+          created_at: new Date().toISOString(),
+        };
+        if (existingIdx >= 0) {
+          tasksState[existingIdx] = localRow;
+        } else {
+          tasksState.unshift(localRow);
+        }
+      }
+
+      saveLocalCache();
+      renderAdminDashboard();
+    }
+
+    document.getElementById('admin-track-assign-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const memberId = document.getElementById('track-member-select').value;
+      const trackVal = document.getElementById('track-type-select').value;
+      await saveMemberTrackAssignment(memberId, trackVal);
+      showToast('تم حفظ توزيع العضو بنجاح');
+    });
+
+    window.removeMemberFromTrack = async function (memberId, fromTrack) {
+      const memberObj = TEAM_MEMBERS.find((m) => m.id === memberId);
+      if (!memberObj) return;
+      const currentTrack = getMemberTrack(memberObj);
+      let nextTrack = 'none';
+      if (currentTrack === 'both') {
+        nextTrack = fromTrack === 'soft' ? 'hard' : 'soft';
+      }
+      await saveMemberTrackAssignment(memberId, nextTrack);
+      showToast('تم تعديل توزيع العضو');
+    };
+
     function syncRecordFormWithSelectedMember() {
-      const memberId = document.getElementById('record-member-select').value;
-      const meetingId = document.getElementById('record-meeting-select')?.value || PRIMARY_MEETING_ID;
-      const base = TEAM_MEMBERS.find((m) => m.id === memberId);
-      if (!base) return;
-      const eff = getMemberEffectiveData(base);
-      const attForMeeting = getAttendanceForMeeting(base, meetingId);
-      document.getElementById('record-grade-input').value = eff.grade;
-      document.getElementById('record-attendance-select').value = attForMeeting;
-      document.getElementById('record-note-input').value = eff.note || '';
+      const meetingSelect = document.getElementById('record-meeting-select');
+      const memberSelect = document.getElementById('record-member-select');
+      const gradeInput = document.getElementById('record-grade-input');
+      const attSelect = document.getElementById('record-attendance-select');
+      const noteInput = document.getElementById('record-note-input');
+      if (!memberSelect) return;
+
+      const selectedMeetingId = meetingSelect?.value || PRIMARY_MEETING_ID;
+      const memberObj = TEAM_MEMBERS.find((m) => m.id === memberSelect.value);
+      if (!memberObj) return;
+
+      const eff = getMemberEffectiveData(memberObj);
+      gradeInput.value = Number(eff.grade);
+      attSelect.value = getAttendanceForMeeting(memberObj, selectedMeetingId);
+      noteInput.value = eff.note || '';
     }
 
     document.getElementById('record-member-select').addEventListener('change', syncRecordFormWithSelectedMember);
     document.getElementById('record-meeting-select').addEventListener('change', () => {
       syncRecordFormWithSelectedMember();
-      renderAdminMembersTableOnly();
+      renderAdminAttendanceTable();
     });
 
-    function renderAdminMembersTableOnly() {
-      const selectedMeetingId = document.getElementById('record-meeting-select')?.value || PRIMARY_MEETING_ID;
+    function renderAdminAttendanceTable() {
+      const meetingSelect = document.getElementById('record-meeting-select');
+      const selectedMeetingId = meetingSelect?.value || PRIMARY_MEETING_ID;
       const allMeetings = getAllMeetingsList();
-      const activeMeetingObj = allMeetings.find((m) => m.id === selectedMeetingId) || allMeetings[0];
-
-      let presentCount = 0;
-      TEAM_MEMBERS.forEach((m) => {
-        if (getAttendanceForMeeting(m, selectedMeetingId) === 'تم الحضور') presentCount += 1;
-      });
-      document.getElementById('admin-stat-present').textContent = `${presentCount} / ${TEAM_MEMBERS.length}`;
+      const activeMeeting = allMeetings.find((m) => m.id === selectedMeetingId) || allMeetings[0];
 
       const colHeader = document.getElementById('admin-table-meeting-col');
-      if (colHeader && activeMeetingObj) {
-        colHeader.textContent = `حضور (${activeMeetingObj.date})`;
+      if (colHeader && activeMeeting) {
+        colHeader.textContent = `حضور: ${activeMeeting.title}`;
       }
+
+      const presentCount = TEAM_MEMBERS.filter(
+        (m) => getAttendanceForMeeting(m, selectedMeetingId) === 'تم الحضور'
+      ).length;
+      document.getElementById('admin-stat-present').textContent = `${presentCount} / ${TEAM_MEMBERS.length}`;
 
       const tbody = document.getElementById('admin-members-table-body');
       tbody.innerHTML = TEAM_MEMBERS.map((m, idx) => {
@@ -2353,7 +3510,12 @@
         const attStatus = getAttendanceForMeeting(m, selectedMeetingId);
         const present = attStatus === 'تم الحضور';
         const absent = attStatus === 'لم يتم الحضور';
-        const roleLabel = eff.badge ? `${eff.role} (${eff.badge})` : eff.role;
+        const trackTxt = getTrackLabelText(eff.track);
+        const roleParts = [eff.badge || eff.role];
+        if (trackTxt && !String(eff.badge || '').includes('السوفت') && !String(eff.badge || '').includes('الهارد')) {
+          roleParts.push(trackTxt);
+        }
+        const roleLabel = roleParts.filter(Boolean).join(' • ');
         const badgeCls = present
           ? 'bg-emerald-500/15 text-emerald-300'
           : absent
@@ -2375,14 +3537,25 @@
       }).join('');
     }
 
+    function formatTaskTargetBadge(assignedTo) {
+      const val = String(assignedTo || 'all').trim();
+      if (val === 'all') return 'الكل';
+      if (val === 'team:soft') return '💻 تيم السوفت';
+      if (val === 'team:hard') return '🔧 تيم الهارد';
+      if (val === 'team:both') return '⚡ السوفت والهارد';
+      return val;
+    }
+
     function renderAdminDashboard() {
       populateAdminSelects();
+      switchAdminSlide(currentAdminSlide);
+      renderAdminTracksSlide();
 
-      const regularTasks = tasksState.filter((t) => !isMeetingRecord(t) && !isAttendanceRecord(t));
+      const regularTasks = tasksState.filter((t) => !isSystemRecord(t));
       const scheduledMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
 
       document.getElementById('admin-stat-tasks').textContent = String(regularTasks.length);
-      document.getElementById('admin-tasks-count-pill').textContent = `${regularTasks.length} مهام`;
+      document.getElementById('admin-tasks-count-pill').textContent = `${regularTasks.length} تاسكات`;
 
       const adminMeetingsCountPill = document.getElementById('admin-meetings-count-pill');
       if (adminMeetingsCountPill) {
@@ -2393,7 +3566,7 @@
       if (regularTasks.length === 0) {
         adminTasksList.innerHTML = `
           <div class="p-8 rounded-2xl bg-[#05080d]/90 border border-white/10 text-center text-slate-400 text-sm font-bold">
-            لا توجد تاسكات مضافة حتى الآن. أضف أول مهمة من النموذج المجاور.
+            مفيش تاسكات منشورة لحد دلوقتي. ضيف أول تاسك من الفورم اللي جنبك.
           </div>
         `;
       } else {
@@ -2405,7 +3578,7 @@
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-sm sm:text-base font-black text-white">${escapeHtml(task.title)}</span>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
-                      ${task.assigned_to === 'all' ? 'الكل' : escapeHtml(task.assigned_to)}
+                      ${escapeHtml(formatTaskTargetBadge(task.assigned_to))}
                     </span>
                     <span class="text-[11px] text-emerald-300 font-bold">
                       ${escapeHtml(task.priority || 'متوسطة')} • ${escapeHtml(task.deadline || 'مفتوح')}
@@ -2429,118 +3602,566 @@
 
       const adminMeetingsList = document.getElementById('admin-meetings-list');
       if (adminMeetingsList) {
-        const primaryCardHtml = `
-          <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-1 min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-sm sm:text-base font-black text-white">الميتنج الأول — التأسيس وتوزيع الأدوار</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400/15 text-amber-200 border border-amber-400/35">
-                  ${MEETING_DATE_PRIMARY} • ميتنج أساسي
-                </span>
-              </div>
-              <p class="text-xs text-slate-300">محسوب تلقائيًا في سجل حضور الميتنجات لجميع الأعضاء</p>
-            </div>
-            <span class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold shrink-0 self-start sm:self-center">
-              مُفعّل
-            </span>
-          </div>
-        `;
+        const allMeetings = getAllMeetingsList();
+        adminMeetingsList.innerHTML = allMeetings
+          .map((m, idx) => {
+            const cd = !m.isPrimary && m.targetMs ? formatCountdownParts(m.targetMs) : null;
+            const timerBadge = cd
+              ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
+                  cd.started
+                    ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                    : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-amber-400/15 text-amber-200 border border-amber-400/35 font-mono'
+                }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ ${cd.text}`}</span>`
+              : `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-white/10 text-slate-300">ميتنج أساسي</span>`;
 
-        const dynamicCardsHtml = scheduledMeetings
-          .map(
-            (m) => {
-              const cd = m.targetMs ? formatCountdownParts(m.targetMs) : null;
-              const cdBadge = m.targetMs
-                ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
-                    cd.started
-                      ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/50'
-                      : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-400/15 text-amber-200 border border-amber-400/40 font-mono'
-                  }">${cd.started ? '🟢 تم بدء الميتنج' : `⏳ ${cd.text}`}</span>`
-                : '';
-
-              return `
-              <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-emerald-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-1.5 min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-sm sm:text-base font-black text-white">${escapeHtml(m.title)}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
-                      ${escapeHtml(m.date)}${m.time ? ' • ' + escapeHtml(m.time) : ''}
-                    </span>
-                    ${cdBadge}
-                  </div>
-                  <p class="text-xs text-amber-200 font-bold">📍 ${escapeHtml(m.location)}</p>
-                  ${m.notes ? `<p class="text-xs text-slate-300">${escapeHtml(m.notes)}</p>` : ''}
-                </div>
-
-                <div class="flex items-center gap-1.5 shrink-0 self-start sm:self-center flex-wrap" dir="ltr">
+            const controlsHtml = m.isPrimary
+              ? ''
+              : `
+                <div class="flex items-center gap-1.5 flex-wrap shrink-0">
                   <button
                     type="button"
                     onclick="adjustMeetingMinutes('${m.id}', -1)"
-                    title="إنقاص دقيقة واحدة"
-                    class="w-9 h-9 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-base font-black transition-all cursor-pointer flex items-center justify-center"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-amber-400/20 border border-white/15 text-amber-200 text-xs font-black cursor-pointer"
+                    title="نقص دقيقة"
                   >
-                    −
+                    -1 د
                   </button>
-                  <span class="px-2 py-1 rounded-lg bg-white/5 text-[11px] font-extrabold text-slate-300" dir="rtl">
-                    1 دقيقة
-                  </span>
                   <button
                     type="button"
                     onclick="adjustMeetingMinutes('${m.id}', 1)"
-                    title="زيادة دقيقة واحدة"
-                    class="w-9 h-9 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/45 text-emerald-200 text-base font-black transition-all cursor-pointer flex items-center justify-center"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/15 text-emerald-200 text-xs font-black cursor-pointer"
+                    title="زود دقيقة"
                   >
-                    +
+                    +1 د
                   </button>
                   <button
                     type="button"
                     onclick="deleteTaskById('${m.id}')"
-                    dir="rtl"
-                    class="mr-1 px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-xs font-extrabold transition-all cursor-pointer"
+                    class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-xs font-extrabold cursor-pointer"
                   >
                     حذف
                   </button>
                 </div>
+              `;
+
+            return `
+              <div class="p-4 rounded-2xl bg-[#05080d]/95 border border-emerald-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-black text-emerald-300">#${idx + 1}</span>
+                    <span class="text-sm sm:text-base font-black text-white">${escapeHtml(m.title)}</span>
+                    ${timerBadge}
+                  </div>
+                  <p class="text-xs text-slate-300">
+                    📅 ${escapeHtml(m.date)}${m.time ? ' • ⏰ ' + escapeHtml(m.time) : ''} • 📍 ${escapeHtml(m.location)}
+                  </p>
+                </div>
+                ${controlsHtml}
               </div>
             `;
-            }
-          )
+          })
           .join('');
-
-        adminMeetingsList.innerHTML = primaryCardHtml + dynamicCardsHtml;
-        refreshAllMeetingCountdowns();
       }
 
-      renderAdminMembersTableOnly();
+      renderAdminAttendanceTable();
+      refreshAllMeetingCountdowns();
     }
+
+    // =========================================================
+    // IN-APP PRINT & PDF EXPORT MODULE (بدون Pop-ups محظورة)
+    // =========================================================
+    let lastGeneratedReportHtml = '';
+    let lastGeneratedReportFilename = 'Brainx_Report.html';
+
+    const reportModal = document.getElementById('report-preview-modal');
+    const reportIframe = document.getElementById('report-preview-iframe');
+    const reportModalTitle = document.getElementById('report-modal-title');
+
+    document.getElementById('report-modal-close-btn').addEventListener('click', () => {
+      reportModal.classList.add('hidden');
+    });
+
+    reportModal.addEventListener('click', (e) => {
+      if (e.target === reportModal) {
+        reportModal.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('report-modal-print-btn').addEventListener('click', () => {
+      try {
+        if (reportIframe && reportIframe.contentWindow) {
+          reportIframe.contentWindow.focus();
+          reportIframe.contentWindow.print();
+        }
+      } catch (err) {
+        showToast('تعذر فتح أمر الطباعة مباشرة، يمكنك تنزيل الملف وطباعته', 'error');
+      }
+    });
+
+    document.getElementById('report-modal-download-html-btn').addEventListener('click', () => {
+      if (!lastGeneratedReportHtml) return;
+      const blob = new Blob([lastGeneratedReportHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = lastGeneratedReportFilename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('تم تنزيل ملف التقرير بنجاح');
+    });
+
+    function openPrintableDocument(reportTitle, subtitleText, bodyHtml, filename = 'Brainx_Report.html') {
+      const todayStr = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+
+      const docHtml = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(reportTitle)} - Brainx Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      direction: rtl;
+      margin: 0;
+      padding: 22px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .report-header {
+      border: 2px solid #0f172a;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: #f8fafc;
+    }
+    .uni-info h4 { margin: 0 0 4px; font-size: 14px; color: #047857; font-weight: 800; }
+    .uni-info p { margin: 0; font-size: 12px; color: #334155; font-weight: 700; }
+    .report-title-box { text-align: center; }
+    .report-title-box h1 { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #0f172a; }
+    .report-title-box p { margin: 0; font-size: 12.5px; color: #475569; font-weight: 700; }
+    .meta-box { text-align: left; font-size: 12px; color: #334155; font-weight: 700; }
+    .project-strip {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #065f46;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      text-align: right;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .badge-ok { color: #047857; font-weight: 800; }
+    .badge-no { color: #b91c1c; font-weight: 800; }
+    .badge-wait { color: #b45309; font-weight: 700; }
+    .section-heading {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 18px 0 8px;
+      padding-right: 10px;
+      border-right: 4px solid #047857;
+    }
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .signatures {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .sig-box {
+      border-top: 1.5px dashed #64748b;
+      padding-top: 8px;
+      margin-top: 32px;
+    }
+    @media print {
+      body { padding: 8px; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-header">
+    <div class="uni-info">
+      <h4>جامعة برج العرب التكنولوجية</h4>
+      <p>كلية تكنولوجيا الصناعة والطاقة • قسم تكنولوجيا المعلومات (IT)</p>
+      <p>الفرقة الثانية • العام الجامعي 2026</p>
+    </div>
+    <div class="report-title-box">
+      <h1>${escapeHtml(reportTitle)}</h1>
+      <p>${escapeHtml(subtitleText)}</p>
+    </div>
+    <div class="meta-box">
+      <div>الفريق: <strong>Brainx Team</strong></div>
+      <div>التاريخ: ${escapeHtml(todayStr)}</div>
+      <div>عدد الأعضاء: <strong>24 عضو</strong></div>
+    </div>
+  </div>
+
+  <div class="project-strip">
+    <span>المشروع: نظام ذكي لفرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل (Conveyor Belt & Line Follower)</span>
+    <span>ليدر التيم: مازن محمد فوزي</span>
+  </div>
+
+  ${bodyHtml}
+
+  <div class="signatures">
+    <div>
+      <div>ليدر الفريق</div>
+      <div class="sig-box">مازن محمد فوزي</div>
+    </div>
+    <div>
+      <div>مشرف الفريق</div>
+      <div class="sig-box">كارما هاني محمود</div>
+    </div>
+    <div>
+      <div>اعتماد الدكتور المشرف / رئيس القسم</div>
+      <div class="sig-box">التوقيع والختم</div>
+    </div>
+  </div>
+</body>
+</html>`;
+
+      lastGeneratedReportHtml = docHtml;
+      lastGeneratedReportFilename = filename;
+      reportModalTitle.textContent = reportTitle;
+      reportIframe.srcdoc = docHtml;
+      reportModal.classList.remove('hidden');
+
+      reportIframe.onload = function () {
+        try {
+          reportIframe.contentWindow.focus();
+          reportIframe.contentWindow.print();
+        } catch (_) {}
+      };
+    }
+
+    window.printGradesAndAttendanceReport = function () {
+      const allMeetings = getAllMeetingsList();
+      const meetingHeadersHtml = allMeetings
+        .map((m, idx) => `<th>ميتنج #${idx + 1}<br/><small>${escapeHtml(m.date)}</small></th>`)
+        .join('');
+
+      const rowsHtml = TEAM_MEMBERS.map((m, idx) => {
+        const eff = getMemberEffectiveData(m);
+        const trackTxt = getTrackLabelText(eff.track);
+        const roleTxt = [eff.badge || eff.role, trackTxt]
+          .filter((v, i, arr) => v && arr.indexOf(v) === i)
+          .join(' • ');
+
+        const attCells = allMeetings
+          .map((mt) => {
+            const st = getAttendanceForMeeting(m, mt.id);
+            const cls =
+              st === 'تم الحضور'
+                ? 'badge-ok'
+                : st === 'لم يتم الحضور'
+                ? 'badge-no'
+                : 'badge-wait';
+            return `<td class="${cls}">${escapeHtml(st)}</td>`;
+          })
+          .join('');
+
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(eff.name)}</strong></td>
+            <td dir="ltr" style="text-align:center;">${escapeHtml(eff.id)}</td>
+            <td>${escapeHtml(roleTxt)}</td>
+            ${attCells}
+            <td style="text-align:center;"><strong>${Number(eff.grade)} / 60</strong></td>
+            <td>${escapeHtml(eff.note || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const tableHtml = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم الطالب</th>
+              <th>الكود الجامعي</th>
+              <th>الصفة والتخصص</th>
+              ${meetingHeadersHtml}
+              <th>الدرجة</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+      `;
+
+      openPrintableDocument(
+        'كشف الحضور والدرجات الرسمي',
+        'تقييم والتزام أعضاء فريق Brainx Team في مشروع التخرج',
+        tableHtml,
+        'Brainx_Grades_Attendance_Report.html'
+      );
+    };
+
+    window.printTeamsDistributionReport = function () {
+      const softList = [];
+      const hardList = [];
+      const unassignedList = [];
+
+      TEAM_MEMBERS.forEach((m) => {
+        const track = getMemberTrack(m);
+        if (track === 'soft' || track === 'both') softList.push({ ...m, track });
+        if (track === 'hard' || track === 'both') hardList.push({ ...m, track });
+        if (track === 'none') unassignedList.push(m);
+      });
+
+      const softRows = softList
+        .map(
+          (m, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(m.name)}</strong></td>
+            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
+            <td>${escapeHtml(m.badge || 'عضو سوفت وير')}${m.track === 'both' ? ' (مشترك)' : ''}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const hardRows = hardList
+        .map(
+          (m, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(m.name)}</strong></td>
+            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
+            <td>${escapeHtml(m.badge || 'عضو هارد وير')}${m.track === 'both' ? ' (مشترك)' : ''}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const otherRows = unassignedList
+        .map(
+          (m, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(m.name)}</strong></td>
+            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
+            <td>${escapeHtml(m.badge || m.role)}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const html = `
+        <div class="two-cols">
+          <div>
+            <div class="section-heading">💻 تيم السوفت وير (Software Team) — الليدر: محمد منير (${softList.length} أعضاء)</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>الكود</th>
+                  <th>الصفة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${softRows || '<tr><td colspan="4">لا يوجد أعضاء مسجلون بعد</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="section-heading">🔧 تيم الهارد وير (Hardware Team) — الليدر: رزان محمد (${hardList.length} أعضاء)</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>الاسم</th>
+                  <th>الكود</th>
+                  <th>الصفة</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${hardRows || '<tr><td colspan="4">لا يوجد أعضاء مسجلون بعد</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        ${
+          unassignedList.length > 0
+            ? `
+          <div class="section-heading">👥 باقي أعضاء الفريق والإدارة (${unassignedList.length} أعضاء)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم</th>
+                <th>الكود الجامعي</th>
+                <th>الصفة</th>
+              </tr>
+            </thead>
+            <tbody>${otherRows}</tbody>
+          </table>
+        `
+            : ''
+        }
+      `;
+
+      openPrintableDocument(
+        'كشف توزيع التخصصات (السوفت وير والهارد وير)',
+        'الهيكل التنظيمي وتوزيع المهام الفنية لأعضاء Brainx Team',
+        html,
+        'Brainx_Soft_Hard_Teams_Report.html'
+      );
+    };
+
+    window.printFullProjectReport = function () {
+      const regularTasks = tasksState.filter((t) => !isSystemRecord(t));
+      const tasksRows = regularTasks
+        .map(
+          (t, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(t.title)}</strong></td>
+            <td>${escapeHtml(formatTaskTargetBadge(t.assigned_to))}</td>
+            <td>${escapeHtml(t.priority || 'متوسطة')}</td>
+            <td>${escapeHtml(t.deadline || 'مفتوح')}</td>
+            <td>${escapeHtml(t.description)}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const membersRows = TEAM_MEMBERS.map((m, idx) => {
+        const eff = getMemberEffectiveData(m);
+        const trackTxt = getTrackLabelText(eff.track) || 'عام / إدارة';
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(eff.name)}</strong></td>
+            <td dir="ltr" style="text-align:center;">${escapeHtml(eff.id)}</td>
+            <td>${escapeHtml(eff.badge || eff.role)}</td>
+            <td>${escapeHtml(trackTxt)}</td>
+            <td style="text-align:center;"><strong>${Number(eff.grade)} / 60</strong></td>
+          </tr>
+        `;
+      }).join('');
+
+      const bodyHtml = `
+        <div class="section-heading">1. ملخص فكرة المشروع والهدف التنفيذي</div>
+        <p style="font-size: 13px; line-height: 1.8; margin: 0 0 14px;">
+          يهدف المشروع إلى تصميم وتنفيذ نموذج مصغر لخط فرز آلي ذكي يفصل المخلفات البلاستيكية عن المعدنية باستخدام سير ناقل (Conveyor Belt) وحساس كشف معادن (Inductive Metal Sensor) متصل بمتحكم Arduino. يتم توجيه البلاستيك آليًا عبر بوابة سيرفو إلى صندوق البلاستيك، بينما تنتقل المعادن إلى عربة ذاتية الحركة بنظام تتبع الخط (Line Follower) لنقلها إلى محطة التفريغ.
+        </p>
+
+        <div class="section-heading">2. سجل المهام والتاسكات الفنية (${regularTasks.length} مهام)</div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>عنوان المهمة</th>
+              <th>الجهة المكلفة</th>
+              <th>الأهمية</th>
+              <th>موعد التسليم</th>
+              <th>التفاصيل</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tasksRows || '<tr><td colspan="6">لا توجد مهام مسجلة حاليًا</td></tr>'}
+          </tbody>
+        </table>
+
+        <div class="section-heading">3. بيان أعضاء فريق Brainx Team والتقييم العام</div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم الطالب</th>
+              <th>الكود الجامعي</th>
+              <th>الصفة</th>
+              <th>التخصص</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${membersRows}
+          </tbody>
+        </table>
+      `;
+
+      openPrintableDocument(
+        'التقرير المتكامل لمشروع التخرج',
+        'ملخص المشروع وسجل المهام وكشف أعضاء Brainx Team',
+        bodyHtml,
+        'Brainx_Full_Project_Report.html'
+      );
+    };
 
     window.adjustMeetingMinutes = async function (meetingId, deltaMinutes) {
       const idx = tasksState.findIndex((t) => String(t.id) === String(meetingId));
       if (idx < 0) return;
 
-      const rawItem = tasksState[idx];
-      const parsed = parseMeetingItem(rawItem);
-      const baseMs = parsed.targetMs || Date.now();
-      const updatedMs = baseMs + Number(deltaMinutes) * 60 * 1000;
-      const newTargetDate = new Date(updatedMs);
+      const item = tasksState[idx];
+      const parts = String(item.deadline || '').split('|').map((s) => s.trim());
+      const rawDate = parts[0] || '';
+      const rawTime = parts[1] || '20:00';
+      const match = rawTime.match(/^(\d{1,2}):(\d{2})$/);
+      let h = match ? Number(match[1]) : 20;
+      let m = match ? Number(match[2]) : 0;
 
-      const yyyy = newTargetDate.getFullYear();
-      const mm = String(newTargetDate.getMonth() + 1).padStart(2, '0');
-      const dd = String(newTargetDate.getDate()).padStart(2, '0');
-      const hh = String(newTargetDate.getHours()).padStart(2, '0');
-      const min = String(newTargetDate.getMinutes()).padStart(2, '0');
+      let totalMins = (h * 60 + m + Number(deltaMinutes) + 1440) % 1440;
+      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
+      const min = String(totalMins % 60).padStart(2, '0');
+      const newDeadline = `${rawDate} | ${hh}:${min}`;
 
-      const updatedDeadline = `${yyyy}-${mm}-${dd} | ${hh}:${min}`;
-      tasksState[idx] = {
-        ...rawItem,
-        deadline: updatedDeadline,
-      };
+      tasksState[idx] = { ...item, deadline: newDeadline };
 
       if (supabaseClient && !String(meetingId).startsWith('meeting_')) {
         try {
           await supabaseClient
             .from('tasks')
-            .update({ deadline: updatedDeadline })
+            .update({ deadline: newDeadline })
             .eq('id', meetingId);
         } catch (_) {}
       }
@@ -2584,7 +4205,7 @@
         titleInput.value = '';
         deadlineInput.value = '';
         descInput.value = '';
-        showToast('تم حفظ التاسك محليًا (تعذر الاتصال بـ Supabase)', 'error');
+        showToast('تم حفظ التاسك محليًا', 'error');
         return;
       }
 
@@ -2595,7 +4216,7 @@
           .select();
 
         if (error) {
-          showToast(`تعذر حفظ التاسك في Supabase: ${error.message}`, 'error');
+          showToast(`حصلت مشكلة في حفظ التاسك: ${error.message}`, 'error');
           return;
         }
 
@@ -2610,9 +4231,9 @@
         titleInput.value = '';
         deadlineInput.value = '';
         descInput.value = '';
-        showToast('تم نشر التاسك ومزامنته مع Supabase بنجاح');
+        showToast('تم نشر التاسك للتيم بنجاح');
       } catch (err) {
-        showToast(`حدث خطأ أثناء إرسال التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+        showToast(`حصل خطأ أثناء نشر التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
       }
     });
 
@@ -2649,7 +4270,7 @@
         timeInput.value = '';
         locationInput.value = '';
         notesInput.value = '';
-        showToast('تم حفظ موعد الميتنج محليًا', 'error');
+        showToast('تم حفظ ميعاد الميتنج محليًا', 'error');
         return;
       }
 
@@ -2660,7 +4281,7 @@
           .select();
 
         if (error) {
-          showToast(`تعذر حفظ موعد الميتنج في Supabase: ${error.message}`, 'error');
+          showToast(`حصلت مشكلة في حفظ ميعاد الميتنج: ${error.message}`, 'error');
           return;
         }
 
@@ -2677,9 +4298,9 @@
         timeInput.value = '';
         locationInput.value = '';
         notesInput.value = '';
-        showToast('تم نشر موعد الميتنج والعداد ومزامنتهما مع التيم بنجاح');
+        showToast('تم نشر ميعاد الميتنج للتيم بنجاح');
       } catch (err) {
-        showToast(`حدث خطأ أثناء نشر الميتنج: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+        showToast(`حصل خطأ أثناء نشر الميتنج: ${err?.message || 'خطأ غير متوقع'}`, 'error');
       }
     });
 
@@ -2688,11 +4309,11 @@
         try {
           const { error } = await supabaseClient.from('tasks').delete().eq('id', taskId);
           if (error) {
-            showToast(`تعذر حذف التاسك من Supabase: ${error.message}`, 'error');
+            showToast(`تعذر حذف العنصر: ${error.message}`, 'error');
             return;
           }
         } catch (err) {
-          showToast(`خطأ أثناء حذف التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          showToast(`خطأ أثناء الحذف: ${err?.message || 'خطأ غير متوقع'}`, 'error');
           return;
         }
       }
@@ -2700,7 +4321,7 @@
       tasksState = tasksState.filter((t) => String(t.id) !== String(taskId));
       saveLocalCache();
       renderAdminDashboard();
-      showToast('تم حذف التاسك بنجاح');
+      showToast('تم الحذف بنجاح');
     };
 
     document.getElementById('admin-member-record-form').addEventListener('submit', async (e) => {
@@ -2801,23 +4422,23 @@
 
       saveLocalCache();
       renderAdminDashboard();
-      showToast('تم حفظ الحضور والدرجة ومزامنتهما لجميع الأعضاء بنجاح');
+      showToast('تم حفظ الحضور والدرجة بنجاح');
     });
 
     document.getElementById('admin-preview-member-btn').addEventListener('click', () => {
       const targetId = currentSession?.admin?.previewMemberId || '2520734';
       previewAsMember = TEAM_MEMBERS.find((m) => m.id === targetId) || TEAM_MEMBERS[0];
       openWorkspace();
-      showToast('وضع معاينة واجهة العضو مفعل');
+      showToast('تم فتح معاينة واجهة العضو');
     });
 
     document.getElementById('admin-reload-data-btn').addEventListener('click', async () => {
       const res = await syncFromSupabase();
       renderAdminDashboard();
       if (res && !res.ok) {
-        showToast(`تمت المزامنة مع تنبيه: ${res.error}`, 'error');
+        showToast(`تم التحديث مع تنبيه: ${res.error}`, 'error');
       } else {
-        showToast('تمت مزامنة البيانات بنجاح');
+        showToast('تم تحديث البيانات بنجاح');
       }
     });
 
@@ -2838,8 +4459,8 @@
         isRunning = !isRunning;
         svgWrapper.classList.toggle('belt-paused', !isRunning);
         statusText.textContent = isRunning
-          ? 'السير الناقل يعمل — تمر القطع أمام حساس الكشف عن المعادن (Inductive Sensor)'
-          : 'تم إيقاف حركة السير الناقل مؤقتًا';
+          ? 'السير شغال — مستني قطعة تعدي قدام حساس المعادن'
+          : 'السير متوقف مؤقتًا';
       });
 
       function runItemTest(type) {
@@ -2851,9 +4472,9 @@
         itemLabel.textContent = isMetal ? 'M' : 'P';
 
         statusText.textContent = isMetal
-          ? 'تم رصد قطعة معدنية! فتح بوابة السيرفو وتوجيهها إلى عربة تتبع الخط نحو محطة التفريغ.'
-          : 'تم رصد قطعة بلاستيكية! توجيه القطعة عبر البوابة إلى صندوق البلاستيك المخصص.';
-        actionPill.textContent = isMetal ? 'مسار المعادن نشط' : 'مسار البلاستيك نشط';
+          ? 'الحساس لقط قطعة معدن! البوابة بتفتح والعربية هتوصلها لمحطة التفريغ.'
+          : 'القطعة بلاستيك! البوابة بتوجهها مباشرة لصندوق البلاستيك.';
+        actionPill.textContent = isMetal ? 'مسار المعادن شغال' : 'مسار البلاستيك شغال';
 
         const startTime = performance.now();
         const duration = 2200;
@@ -2909,13 +4530,13 @@
       function resizeCanvas() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-        const count = Math.min(60, Math.max(24, Math.floor((width * height) / 24000)));
+        const count = Math.min(55, Math.max(22, Math.floor((width * height) / 26000)));
         particles = Array.from({ length: count }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          r: Math.random() * 1.8 + 0.9,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: Math.random() * 1.6 + 0.8,
           gold: Math.random() > 0.45,
         }));
       }
@@ -2931,7 +4552,7 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold ? 'rgba(229, 193, 88, 0.55)' : 'rgba(16, 185, 129, 0.55)';
+          ctx.fillStyle = p.gold ? 'rgba(229, 193, 88, 0.5)' : 'rgba(16, 185, 129, 0.5)';
           ctx.fill();
 
           for (let j = i + 1; j < particles.length; j++) {
@@ -2943,7 +4564,7 @@
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(229, 193, 88, ${(1 - dist / 130) * 0.14})`;
+              ctx.strokeStyle = `rgba(229, 193, 88, ${(1 - dist / 130) * 0.12})`;
               ctx.lineWidth = 0.8;
               ctx.stroke();
             }
