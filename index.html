@@ -573,12 +573,12 @@
             </div>
 
             <div
-            class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold tracking-wider mb-2 shadow-[0_0_18px_rgba(251,191,36,0.2)]"
-          >
-            <span>👑 BRAINX GOLD & VOLT PORTAL</span>
-          </div>
+              class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold tracking-wider mb-2 shadow-[0_0_18px_rgba(251,191,36,0.2)]"
+            >
+              <span>👑 BRAINX GOLD & VOLT PORTAL</span>
+            </div>
 
-          <h1
+            <h1
               class="font-orbitron text-3xl sm:text-4xl font-black tracking-wider royal-gradient-text mb-1"
               dir="ltr"
             >
@@ -820,7 +820,7 @@
                 </div>
                 <div class="p-4 rounded-2xl bg-[#050508]/90 border border-sky-400/25">
                   <p class="text-[11px] text-slate-400 font-bold mb-1">عدد الأعضاء</p>
-                  <p class="text-sm font-black text-sky-300">24 عضو</p>
+                  <p id="project-members-count-badge" class="text-sm font-black text-sky-300">24 عضو</p>
                 </div>
                 <div class="p-4 rounded-2xl bg-[#050508]/90 border border-white/10">
                   <p class="text-[11px] text-slate-400 font-bold mb-1">القسم والفرقة</p>
@@ -1271,12 +1271,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">أعضاء Brainx Team</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p id="members-directory-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
                   كل أعضاء الفريق (24 عضو) وتقسيمهم بين تيم السوفت وير وتيم الهارد وير.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                <span class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs font-extrabold">
+                <span id="members-directory-count-badge" class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs font-extrabold">
                   24 عضو
                 </span>
               </div>
@@ -1284,6 +1284,7 @@
 
             <div class="flex flex-wrap items-center gap-2">
               <button
+                id="dir-filter-all-btn"
                 type="button"
                 data-dir-filter="all"
                 class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-500 to-sky-400 text-white transition-all cursor-pointer"
@@ -1466,7 +1467,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="royal-card p-5">
             <p class="text-xs text-slate-400 font-bold">عدد أعضاء التيم</p>
-            <p class="text-2xl sm:text-3xl font-black text-purple-300 mt-1">24</p>
+            <p id="admin-stat-members-count" class="text-2xl sm:text-3xl font-black text-purple-300 mt-1">24</p>
           </div>
           <div class="royal-card p-5">
             <p class="text-xs text-slate-400 font-bold">التاسكات الحالية</p>
@@ -1522,6 +1523,15 @@
           >
             <span>🖨️</span>
             <span>التقارير والطباعة PDF</span>
+          </button>
+          <button
+            id="super-admin-roster-slide-btn"
+            type="button"
+            data-admin-slide="roster"
+            class="admin-slide-btn hidden px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 border border-amber-400/45 bg-amber-500/15 text-amber-200"
+          >
+            <span>👑👥</span>
+            <span>إدارة الأعضاء</span>
           </button>
         </div>
 
@@ -1909,7 +1919,7 @@
                   </div>
                   <h4 class="text-lg font-black text-white">كشف الحضور والدرجات الشامل</h4>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    جدول رسمي يضم الـ 24 عضوًا بالأرقام الجامعية والصفة وحالة الحضور في جميع الميتنجات المسجلة والدرجة النهائية من 60.
+                    جدول رسمي يضم أعضاء التيم بالأرقام الجامعية والصفة وحالة الحضور في جميع الميتنجات المسجلة والدرجة النهائية من 60.
                   </p>
                 </div>
 
@@ -1964,6 +1974,107 @@
             </div>
           </div>
         </div>
+
+        <!-- SLIDE 6: EXCLUSIVE SUPER ADMIN ROSTER MANAGEMENT (01095088768 ONLY) -->
+        <div id="admin-slide-roster" class="admin-slide-panel hidden animate-panel-in space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 royal-card p-6 space-y-4 border border-amber-400/40">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">👑➕</span>
+                  <h3 class="text-lg font-black text-amber-200">إضافة عضو جديد للتيم</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-200 border border-amber-400/45">
+                  صلاحية حصرية لك
+                </span>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">
+                اكتب اسم العضو الجديد والايدي الخاص بيه؛ بمجرد الحفظ هيقدر يسجل دخول بالايدي عادي ويظهر في كل قوائم التيم والدرجات.
+              </p>
+
+              <form id="super-admin-add-member-form" class="space-y-4">
+                <div>
+                  <label for="new-member-name" class="block text-xs font-extrabold text-purple-200 mb-1.5">اسم العضو بالكامل</label>
+                  <input
+                    type="text"
+                    id="new-member-name"
+                    required
+                    placeholder="مثال: أحمد محمد علي محمود"
+                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div>
+                  <label for="new-member-id" class="block text-xs font-extrabold text-amber-200 mb-1.5">الايدي الخاص بالدخول</label>
+                  <input
+                    type="text"
+                    id="new-member-id"
+                    inputmode="numeric"
+                    required
+                    placeholder="اكتب رقم الايدي..."
+                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-amber-400/35 text-white placeholder-slate-500 text-sm font-black tracking-wider text-center focus:outline-none focus:border-amber-400"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="new-member-track" class="block text-xs font-extrabold text-sky-200 mb-1.5">التخصص</label>
+                    <select
+                      id="new-member-track"
+                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                    >
+                      <option value="none">عام (لسه متحددش)</option>
+                      <option value="soft">💻 تيم السوفت وير</option>
+                      <option value="hard">🔧 تيم الهارد وير</option>
+                      <option value="both">⚡ سوفت وهارد معًا</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="new-member-badge" class="block text-xs font-extrabold text-purple-200 mb-1.5">الصفة / اللقب</label>
+                    <input
+                      type="text"
+                      id="new-member-badge"
+                      placeholder="اختياري (مثال: عضو)"
+                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-purple-400"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-black text-sm shadow-[0_10px_25px_rgba(251,191,36,0.35)] hover:from-amber-200 hover:to-yellow-400 transition-all cursor-pointer"
+                >
+                  ✨ حفظ وإضافة العضو للتيم
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 royal-card p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">👥</span>
+                  <h3 class="text-lg font-black text-white">قائمة أعضاء التيم والتحكم في الحذف</h3>
+                </div>
+                <span id="super-roster-count-pill" class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-200 border border-amber-400/35 self-start sm:self-auto">
+                  24 عضو
+                </span>
+              </div>
+
+              <div class="relative">
+                <input
+                  type="text"
+                  id="super-roster-search"
+                  placeholder="🔍 ابحث بالاسم أو الايدي..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400"
+                />
+              </div>
+
+              <div id="super-roster-list" class="space-y-2.5 max-h-[450px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   </div>
@@ -1975,6 +2086,7 @@
 
     const ADMIN_ACCOUNTS = {
       '01095088768': {
+        canManageRoster: true,
         name: 'حساب الأدمن — إدارة Brainx Team',
         roleLabel: 'أدمن التيم',
         bannerBadge: '👑 لوحة تحكم الأدمن',
@@ -1983,6 +2095,7 @@
         previewMemberId: '2520734',
       },
       '3061219': {
+        canManageRoster: false,
         name: 'كارما هاني محمود انور — مشرفة التيم',
         roleLabel: 'مشرف التيم • أدمن',
         bannerBadge: '🌟 لوحة تحكم المشرفة — كارما هاني محمود انور',
@@ -2014,6 +2127,8 @@
     const MEETING_TAG_PREFIX = '[MEETING]';
     const ATT_TAG_PREFIX = '[ATT]';
     const TRACK_TAG_PREFIX = '[TRACK]';
+    const ROSTER_ADD_PREFIX = '[ROSTER_ADD]';
+    const ROSTER_DEL_PREFIX = '[ROSTER_DEL]';
 
     function isMeetingRecord(item) {
       return String(item?.title || '').startsWith(MEETING_TAG_PREFIX);
@@ -2027,8 +2142,22 @@
       return String(item?.title || '').startsWith(TRACK_TAG_PREFIX);
     }
 
+    function isRosterAddRecord(item) {
+      return String(item?.title || '').startsWith(ROSTER_ADD_PREFIX);
+    }
+
+    function isRosterDelRecord(item) {
+      return String(item?.title || '').startsWith(ROSTER_DEL_PREFIX);
+    }
+
     function isSystemRecord(item) {
-      return isMeetingRecord(item) || isAttendanceRecord(item) || isTrackRecord(item);
+      return (
+        isMeetingRecord(item) ||
+        isAttendanceRecord(item) ||
+        isTrackRecord(item) ||
+        isRosterAddRecord(item) ||
+        isRosterDelRecord(item)
+      );
     }
 
     function normalizeTrackValue(rawVal) {
@@ -2078,7 +2207,7 @@
 
     function parseMeetingDateTimeMs(dateStr, timeStr) {
       if (!dateStr && !timeStr) return null;
-      const cleanDate = String(dateStr || '').trim();
+      const cleanDate = normalizeDigits(String(dateStr || '').trim());
       const now = new Date();
       let year = now.getFullYear();
       let month = now.getMonth() + 1;
@@ -2098,7 +2227,7 @@
 
       let hours = 20;
       let minutes = 0;
-      const rawTime = String(timeStr || '').trim();
+      const rawTime = normalizeDigits(String(timeStr || '').trim());
       const time24Match = rawTime.match(/(\d{1,2}):(\d{2})/);
       if (time24Match) {
         hours = Number(time24Match[1]);
@@ -2116,7 +2245,7 @@
     }
 
     function formatMeetingDateDisplay(dateStr) {
-      const clean = String(dateStr || '').trim();
+      const clean = normalizeDigits(String(dateStr || '').trim());
       if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
         const [y, m, d] = clean.split('-');
         return `${d}/${m}/${y}`;
@@ -2125,7 +2254,7 @@
     }
 
     function formatMeetingTimeDisplay(timeStr) {
-      const clean = String(timeStr || '').trim();
+      const clean = normalizeDigits(String(timeStr || '').trim());
       const m = clean.match(/^(\d{1,2}):(\d{2})$/);
       if (!m) return clean;
       let h = Number(m[1]);
@@ -2243,7 +2372,7 @@
       console.warn('Supabase client fallback mode active:', err);
     }
 
-    const TEAM_MEMBERS = [
+    const BASE_TEAM_MEMBERS = [
       { id: '2520734', name: 'مازن محمد فوزي ابراهيم عثمان', role: 'ليدر التيم', badge: 'ليدر التيم', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
       { id: '2460146', name: 'ملك محمد سيد علي', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
       { id: '2460108', name: 'فاطمة رضا محمود ابو الفتوح', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
@@ -2269,6 +2398,67 @@
       { id: '2540038', name: 'احمد مصطفي فرغلي محمد حسين', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
       { id: '2560056', name: 'جنى ايمن رزق صبرة', role: 'عضو', badge: '', defaultTrack: 'none', attendance: 'تم الحضور', grade: 60 },
     ];
+
+    let TEAM_MEMBERS = [...BASE_TEAM_MEMBERS];
+
+    function rebuildTeamRoster() {
+      const deletedIds = new Set();
+      tasksState.forEach((t) => {
+        if (isRosterDelRecord(t)) {
+          const idVal = normalizeDigits(t.assigned_to || '');
+          if (idVal) deletedIds.add(idVal);
+        }
+      });
+
+      const rosterMap = new Map();
+      BASE_TEAM_MEMBERS.forEach((m) => {
+        if (!deletedIds.has(m.id)) {
+          rosterMap.set(m.id, { ...m });
+        }
+      });
+
+      const additions = tasksState.filter(isRosterAddRecord).slice().reverse();
+      additions.forEach((t) => {
+        const idVal = normalizeDigits(t.assigned_to || '');
+        const nameVal = String(t.description || '').trim();
+        if (!idVal || !nameVal || deletedIds.has(idVal)) return;
+
+        const parts = String(t.deadline || '').split('|').map((s) => s.trim());
+        const trackVal = normalizeTrackValue(parts[0] || 'none');
+        const badgeVal = parts[1] || '';
+
+        rosterMap.set(idVal, {
+          id: idVal,
+          name: nameVal,
+          role: badgeVal || 'عضو',
+          badge: badgeVal,
+          defaultTrack: trackVal,
+          attendance: 'تم الحضور',
+          grade: 60,
+          isCustom: true,
+        });
+      });
+
+      TEAM_MEMBERS = Array.from(rosterMap.values());
+      updateMemberCountLabels();
+    }
+
+    function updateMemberCountLabels() {
+      const total = TEAM_MEMBERS.length;
+      const projBadge = document.getElementById('project-members-count-badge');
+      const dirSub = document.getElementById('members-directory-subtitle');
+      const dirBadge = document.getElementById('members-directory-count-badge');
+      const dirAllBtn = document.getElementById('dir-filter-all-btn');
+      const adminStatCount = document.getElementById('admin-stat-members-count');
+      const superRosterPill = document.getElementById('super-roster-count-pill');
+
+      if (projBadge) projBadge.textContent = `${total} عضو`;
+      if (dirSub) dirSub.textContent = `كل أعضاء الفريق (${total} عضو) وتقسيمهم بين تيم السوفت وير وتيم الهارد وير.`;
+      if (dirBadge) dirBadge.textContent = `${total} عضو`;
+      if (dirAllBtn) dirAllBtn.textContent = `الكل (${total})`;
+      if (adminStatCount) adminStatCount.textContent = String(total);
+      if (superRosterPill) superRosterPill.textContent = `${total} عضو`;
+    }
 
     function normalizeDigits(rawValue) {
       const arabicMap = {
@@ -2345,6 +2535,8 @@
         const cachedCompleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.completed) || '[]');
         if (Array.isArray(cachedCompleted)) completedTaskIds = new Set(cachedCompleted);
       } catch (_) {}
+
+      rebuildTeamRoster();
     }
 
     function saveLocalCache() {
@@ -2435,6 +2627,7 @@
         lastErrorMsg = err?.message || 'تعذر تحميل الدرجات';
       }
 
+      rebuildTeamRoster();
       saveLocalCache();
       return hadError ? { ok: false, error: lastErrorMsg } : { ok: true };
     }
@@ -2586,6 +2779,17 @@
           'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40';
         document.getElementById('admin-banner-badge').textContent = adminInfo.bannerBadge;
         document.getElementById('admin-main-heading').textContent = adminInfo.heading;
+
+        const rosterBtn = document.getElementById('super-admin-roster-slide-btn');
+        if (rosterBtn) {
+          if (adminInfo.canManageRoster) {
+            rosterBtn.classList.remove('hidden');
+          } else {
+            rosterBtn.classList.add('hidden');
+            if (currentAdminSlide === 'roster') currentAdminSlide = 'tasks';
+          }
+        }
+
         memberTabsBar.classList.add('hidden');
         memberWorkspace.classList.add('hidden');
         adminWorkspace.classList.remove('hidden');
@@ -2635,11 +2839,22 @@
 
     function switchAdminSlide(slideName) {
       currentAdminSlide = slideName || 'tasks';
+      const isSuperAdmin = Boolean(currentSession?.admin?.canManageRoster);
+
       document.querySelectorAll('.admin-slide-btn').forEach((btn) => {
+        if (btn.classList.contains('hidden')) return;
         const isActive = btn.dataset.adminSlide === currentAdminSlide;
-        btn.className = isActive
-          ? 'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-purple-500 to-sky-400 text-white shadow-[0_6px_20px_rgba(168,85,247,0.35)]'
-          : 'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+        const isRosterBtn = btn.id === 'super-admin-roster-slide-btn';
+        if (isActive) {
+          btn.className =
+            'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-purple-500 to-sky-400 text-white shadow-[0_6px_20px_rgba(168,85,247,0.35)]';
+        } else if (isRosterBtn && isSuperAdmin) {
+          btn.className =
+            'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 border border-amber-400/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200';
+        } else {
+          btn.className =
+            'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10';
+        }
       });
 
       document.querySelectorAll('.admin-slide-panel').forEach((panel) => {
@@ -2923,6 +3138,7 @@
     };
 
     function renderMemberViews(memberData) {
+      updateMemberCountLabels();
       document.getElementById('meeting-owner-name').textContent = memberData.name;
       const meetingListEl = document.getElementById('member-meeting-list');
       const allMeetings = getAllMeetingsList();
@@ -3260,6 +3476,12 @@
               🔧 ليدر تيم الهارد
             </span>
           `;
+        } else if (m.badge) {
+          specialBadgeHtml = `
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/15 text-amber-200 border border-amber-400/40">
+              ${escapeHtml(m.badge)}
+            </span>
+          `;
         }
 
         const trackBadges = getTrackBadgesHtml(track);
@@ -3351,7 +3573,7 @@
       recordMemberSelect.innerHTML = TEAM_MEMBERS.map(
         (m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}</option>`
       ).join('');
-      if (selectedBefore) {
+      if (selectedBefore && TEAM_MEMBERS.some((m) => m.id === selectedBefore)) {
         recordMemberSelect.value = selectedBefore;
       }
 
@@ -3360,7 +3582,7 @@
         trackMemberSelect.innerHTML = TEAM_MEMBERS.map(
           (m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)}${m.badge ? ' — ' + escapeHtml(m.badge) : ''}</option>`
         ).join('');
-        if (selectedTrackMemberBefore) {
+        if (selectedTrackMemberBefore && TEAM_MEMBERS.some((m) => m.id === selectedTrackMemberBefore)) {
           trackMemberSelect.value = selectedTrackMemberBefore;
         }
         syncTrackFormWithSelectedMember();
@@ -3638,10 +3860,220 @@
       return val;
     }
 
+    function renderSuperAdminRosterPanel() {
+      const canManage = Boolean(currentSession?.admin?.canManageRoster);
+      if (!canManage) return;
+
+      const listEl = document.getElementById('super-roster-list');
+      const searchVal = String(document.getElementById('super-roster-search')?.value || '')
+        .trim()
+        .toLowerCase();
+      const searchDigits = normalizeDigits(searchVal);
+
+      updateMemberCountLabels();
+
+      const filtered = TEAM_MEMBERS.filter((m) => {
+        if (!searchVal) return true;
+        return (
+          m.name.toLowerCase().includes(searchVal) ||
+          (searchDigits && m.id.includes(searchDigits))
+        );
+      });
+
+      if (!listEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-xs text-slate-400 font-bold">
+            لا يوجد عضو مطابق لنتيجة البحث.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((m, idx) => {
+          const track = getMemberTrack(m);
+          return `
+            <div class="p-3.5 rounded-2xl bg-[#050508]/95 border border-white/10 hover:border-amber-400/35 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-black flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                    <span class="px-2 py-0.5 rounded-md bg-white/10 text-amber-200 font-mono text-[11px] font-bold" dir="ltr">
+                      ID: ${escapeHtml(m.id)}
+                    </span>
+                    ${
+                      m.badge
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/35">${escapeHtml(m.badge)}</span>`
+                        : ''
+                    }
+                    ${getTrackBadgesHtml(track)}
+                    ${
+                      m.isCustom
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-200">مضاف حديثًا</span>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="deleteMemberFromRoster('${escapeHtml(m.id)}')"
+                class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/30 border border-red-500/40 text-red-200 text-xs font-extrabold shrink-0 cursor-pointer"
+              >
+                حذف
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('super-admin-add-member-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentSession?.admin?.canManageRoster) return;
+
+      const nameInput = document.getElementById('new-member-name');
+      const idInputEl = document.getElementById('new-member-id');
+      const trackSelect = document.getElementById('new-member-track');
+      const badgeInput = document.getElementById('new-member-badge');
+
+      const memberName = nameInput.value.trim();
+      const memberId = normalizeDigits(idInputEl.value);
+      const trackVal = normalizeTrackValue(trackSelect.value);
+      const badgeVal = badgeInput.value.trim();
+
+      if (!memberName || !memberId) {
+        showToast('اكتب اسم العضو والايدي بشكل صحيح', 'error');
+        return;
+      }
+
+      if (ADMIN_ACCOUNTS[memberId] || TRACK_LEADER_ACCOUNTS[memberId]) {
+        showToast('الايدي ده محجوز لحساب إدارة أو ليدر، اختار رقم تاني', 'error');
+        return;
+      }
+
+      if (TEAM_MEMBERS.some((m) => m.id === memberId)) {
+        showToast('الايدي ده مسجل بالفعل لعضو في التيم', 'error');
+        return;
+      }
+
+      const payload = {
+        title: `${ROSTER_ADD_PREFIX} ${memberId}`,
+        description: memberName,
+        assigned_to: memberId,
+        priority: 'member',
+        deadline: `${trackVal}|${badgeVal}`,
+      };
+
+      const tempId = 'roster_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const newRow = {
+        id: tempId,
+        ...payload,
+        created_at: new Date().toISOString(),
+      };
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('tasks')
+            .insert([payload])
+            .select();
+
+          if (error) {
+            showToast(`تعذر حفظ العضو: ${error.message}`, 'error');
+            return;
+          }
+          if (Array.isArray(data) && data[0]) {
+            newRow.id = String(data[0].id);
+            newRow.created_at = data[0].created_at || newRow.created_at;
+          }
+        } catch (err) {
+          showToast(`خطأ أثناء الإضافة: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
+        }
+      }
+
+      tasksState.unshift(newRow);
+      if (trackVal !== 'none') {
+        memberOverrides[memberId] = {
+          ...(memberOverrides[memberId] || {}),
+          track: trackVal,
+        };
+      }
+      rebuildTeamRoster();
+      saveLocalCache();
+
+      nameInput.value = '';
+      idInputEl.value = '';
+      trackSelect.value = 'none';
+      badgeInput.value = '';
+
+      renderAdminDashboard();
+      showToast(`تمت إضافة "${memberName}" إلى التيم بنجاح`);
+    });
+
+    window.deleteMemberFromRoster = async function (memberId) {
+      if (!currentSession?.admin?.canManageRoster) return;
+      const cleanId = normalizeDigits(memberId);
+      const targetMember = TEAM_MEMBERS.find((m) => m.id === cleanId);
+      if (!targetMember) return;
+
+      const payload = {
+        title: `${ROSTER_DEL_PREFIX} ${cleanId}`,
+        description: targetMember.name,
+        assigned_to: cleanId,
+        priority: 'deleted',
+        deadline: 'deleted',
+      };
+
+      const tempId = 'roster_del_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const delRow = {
+        id: tempId,
+        ...payload,
+        created_at: new Date().toISOString(),
+      };
+
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('tasks')
+            .insert([payload])
+            .select();
+
+          if (error) {
+            showToast(`تعذر حذف العضو: ${error.message}`, 'error');
+            return;
+          }
+          if (Array.isArray(data) && data[0]) {
+            delRow.id = String(data[0].id);
+          }
+        } catch (err) {
+          showToast(`خطأ أثناء الحذف: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
+        }
+      }
+
+      tasksState.unshift(delRow);
+      rebuildTeamRoster();
+      saveLocalCache();
+      renderAdminDashboard();
+      showToast(`تمت إزالة "${targetMember.name}" من التيم`);
+    };
+
+    document.getElementById('super-roster-search').addEventListener('input', renderSuperAdminRosterPanel);
+
     function renderAdminDashboard() {
+      updateMemberCountLabels();
       populateAdminSelects();
       switchAdminSlide(currentAdminSlide);
       renderAdminTracksSlide();
+      renderSuperAdminRosterPanel();
 
       const regularTasks = tasksState.filter((t) => !isSystemRecord(t));
       const scheduledMeetings = tasksState.filter(isMeetingRecord).map(parseMeetingItem);
@@ -3766,104 +4198,121 @@
     const reportIframe = document.getElementById('report-preview-iframe');
     const reportModalTitle = document.getElementById('report-modal-title');
 
-    document.getElementById('report-modal-close-btn').addEventListener('click', () => {
-      reportModal.classList.add('hidden');
-    });
-
-    reportModal.addEventListener('click', (e) => {
-      if (e.target === reportModal) {
-        reportModal.classList.add('hidden');
+    function openReportPreviewModal(title, filename, fullHtml) {
+      lastGeneratedReportHtml = fullHtml;
+      lastGeneratedReportFilename = filename;
+      if (reportModalTitle) reportModalTitle.textContent = title;
+      if (reportIframe) reportIframe.srcdoc = fullHtml;
+      if (reportModal) {
+        reportModal.classList.remove('hidden');
+        reportModal.classList.add('flex');
       }
+    }
+
+    function closeReportPreviewModal() {
+      if (reportModal) {
+        reportModal.classList.add('hidden');
+        reportModal.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('report-modal-close-btn').addEventListener('click', closeReportPreviewModal);
+    reportModal.addEventListener('click', (e) => {
+      if (e.target === reportModal) closeReportPreviewModal();
     });
 
     document.getElementById('report-modal-print-btn').addEventListener('click', () => {
-      try {
-        if (reportIframe && reportIframe.contentWindow) {
-          reportIframe.contentWindow.focus();
-          reportIframe.contentWindow.print();
-        }
-      } catch (err) {
-        showToast('تعذر فتح أمر الطباعة مباشرة، يمكنك تنزيل الملف وطباعته', 'error');
-      }
+      if (!reportIframe || !reportIframe.contentWindow) return;
+      reportIframe.contentWindow.focus();
+      reportIframe.contentWindow.print();
     });
 
     document.getElementById('report-modal-download-html-btn').addEventListener('click', () => {
       if (!lastGeneratedReportHtml) return;
       const blob = new Blob([lastGeneratedReportHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = lastGeneratedReportFilename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = lastGeneratedReportFilename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
       showToast('تم تنزيل ملف التقرير بنجاح');
     });
 
-    function openPrintableDocument(reportTitle, subtitleText, bodyHtml, filename = 'Brainx_Report.html') {
-      const todayStr = new Date().toLocaleDateString('ar-EG', {
+    function buildPrintableDocumentHtml(reportTitle, subtitleText, bodyContentHtml) {
+      const generatedAt = new Date().toLocaleString('ar-EG', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
       });
 
-      const docHtml = `<!DOCTYPE html>
+      return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(reportTitle)} - Brainx Team</title>
+  <title>${escapeHtml(reportTitle)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      direction: rtl;
-      margin: 0;
-      padding: 22px;
+      font-family: 'Cairo', sans-serif;
       color: #0f172a;
       background: #ffffff;
+      margin: 0;
+      padding: 24px 28px;
+      line-height: 1.55;
     }
     .report-header {
-      border: 2px solid #1e1b4b;
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 16px;
-      background: #f8fafc;
+      border-bottom: 3px solid #4c1d95;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
-    .uni-info h4 { margin: 0 0 4px; font-size: 14px; color: #6d28d9; font-weight: 800; }
-    .uni-info p { margin: 0; font-size: 12px; color: #334155; font-weight: 700; }
-    .report-title-box { text-align: center; }
-    .report-title-box h1 { margin: 0 0 4px; font-size: 19px; font-weight: 900; color: #0f172a; }
-    .report-title-box p { margin: 0; font-size: 12.5px; color: #475569; font-weight: 700; }
-    .meta-box { text-align: left; font-size: 12px; color: #334155; font-weight: 700; }
-    .project-strip {
-      background: #f3e8ff;
-      border: 1px solid #d8b4fe;
+    .report-header h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #1e1b4b;
+    }
+    .report-header p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+    }
+    .meta-box {
+      text-align: left;
+      font-size: 12px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #4c1d95;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      padding: 8px 12px;
+    }
+    h2.section-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #312e81;
+      margin: 22px 0 10px;
+      padding-right: 10px;
+      border-right: 4px solid #7c3aed;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 18px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 7px 10px;
+      padding: 8px 10px;
       text-align: right;
     }
     th {
@@ -3871,121 +4320,79 @@
       color: #ffffff;
       font-weight: 800;
     }
-    tr:nth-child(even) td { background: #f8fafc; }
-    .badge-ok { color: #0369a1; font-weight: 800; }
-    .badge-no { color: #b91c1c; font-weight: 800; }
-    .badge-wait { color: #6d28d9; font-weight: 700; }
-    .section-heading {
-      font-size: 15px;
-      font-weight: 900;
-      color: #0f172a;
-      margin: 18px 0 8px;
-      padding-right: 10px;
-      border-right: 4px solid #7e22ce;
+    tr:nth-child(even) td {
+      background: #f8fafc;
     }
-    .two-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .pill-ok { color: #0369a1; font-weight: 800; }
+    .pill-no { color: #b91c1c; font-weight: 800; }
+    .pill-wait { color: #6d28d9; font-weight: 800; }
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13px;
     }
     .signatures {
       margin-top: 28px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      text-align: center;
+      gap: 20px;
       font-size: 12.5px;
       font-weight: 800;
+      color: #1e293b;
     }
     .sig-box {
-      border-top: 1.5px dashed #64748b;
+      border-top: 1px dashed #64748b;
       padding-top: 8px;
-      margin-top: 32px;
+      text-align: center;
     }
     @media print {
-      body { padding: 8px; }
-      @page { size: A4; margin: 12mm; }
+      body { padding: 10px 14px; }
     }
   </style>
 </head>
 <body>
   <div class="report-header">
-    <div class="uni-info">
-      <h4>جامعة برج العرب التكنولوجية</h4>
-      <p>كلية تكنولوجيا الصناعة والطاقة • قسم تكنولوجيا المعلومات (IT)</p>
-      <p>الفرقة الثانية • العام الجامعي 2026</p>
-    </div>
-    <div class="report-title-box">
+    <div>
       <h1>${escapeHtml(reportTitle)}</h1>
       <p>${escapeHtml(subtitleText)}</p>
     </div>
     <div class="meta-box">
-      <div>الفريق: <strong>Brainx Team</strong></div>
-      <div>التاريخ: ${escapeHtml(todayStr)}</div>
-      <div>عدد الأعضاء: <strong>24 عضو</strong></div>
+      <div><strong>الفريق:</strong> Brainx Team</div>
+      <div><strong>القسم:</strong> IT — الفرقة الثانية</div>
+      <div><strong>تاريخ الإصدار:</strong> ${escapeHtml(generatedAt)}</div>
     </div>
   </div>
-
-  <div class="project-strip">
-    <span>المشروع: نظام ذكي لفرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل (Conveyor Belt & Line Follower)</span>
-    <span>ليدر التيم: مازن محمد فوزي</span>
-  </div>
-
-  ${bodyHtml}
-
+  ${bodyContentHtml}
   <div class="signatures">
-    <div>
-      <div>ليدر الفريق</div>
-      <div class="sig-box">مازن محمد فوزي</div>
-    </div>
-    <div>
-      <div>مشرف الفريق</div>
-      <div class="sig-box">كارما هاني محمود</div>
-    </div>
-    <div>
-      <div>اعتماد الدكتور المشرف / رئيس القسم</div>
-      <div class="sig-box">التوقيع والختم</div>
-    </div>
+    <div class="sig-box">ليدر التيم: مازن محمد فوزي</div>
+    <div class="sig-box">مشرفة التيم: كارما هاني محمود</div>
+    <div class="sig-box">اعتماد المشرف الأكاديمي</div>
   </div>
 </body>
 </html>`;
-
-      lastGeneratedReportHtml = docHtml;
-      lastGeneratedReportFilename = filename;
-      reportModalTitle.textContent = reportTitle;
-      reportIframe.srcdoc = docHtml;
-      reportModal.classList.remove('hidden');
-
-      reportIframe.onload = function () {
-        try {
-          reportIframe.contentWindow.focus();
-          reportIframe.contentWindow.print();
-        } catch (_) {}
-      };
     }
 
     window.printGradesAndAttendanceReport = function () {
       const allMeetings = getAllMeetingsList();
-      const meetingHeadersHtml = allMeetings
+      const meetingHeaders = allMeetings
         .map((m, idx) => `<th>ميتنج #${idx + 1}<br/><small>${escapeHtml(m.date)}</small></th>`)
         .join('');
 
       const rowsHtml = TEAM_MEMBERS.map((m, idx) => {
         const eff = getMemberEffectiveData(m);
         const trackTxt = getTrackLabelText(eff.track);
-        const roleTxt = [eff.badge || eff.role, trackTxt]
-          .filter((v, i, arr) => v && arr.indexOf(v) === i)
-          .join(' • ');
+        const roleParts = [eff.badge || eff.role];
+        if (trackTxt && !String(eff.badge || '').includes('السوفت') && !String(eff.badge || '').includes('الهارد')) {
+          roleParts.push(trackTxt);
+        }
 
-        const attCells = allMeetings
+        const meetingCells = allMeetings
           .map((mt) => {
             const st = getAttendanceForMeeting(m, mt.id);
-            const cls =
-              st === 'تم الحضور'
-                ? 'badge-ok'
-                : st === 'لم يتم الحضور'
-                ? 'badge-no'
-                : 'badge-wait';
+            const cls = st === 'تم الحضور' ? 'pill-ok' : st === 'لم يتم الحضور' ? 'pill-no' : 'pill-wait';
             return `<td class="${cls}">${escapeHtml(st)}</td>`;
           })
           .join('');
@@ -3995,272 +4402,142 @@
             <td>${idx + 1}</td>
             <td><strong>${escapeHtml(eff.name)}</strong></td>
             <td dir="ltr" style="text-align:center;">${escapeHtml(eff.id)}</td>
-            <td>${escapeHtml(roleTxt)}</td>
-            ${attCells}
-            <td style="text-align:center;"><strong>${Number(eff.grade)} / 60</strong></td>
-            <td>${escapeHtml(eff.note || '-')}</td>
+            <td>${escapeHtml(roleParts.filter(Boolean).join(' • '))}</td>
+            ${meetingCells}
+            <td><strong>${Number(eff.grade)} / 60</strong></td>
           </tr>
         `;
       }).join('');
 
-      const tableHtml = `
+      const body = `
+        <h2 class="section-title">كشف الحضور والدرجات لجميع أعضاء التيم (${TEAM_MEMBERS.length} عضو)</h2>
         <table>
           <thead>
             <tr>
               <th>#</th>
-              <th>اسم الطالب</th>
-              <th>الكود الجامعي</th>
+              <th>الاسم</th>
+              <th>الايدي</th>
               <th>الصفة والتخصص</th>
-              ${meetingHeadersHtml}
+              ${meetingHeaders}
               <th>الدرجة</th>
-              <th>ملاحظات</th>
             </tr>
           </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>
       `;
 
-      openPrintableDocument(
-        'كشف الحضور والدرجات الرسمي',
-        'تقييم والتزام أعضاء فريق Brainx Team في مشروع التخرج',
-        tableHtml,
-        'Brainx_Grades_Attendance_Report.html'
+      const html = buildPrintableDocumentHtml(
+        'كشف الحضور والدرجات الشامل — Brainx Team',
+        'جامعة برج العرب التكنولوجية • مشروع التخرج: نظام ذكي لفرز المخلفات البلاستيكية والمعدنية',
+        body
+      );
+      openReportPreviewModal(
+        'كشف الحضور والدرجات الشامل — Brainx Team',
+        'Brainx_Grades_Attendance.html',
+        html
       );
     };
 
     window.printTeamsDistributionReport = function () {
-      const softList = [];
-      const hardList = [];
-      const unassignedList = [];
-
-      TEAM_MEMBERS.forEach((m) => {
-        const track = getMemberTrack(m);
-        if (track === 'soft' || track === 'both') softList.push({ ...m, track });
-        if (track === 'hard' || track === 'both') hardList.push({ ...m, track });
-        if (track === 'none') unassignedList.push(m);
+      const softList = TEAM_MEMBERS.filter((m) => {
+        const t = getMemberTrack(m);
+        return t === 'soft' || t === 'both';
+      });
+      const hardList = TEAM_MEMBERS.filter((m) => {
+        const t = getMemberTrack(m);
+        return t === 'hard' || t === 'both';
       });
 
-      const softRows = softList
-        .map(
-          (m, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(m.name)}</strong></td>
-            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
-            <td>${escapeHtml(m.badge || 'عضو سوفت وير')}${m.track === 'both' ? ' (مشترك)' : ''}</td>
-          </tr>
-        `
-        )
-        .join('');
+      const renderTeamRows = (list) =>
+        list.length === 0
+          ? `<tr><td colspan="4" style="text-align:center;">لا يوجد أعضاء مسجلون في هذا التيم حاليًا</td></tr>`
+          : list
+              .map((m, idx) => {
+                const tr = getMemberTrack(m);
+                const extra = tr === 'both' ? ' (مشترك سوفت وهارد)' : '';
+                return `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${escapeHtml(m.name)}</strong></td>
+                    <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
+                    <td>${escapeHtml((m.badge || m.role) + extra)}</td>
+                  </tr>
+                `;
+              })
+              .join('');
 
-      const hardRows = hardList
-        .map(
-          (m, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(m.name)}</strong></td>
-            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
-            <td>${escapeHtml(m.badge || 'عضو هارد وير')}${m.track === 'both' ? ' (مشترك)' : ''}</td>
-          </tr>
-        `
-        )
-        .join('');
+      const body = `
+        <h2 class="section-title">تيم السوفت وير (Software Team) — ليدر التيم: محمد منير سعيد (${softList.length} أعضاء)</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>الاسم</th><th>الايدي</th><th>الصفة</th></tr>
+          </thead>
+          <tbody>${renderTeamRows(softList)}</tbody>
+        </table>
 
-      const otherRows = unassignedList
-        .map(
-          (m, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(m.name)}</strong></td>
-            <td dir="ltr" style="text-align:center;">${escapeHtml(m.id)}</td>
-            <td>${escapeHtml(m.badge || m.role)}</td>
-          </tr>
-        `
-        )
-        .join('');
-
-      const html = `
-        <div class="two-cols">
-          <div>
-            <div class="section-heading">💻 تيم السوفت وير (Software Team) — الليدر: محمد منير (${softList.length} أعضاء)</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الاسم</th>
-                  <th>الكود</th>
-                  <th>الصفة</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${softRows || '<tr><td colspan="4">لا يوجد أعضاء مسجلون بعد</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <div class="section-heading">🔧 تيم الهارد وير (Hardware Team) — الليدر: رزان محمد (${hardList.length} أعضاء)</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الاسم</th>
-                  <th>الكود</th>
-                  <th>الصفة</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${hardRows || '<tr><td colspan="4">لا يوجد أعضاء مسجلون بعد</td></tr>'}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        ${
-          unassignedList.length > 0
-            ? `
-          <div class="section-heading">👥 باقي أعضاء الفريق والإدارة (${unassignedList.length} أعضاء)</div>
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>الاسم</th>
-                <th>الكود الجامعي</th>
-                <th>الصفة</th>
-              </tr>
-            </thead>
-            <tbody>${otherRows}</tbody>
-          </table>
-        `
-            : ''
-        }
+        <h2 class="section-title">تيم الهارد وير (Hardware Team) — ليدر التيم: رزان محمد عبد العاطي (${hardList.length} أعضاء)</h2>
+        <table>
+          <thead>
+            <tr><th>#</th><th>الاسم</th><th>الايدي</th><th>الصفة</th></tr>
+          </thead>
+          <tbody>${renderTeamRows(hardList)}</tbody>
+        </table>
       `;
 
-      openPrintableDocument(
-        'كشف توزيع التخصصات (السوفت وير والهارد وير)',
-        'الهيكل التنظيمي وتوزيع المهام الفنية لأعضاء Brainx Team',
-        html,
-        'Brainx_Soft_Hard_Teams_Report.html'
+      const html = buildPrintableDocumentHtml(
+        'كشف توزيع تيم السوفت والهارد — Brainx Team',
+        'توزيع أعضاء الفريق حسب التخصص الفني للمشروع',
+        body
+      );
+      openReportPreviewModal(
+        'كشف توزيع تيم السوفت والهارد — Brainx Team',
+        'Brainx_Soft_Hard_Teams.html',
+        html
       );
     };
 
     window.printFullProjectReport = function () {
       const regularTasks = tasksState.filter((t) => !isSystemRecord(t));
-      const tasksRows = regularTasks
-        .map(
-          (t, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(t.title)}</strong></td>
-            <td>${escapeHtml(formatTaskTargetBadge(t.assigned_to))}</td>
-            <td>${escapeHtml(t.priority || 'متوسطة')}</td>
-            <td>${escapeHtml(t.deadline || 'مفتوح')}</td>
-            <td>${escapeHtml(t.description)}</td>
-          </tr>
-        `
-        )
-        .join('');
+      const tasksRows =
+        regularTasks.length === 0
+          ? `<tr><td colspan="5" style="text-align:center;">لا توجد تاسكات مسجلة حاليًا</td></tr>`
+          : regularTasks
+              .map(
+                (t, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${escapeHtml(t.title)}</strong></td>
+                  <td>${escapeHtml(formatTaskTargetBadge(t.assigned_to))}</td>
+                  <td>${escapeHtml(t.priority || 'متوسطة')}</td>
+                  <td>${escapeHtml(t.deadline || 'مفتوح')}</td>
+                </tr>
+              `
+              )
+              .join('');
 
-      const membersRows = TEAM_MEMBERS.map((m, idx) => {
-        const eff = getMemberEffectiveData(m);
-        const trackTxt = getTrackLabelText(eff.track) || 'عام / إدارة';
-        return `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${escapeHtml(eff.name)}</strong></td>
-            <td dir="ltr" style="text-align:center;">${escapeHtml(eff.id)}</td>
-            <td>${escapeHtml(eff.badge || eff.role)}</td>
-            <td>${escapeHtml(trackTxt)}</td>
-            <td style="text-align:center;"><strong>${Number(eff.grade)} / 60</strong></td>
-          </tr>
-        `;
-      }).join('');
+      const body = `
+        <div class="summary-card">
+          <strong>فكرة المشروع:</strong> نظام ذكي لفرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل (Conveyor Belt) متصل بمتحكم Arduino وحساس كشف معادن؛ يتم توجيه البلاستيك إلى صندوق البلاستيك، بينما تنتقل المعادن عبر بوابة ومجرى مائل إلى عربة تتبع الخط (Line Follower) لنقلها آليًا إلى محطة التفريغ ثم العودة لمكانها.
+        </div>
 
-      const bodyHtml = `
-        <div class="section-heading">1. ملخص فكرة المشروع والهدف التنفيذي</div>
-        <p style="font-size: 13px; line-height: 1.8; margin: 0 0 14px;">
-          يهدف المشروع إلى تصميم وتنفيذ نموذج مصغر لخط فرز آلي ذكي يفصل المخلفات البلاستيكية عن المعدنية باستخدام سير ناقل (Conveyor Belt) وحساس كشف معادن (Inductive Metal Sensor) متصل بمتحكم Arduino. يتم توجيه البلاستيك آليًا عبر بوابة سيرفو إلى صندوق البلاستيك، بينما تنتقل المعادن إلى عربة ذاتية الحركة بنظام تتبع الخط (Line Follower) لنقلها إلى محطة التفريغ.
-        </p>
-
-        <div class="section-heading">2. سجل المهام والتاسكات الفنية (${regularTasks.length} مهام)</div>
+        <h2 class="section-title">قائمة التاسكات والمهام (${regularTasks.length} تاسكات)</h2>
         <table>
           <thead>
-            <tr>
-              <th>#</th>
-              <th>عنوان المهمة</th>
-              <th>الجهة المكلفة</th>
-              <th>الأهمية</th>
-              <th>موعد التسليم</th>
-              <th>التفاصيل</th>
-            </tr>
+            <tr><th>#</th><th>عنوان التاسك</th><th>الجهة المستهدفة</th><th>الأهمية</th><th>موعد التسليم</th></tr>
           </thead>
-          <tbody>
-            ${tasksRows || '<tr><td colspan="6">لا توجد مهام مسجلة حاليًا</td></tr>'}
-          </tbody>
-        </table>
-
-        <div class="section-heading">3. بيان أعضاء فريق Brainx Team والتقييم العام</div>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>اسم الطالب</th>
-              <th>الكود الجامعي</th>
-              <th>الصفة</th>
-              <th>التخصص</th>
-              <th>الدرجة</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${membersRows}
-          </tbody>
+          <tbody>${tasksRows}</tbody>
         </table>
       `;
 
-      openPrintableDocument(
-        'التقرير المتكامل لمشروع التخرج',
-        'ملخص المشروع وسجل المهام وكشف أعضاء Brainx Team',
-        bodyHtml,
-        'Brainx_Full_Project_Report.html'
+      const html = buildPrintableDocumentHtml(
+        'التقرير المتكامل للمشروع والتاسكات — Brainx Team',
+        'ملخص الفكرة والمهام الجارية لفريق Brainx Team',
+        body
       );
-    };
-
-    window.adjustMeetingMinutes = async function (meetingId, deltaMinutes) {
-      const idx = tasksState.findIndex((t) => String(t.id) === String(meetingId));
-      if (idx < 0) return;
-
-      const item = tasksState[idx];
-      const parts = String(item.deadline || '').split('|').map((s) => s.trim());
-      const rawDate = parts[0] || '';
-      const rawTime = parts[1] || '20:00';
-      const match = rawTime.match(/^(\d{1,2}):(\d{2})$/);
-      let h = match ? Number(match[1]) : 20;
-      let m = match ? Number(match[2]) : 0;
-
-      let totalMins = (h * 60 + m + Number(deltaMinutes) + 1440) % 1440;
-      const hh = String(Math.floor(totalMins / 60)).padStart(2, '0');
-      const min = String(totalMins % 60).padStart(2, '0');
-      const newDeadline = `${rawDate} | ${hh}:${min}`;
-
-      tasksState[idx] = { ...item, deadline: newDeadline };
-
-      if (supabaseClient && !String(meetingId).startsWith('meeting_')) {
-        try {
-          await supabaseClient
-            .from('tasks')
-            .update({ deadline: newDeadline })
-            .eq('id', meetingId);
-        } catch (_) {}
-      }
-
-      saveLocalCache();
-      renderAdminDashboard();
-      showToast(
-        Number(deltaMinutes) > 0
-          ? `تمت إضافة دقيقة (${hh}:${min})`
-          : `تم إنقاص دقيقة (${hh}:${min})`
+      openReportPreviewModal(
+        'التقرير المتكامل للمشروع والتاسكات — Brainx Team',
+        'Brainx_Full_Project_Report.html',
+        html
       );
     };
 
@@ -4287,110 +4564,35 @@
         created_at: new Date().toISOString(),
       };
 
-      if (!supabaseClient) {
-        tasksState.unshift(newTaskObj);
-        saveLocalCache();
-        renderAdminDashboard();
-        titleInput.value = '';
-        deadlineInput.value = '';
-        descInput.value = '';
-        showToast('تم حفظ التاسك محليًا', 'error');
-        return;
-      }
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from('tasks')
+            .insert([payload])
+            .select();
 
-      try {
-        const { data, error } = await supabaseClient
-          .from('tasks')
-          .insert([payload])
-          .select();
+          if (error) {
+            showToast(`حصلت مشكلة في حفظ التاسك: ${error.message}`, 'error');
+            return;
+          }
 
-        if (error) {
-          showToast(`حصلت مشكلة في حفظ التاسك: ${error.message}`, 'error');
+          if (Array.isArray(data) && data[0]) {
+            newTaskObj.id = String(data[0].id);
+            newTaskObj.created_at = data[0].created_at || newTaskObj.created_at;
+          }
+        } catch (err) {
+          showToast(`حصل خطأ أثناء إرسال التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
           return;
         }
-
-        if (Array.isArray(data) && data[0]) {
-          newTaskObj.id = String(data[0].id);
-          newTaskObj.created_at = data[0].created_at || newTaskObj.created_at;
-        }
-
-        tasksState.unshift(newTaskObj);
-        saveLocalCache();
-        renderAdminDashboard();
-        titleInput.value = '';
-        deadlineInput.value = '';
-        descInput.value = '';
-        showToast('تم نشر التاسك للتيم بنجاح');
-      } catch (err) {
-        showToast(`حصل خطأ أثناء نشر التاسك: ${err?.message || 'خطأ غير متوقع'}`, 'error');
-      }
-    });
-
-    document.getElementById('admin-add-meeting-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const titleInput = document.getElementById('meeting-title-input');
-      const dateInput = document.getElementById('meeting-date-input');
-      const timeInput = document.getElementById('meeting-time-input');
-      const locationInput = document.getElementById('meeting-location-input');
-      const notesInput = document.getElementById('meeting-notes-input');
-
-      const combinedDeadline = `${dateInput.value.trim()} | ${timeInput.value.trim()}`;
-      const payload = {
-        title: `${MEETING_TAG_PREFIX} ${titleInput.value.trim()}`,
-        description: notesInput.value.trim(),
-        assigned_to: 'all',
-        priority: locationInput.value.trim() || 'أونلاين',
-        deadline: combinedDeadline,
-      };
-
-      const tempId = 'meeting_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-      const newMeetingObj = {
-        id: tempId,
-        ...payload,
-        created_at: new Date().toISOString(),
-      };
-
-      if (!supabaseClient) {
-        tasksState.unshift(newMeetingObj);
-        saveLocalCache();
-        renderAdminDashboard();
-        titleInput.value = '';
-        dateInput.value = '';
-        timeInput.value = '';
-        locationInput.value = '';
-        notesInput.value = '';
-        showToast('تم حفظ ميعاد الميتنج محليًا', 'error');
-        return;
       }
 
-      try {
-        const { data, error } = await supabaseClient
-          .from('tasks')
-          .insert([payload])
-          .select();
-
-        if (error) {
-          showToast(`حصلت مشكلة في حفظ ميعاد الميتنج: ${error.message}`, 'error');
-          return;
-        }
-
-        if (Array.isArray(data) && data[0]) {
-          newMeetingObj.id = String(data[0].id);
-          newMeetingObj.created_at = data[0].created_at || newMeetingObj.created_at;
-        }
-
-        tasksState.unshift(newMeetingObj);
-        saveLocalCache();
-        renderAdminDashboard();
-        titleInput.value = '';
-        dateInput.value = '';
-        timeInput.value = '';
-        locationInput.value = '';
-        notesInput.value = '';
-        showToast('تم نشر ميعاد الميتنج للتيم بنجاح');
-      } catch (err) {
-        showToast(`حصل خطأ أثناء نشر الميتنج: ${err?.message || 'خطأ غير متوقع'}`, 'error');
-      }
+      tasksState.unshift(newTaskObj);
+      saveLocalCache();
+      renderAdminDashboard();
+      titleInput.value = '';
+      deadlineInput.value = '';
+      descInput.value = '';
+      showToast('تم نشر التاسك للتيم بنجاح');
     });
 
     window.deleteTaskById = async function (taskId) {
@@ -4398,7 +4600,7 @@
         try {
           const { error } = await supabaseClient.from('tasks').delete().eq('id', taskId);
           if (error) {
-            showToast(`تعذر حذف العنصر: ${error.message}`, 'error');
+            showToast(`تعذر الحذف: ${error.message}`, 'error');
             return;
           }
         } catch (err) {
@@ -4413,306 +4615,469 @@
       showToast('تم الحذف بنجاح');
     };
 
-    document.getElementById('admin-member-record-form').addEventListener('submit', async (e) => {
+    document.getElementById('admin-add-meeting-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const meetingId = document.getElementById('record-meeting-select').value || PRIMARY_MEETING_ID;
-      const memberId = document.getElementById('record-member-select').value;
-      const gradeVal = Math.min(60, Math.max(0, Number(document.getElementById('record-grade-input').value)));
-      const attendanceVal = document.getElementById('record-attendance-select').value;
-      const noteVal = document.getElementById('record-note-input').value.trim();
+      const titleEl = document.getElementById('meeting-title-input');
+      const dateEl = document.getElementById('meeting-date-input');
+      const timeEl = document.getElementById('meeting-time-input');
+      const locEl = document.getElementById('meeting-location-input');
+      const notesEl = document.getElementById('meeting-notes-input');
 
-      const prevOv = memberOverrides[memberId] || {};
-      const updatedMeetingsAtt = {
-        ...(prevOv.meetingsAttendance || {}),
-        [meetingId]: attendanceVal,
+      const cleanTitle = titleEl.value.trim();
+      const cleanDate = normalizeDigits(dateEl.value.trim());
+      const cleanTime = normalizeDigits(timeEl.value.trim());
+      const cleanLoc = locEl.value.trim();
+      const cleanNotes = notesEl.value.trim();
+
+      const payload = {
+        title: `${MEETING_TAG_PREFIX} ${cleanTitle}`,
+        description: cleanNotes,
+        assigned_to: 'all',
+        priority: cleanLoc,
+        deadline: `${cleanDate} | ${cleanTime}`,
       };
 
-      memberOverrides[memberId] = {
-        ...prevOv,
-        grade: gradeVal,
-        attendance: meetingId === PRIMARY_MEETING_ID ? attendanceVal : (prevOv.attendance || 'تم الحضور'),
-        note: noteVal,
-        meetingsAttendance: updatedMeetingsAtt,
-      };
-
-      const existingAttIdx = tasksState.findIndex(
-        (t) =>
-          isAttendanceRecord(t) &&
-          String(t.assigned_to || '').trim() === String(memberId) &&
-          String(t.deadline || '').trim() === String(meetingId)
-      );
-
-      const attPayload = {
-        title: `${ATT_TAG_PREFIX} ${memberId}`,
-        description: noteVal,
-        assigned_to: String(memberId),
-        priority: attendanceVal,
-        deadline: String(meetingId),
+      const tempId = 'meeting_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const newMeetingRow = {
+        id: tempId,
+        ...payload,
+        created_at: new Date().toISOString(),
       };
 
       if (supabaseClient) {
         try {
-          if (meetingId === PRIMARY_MEETING_ID) {
-            await supabaseClient
-              .from('grades')
-              .upsert(
-                [{ member_id: memberId, grade: gradeVal, attendance: attendanceVal, note: noteVal }],
-                { onConflict: 'member_id' }
-              );
-          } else {
-            await supabaseClient
-              .from('grades')
-              .upsert(
-                [{ member_id: memberId, grade: gradeVal, attendance: memberOverrides[memberId].attendance, note: noteVal }],
-                { onConflict: 'member_id' }
-              );
+          const { data, error } = await supabaseClient
+            .from('tasks')
+            .insert([payload])
+            .select();
+
+          if (error) {
+            showToast(`تعذر حفظ ميعاد الميتنج: ${error.message}`, 'error');
+            return;
           }
 
-          if (existingAttIdx >= 0 && !String(tasksState[existingAttIdx].id).startsWith('att_')) {
-            const existingRowId = tasksState[existingAttIdx].id;
-            const { error: updErr } = await supabaseClient
-              .from('tasks')
-              .update(attPayload)
-              .eq('id', existingRowId);
-            if (!updErr) {
+          if (Array.isArray(data) && data[0]) {
+            newMeetingRow.id = String(data[0].id);
+            newMeetingRow.created_at = data[0].created_at || newMeetingRow.created_at;
+          }
+        } catch (err) {
+          showToast(`خطأ أثناء إضافة الميتنج: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
+        }
+      }
+
+      tasksState.unshift(newMeetingRow);
+      saveLocalCache();
+      renderAdminDashboard();
+      titleEl.value = '';
+      dateEl.value = '';
+      timeEl.value = '';
+      locEl.value = '';
+      notesEl.value = '';
+      showToast('تم إضافة ميعاد الميتنج والعداد التنازلي شغال');
+    });
+
+    window.adjustMeetingMinutes = async function (meetingId, deltaMinutes) {
+      const idx = tasksState.findIndex((t) => String(t.id) === String(meetingId));
+      if (idx < 0) return;
+      const item = tasksState[idx];
+      const parsed = parseMeetingItem(item);
+      const baseMs = parsed.targetMs || Date.now();
+      const shiftedDate = new Date(baseMs + deltaMinutes * 60000);
+
+      const y = shiftedDate.getFullYear();
+      const m = String(shiftedDate.getMonth() + 1).padStart(2, '0');
+      const d = String(shiftedDate.getDate()).padStart(2, '0');
+      const hh = String(shiftedDate.getHours()).padStart(2, '0');
+      const mm = String(shiftedDate.getMinutes()).padStart(2, '0');
+
+      const newDeadline = `${y}-${m}-${d} | ${hh}:${mm}`;
+
+      if (supabaseClient && !String(meetingId).startsWith('meeting_')) {
+        try {
+          const { error } = await supabaseClient
+            .from('tasks')
+            .update({ deadline: newDeadline })
+            .eq('id', meetingId);
+          if (error) {
+            showToast(`تعذر تعديل وقت الميتنج: ${error.message}`, 'error');
+            return;
+          }
+        } catch (err) {
+          showToast(`خطأ أثناء تعديل الوقت: ${err?.message || ''}`, 'error');
+          return;
+        }
+      }
+
+      tasksState[idx] = { ...item, deadline: newDeadline };
+      saveLocalCache();
+      renderAdminDashboard();
+      showToast(deltaMinutes > 0 ? 'تم تزويد الميعاد دقيقة واحدة' : 'تم تقليل الميعاد دقيقة واحدة');
+    };
+
+    document.getElementById('admin-member-record-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const meetingId = document.getElementById('record-meeting-select').value || PRIMARY_MEETING_ID;
+      const memberId = document.getElementById('record-member-select').value;
+      const newGrade = Number(document.getElementById('record-grade-input').value);
+      const newAttendance = document.getElementById('record-attendance-select').value;
+      const newNote = document.getElementById('record-note-input').value.trim();
+
+      const memberObj = TEAM_MEMBERS.find((m) => m.id === memberId);
+      if (!memberObj) return;
+
+      const prevOv = memberOverrides[memberId] || {};
+      const updatedMeetingsAtt = {
+        ...(prevOv.meetingsAttendance || {}),
+        [meetingId]: newAttendance,
+      };
+
+      const updatedPrimaryAttendance =
+        meetingId === PRIMARY_MEETING_ID ? newAttendance : (prevOv.attendance || memberObj.attendance);
+
+      memberOverrides[memberId] = {
+        ...prevOv,
+        grade: newGrade,
+        attendance: updatedPrimaryAttendance,
+        meetingsAttendance: updatedMeetingsAtt,
+        note: newNote,
+      };
+
+      if (meetingId !== PRIMARY_MEETING_ID) {
+        const attPayload = {
+          title: `${ATT_TAG_PREFIX} ${memberId} -> ${meetingId}`,
+          description: `${memberObj.name}: ${newAttendance}`,
+          assigned_to: String(memberId),
+          priority: newAttendance,
+          deadline: String(meetingId),
+        };
+
+        const existingAttIdx = tasksState.findIndex(
+          (t) =>
+            isAttendanceRecord(t) &&
+            String(t.assigned_to || '').trim() === String(memberId) &&
+            String(t.deadline || '').trim() === String(meetingId)
+        );
+
+        if (supabaseClient) {
+          try {
+            if (existingAttIdx >= 0 && !String(tasksState[existingAttIdx].id).startsWith('att_')) {
+              await supabaseClient
+                .from('tasks')
+                .update(attPayload)
+                .eq('id', tasksState[existingAttIdx].id);
               tasksState[existingAttIdx] = { ...tasksState[existingAttIdx], ...attPayload };
+            } else {
+              const { data, error } = await supabaseClient
+                .from('tasks')
+                .insert([attPayload])
+                .select();
+              if (!error && Array.isArray(data) && data[0]) {
+                const row = {
+                  id: String(data[0].id),
+                  ...attPayload,
+                  created_at: data[0].created_at || new Date().toISOString(),
+                };
+                if (existingAttIdx >= 0) tasksState[existingAttIdx] = row;
+                else tasksState.unshift(row);
+              }
             }
-          } else {
-            const { data: insData, error: insErr } = await supabaseClient
-              .from('tasks')
-              .insert([attPayload])
-              .select();
-            if (!insErr && Array.isArray(insData) && insData[0]) {
-              const newRow = {
-                id: String(insData[0].id),
-                ...attPayload,
-                created_at: insData[0].created_at || new Date().toISOString(),
-              };
-              if (existingAttIdx >= 0) {
-                tasksState[existingAttIdx] = newRow;
-              } else {
-                tasksState.unshift(newRow);
+          } catch (_) {}
+        } else {
+          const localAttRow = {
+            id: existingAttIdx >= 0 ? tasksState[existingAttIdx].id : 'att_' + Date.now(),
+            ...attPayload,
+            created_at: new Date().toISOString(),
+          };
+          if (existingAttIdx >= 0) tasksState[existingAttIdx] = localAttRow;
+          else tasksState.unshift(localAttRow);
+        }
+      }
+
+      if (supabaseClient) {
+        try {
+          const { error: upsertErr } = await supabaseClient
+            .from('grades')
+            .upsert(
+              [
+                {
+                  member_id: memberObj.id,
+                  member_name: memberObj.name,
+                  grade: newGrade,
+                  attendance: updatedPrimaryAttendance,
+                  note: newNote,
+                },
+              ],
+              { onConflict: 'member_id' }
+            );
+
+          if (upsertErr) {
+            const { data: existingRows } = await supabaseClient
+              .from('grades')
+              .select('id')
+              .eq('member_id', memberObj.id);
+
+            if (Array.isArray(existingRows) && existingRows.length > 0) {
+              const { error: updErr } = await supabaseClient
+                .from('grades')
+                .update({
+                  member_name: memberObj.name,
+                  grade: newGrade,
+                  attendance: updatedPrimaryAttendance,
+                  note: newNote,
+                })
+                .eq('member_id', memberObj.id);
+
+              if (updErr) {
+                showToast(`تعذر تحديث الدرجة في قاعدة البيانات: ${updErr.message}`, 'error');
+                return;
+              }
+            } else {
+              const { error: insErr } = await supabaseClient.from('grades').insert([
+                {
+                  member_id: memberObj.id,
+                  member_name: memberObj.name,
+                  grade: newGrade,
+                  attendance: updatedPrimaryAttendance,
+                  note: newNote,
+                },
+              ]);
+
+              if (insErr) {
+                showToast(`تعذر حفظ الدرجة في قاعدة البيانات: ${insErr.message}`, 'error');
+                return;
               }
             }
           }
-        } catch (_) {}
-      } else {
-        const localRow = {
-          id: existingAttIdx >= 0 ? tasksState[existingAttIdx].id : 'att_' + Date.now(),
-          ...attPayload,
-          created_at: new Date().toISOString(),
-        };
-        if (existingAttIdx >= 0) {
-          tasksState[existingAttIdx] = localRow;
-        } else {
-          tasksState.unshift(localRow);
+        } catch (err) {
+          showToast(`حصل خطأ أثناء حفظ البيانات: ${err?.message || 'خطأ غير متوقع'}`, 'error');
+          return;
         }
       }
 
       saveLocalCache();
-      renderAdminDashboard();
-      showToast('تم حفظ الحضور والدرجة بنجاح');
-    });
-
-    document.getElementById('admin-preview-member-btn').addEventListener('click', () => {
-      const targetId = currentSession?.admin?.previewMemberId || '2520734';
-      previewAsMember = TEAM_MEMBERS.find((m) => m.id === targetId) || TEAM_MEMBERS[0];
-      openWorkspace();
-      showToast('تم فتح معاينة واجهة العضو');
+      renderAdminAttendanceTable();
+      showToast(`تم حفظ حضور وحالة "${memberObj.name}"`);
     });
 
     document.getElementById('admin-reload-data-btn').addEventListener('click', async () => {
       const res = await syncFromSupabase();
       renderAdminDashboard();
-      if (res && !res.ok) {
-        showToast(`تم التحديث مع تنبيه: ${res.error}`, 'error');
+      if (res.ok) {
+        showToast('تم تحديث البيانات من قاعدة البيانات');
       } else {
-        showToast('تم تحديث البيانات بنجاح');
+        showToast('تم التحديث من الكاش المحلي', 'error');
       }
     });
 
-    (function initProjectSimulation() {
-      const statusText = document.getElementById('sim-status-text');
-      const actionPill = document.getElementById('sim-action-pill');
-      const svgWrapper = document.getElementById('sim-svg-wrapper');
-      const testItem = document.getElementById('sim-test-item');
-      const itemBox = document.getElementById('sim-item-box');
-      const itemLabel = document.getElementById('sim-item-label');
-      const gateFlap = document.getElementById('servo-gate-flap');
-      const cartEl = document.getElementById('line-follower-cart');
+    document.getElementById('admin-preview-member-btn').addEventListener('click', () => {
+      const preferredId = currentSession?.admin?.previewMemberId || '2520734';
+      previewAsMember = TEAM_MEMBERS.find((m) => m.id === preferredId) || TEAM_MEMBERS[0];
+      openWorkspace();
+      showToast(`بتتفرج دلوقتي على واجهة العضو: ${previewAsMember.name}`);
+    });
 
-      let isRunning = true;
-      let animFrameId = null;
+    const simStatusText = document.getElementById('sim-status-text');
+    const simActionPill = document.getElementById('sim-action-pill');
+    const simItemGroup = document.getElementById('sim-test-item');
+    const simItemBox = document.getElementById('sim-item-box');
+    const simItemLabel = document.getElementById('sim-item-label');
+    const servoGateFlap = document.getElementById('servo-gate-flap');
+    const lineFollowerCart = document.getElementById('line-follower-cart');
+    const simSvgWrapper = document.getElementById('sim-svg-wrapper');
 
-      document.getElementById('sim-toggle-btn').addEventListener('click', () => {
-        isRunning = !isRunning;
-        svgWrapper.classList.toggle('belt-paused', !isRunning);
-        statusText.textContent = isRunning
+    let beltRunning = true;
+    let simInProgress = false;
+    let simTimers = [];
+
+    function clearSimTimers() {
+      simTimers.forEach((t) => clearTimeout(t));
+      simTimers = [];
+    }
+
+    function resetSimulationState() {
+      clearSimTimers();
+      simInProgress = false;
+      simItemGroup.classList.add('hidden');
+      simItemGroup.removeAttribute('transform');
+      servoGateFlap.style.transform = 'rotate(0deg)';
+      lineFollowerCart.setAttribute('transform', 'translate(650, 246)');
+      simActionPill.textContent = beltRunning ? 'جاهز للتشغيل' : 'السير متوقف';
+      simStatusText.textContent = beltRunning
+        ? 'السير شغال — مستني قطعة تعدي قدام حساس المعادن'
+        : 'السير متوقف دلوقتي — اضغط تشغيل السير للتجربة';
+    }
+
+    document.getElementById('sim-toggle-btn').addEventListener('click', () => {
+      beltRunning = !beltRunning;
+      simSvgWrapper.classList.toggle('belt-paused', !beltRunning);
+      if (!simInProgress) {
+        simActionPill.textContent = beltRunning ? 'جاهز للتشغيل' : 'السير متوقف';
+        simStatusText.textContent = beltRunning
           ? 'السير شغال — مستني قطعة تعدي قدام حساس المعادن'
-          : 'السير متوقف مؤقتًا';
-      });
+          : 'السير متوقف دلوقتي — اضغط تشغيل السير للتجربة';
+      }
+    });
 
-      function runItemTest(type) {
-        if (animFrameId) cancelAnimationFrame(animFrameId);
-        const isMetal = type === 'metal';
+    function runItemSimulation(kind) {
+      resetSimulationState();
+      simInProgress = true;
 
-        testItem.classList.remove('hidden');
-        itemBox.setAttribute('fill', isMetal ? '#A855F7' : '#38BDF8');
-        itemLabel.textContent = isMetal ? 'M' : 'P';
+      if (!beltRunning) {
+        beltRunning = true;
+        simSvgWrapper.classList.remove('belt-paused');
+      }
 
-        statusText.textContent = isMetal
-          ? 'الحساس لقط قطعة معدن! البوابة بتفتح والعربية هتوصلها لمحطة التفريغ.'
-          : 'القطعة بلاستيك! البوابة بتوجهها مباشرة لصندوق البلاستيك.';
-        actionPill.textContent = isMetal ? 'مسار المعادن شغال' : 'مسار البلاستيك شغال';
+      const isMetal = kind === 'metal';
+      simItemBox.setAttribute('fill', isMetal ? '#C084FC' : '#38BDF8');
+      simItemLabel.textContent = isMetal ? 'M' : 'P';
+      simItemGroup.setAttribute('transform', 'translate(105, 146)');
+      simItemGroup.classList.remove('hidden');
 
-        const startTime = performance.now();
-        const duration = 2200;
+      simActionPill.textContent = isMetal ? 'قطعة معدن' : 'قطعة بلاستيك';
+      simStatusText.textContent = isMetal
+        ? 'قطعة معدن طلعت على السير الناقل ورايحة ناحية حساس المعادن...'
+        : 'قطعة بلاستيك طلعت على السير الناقل ورايحة ناحية حساس المعادن...';
 
-        function step(now) {
-          const t = Math.min(1, (now - startTime) / duration);
-          let x = 110 + t * 370;
-          let y = 152;
-
-          if (t > 0.55) {
-            gateFlap.style.transform = isMetal ? 'rotate(-55deg)' : 'rotate(0deg)';
-          }
-
-          if (!isMetal && t > 0.62) {
-            const subT = (t - 0.62) / 0.38;
-            x = 465 + subT * 52;
-            y = 152 + subT * 115;
-          } else if (isMetal && t > 0.78) {
-            const subT = (t - 0.78) / 0.22;
-            x = 615 + subT * 95;
-            y = 152 + subT * 115;
-            cartEl.setAttribute('transform', `translate(${650 + subT * 115}, 246)`);
-          }
-
-          testItem.setAttribute('transform', `translate(${x}, ${y})`);
-
-          if (t < 1) {
-            animFrameId = requestAnimationFrame(step);
+      simTimers.push(
+        setTimeout(() => {
+          simItemGroup.setAttribute('transform', 'translate(382, 146)');
+          if (isMetal) {
+            simActionPill.textContent = 'حساس المعادن لقطها';
+            simStatusText.textContent = 'حساس المعادن حس بالمعدن وبعت إشارة للأردوينو — البوابة هتفتح وتكمل للمجرى!';
           } else {
-            setTimeout(() => {
-              gateFlap.style.transform = 'rotate(0deg)';
-              cartEl.setAttribute('transform', 'translate(650, 246)');
-              testItem.classList.add('hidden');
-            }, 600);
+            simActionPill.textContent = 'مش معدن (بلاستيك)';
+            simStatusText.textContent = 'حساس المعادن ملقطش معدن — البوابة هتفتح وتوجهها لصندوق البلاستيك!';
+          }
+        }, 700)
+      );
+
+      if (!isMetal) {
+        simTimers.push(
+          setTimeout(() => {
+            servoGateFlap.style.transform = 'rotate(-42deg)';
+            simItemGroup.setAttribute('transform', 'translate(480, 165)');
+            simStatusText.textContent = 'البوابة فتحت وبتنزل قطعة البلاستيك جوه صندوق البلاستيك...';
+          }, 1500)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            simItemGroup.setAttribute('transform', 'translate(523, 275)');
+            simActionPill.textContent = 'وصلت صندوق البلاستيك';
+            simStatusText.textContent = 'تمام! قطعة البلاستيك نزلت في صندوق البلاستيك بنجاح.';
+          }, 2200)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            resetSimulationState();
+          }, 3400)
+        );
+      } else {
+        simTimers.push(
+          setTimeout(() => {
+            servoGateFlap.style.transform = 'rotate(36deg)';
+            simItemGroup.setAttribute('transform', 'translate(612, 154)');
+            simStatusText.textContent = 'القطعة المعدنية عدت على مجرى المعادن المائل...';
+          }, 1500)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            simItemGroup.setAttribute('transform', 'translate(714, 268)');
+            simActionPill.textContent = 'نزلت في العربة';
+            simStatusText.textContent = 'المعدن نزل في عربة تتبع الخط — العربة هتتحرك دلوقتي لمحطة التفريغ!';
+          }, 2200)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            simItemGroup.classList.add('hidden');
+            lineFollowerCart.setAttribute('transform', 'translate(815, 246)');
+            simActionPill.textContent = 'رايحة للتفريغ';
+            simStatusText.textContent = 'عربة تتبع الخط ماشية على المسار متجهة لمحطة التفريغ...';
+          }, 2900)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            simActionPill.textContent = 'تم التفريغ وراجعة';
+            simStatusText.textContent = 'فرّغت المعادن في محطة التفريغ وراجعة مكانها تاني...';
+            lineFollowerCart.setAttribute('transform', 'translate(650, 246)');
+          }, 4200)
+        );
+
+        simTimers.push(
+          setTimeout(() => {
+            resetSimulationState();
+          }, 5400)
+        );
+      }
+    }
+
+    document.getElementById('sim-plastic-btn').addEventListener('click', () => runItemSimulation('plastic'));
+    document.getElementById('sim-metal-btn').addEventListener('click', () => runItemSimulation('metal'));
+
+    const neuralCanvas = document.getElementById('neural-canvas');
+    const nCtx = neuralCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeNeuralCanvas() {
+      neuralCanvas.width = window.innerWidth;
+      neuralCanvas.height = window.innerHeight;
+      const count = Math.min(48, Math.floor((neuralCanvas.width * neuralCanvas.height) / 28000));
+      particles = Array.from({ length: Math.max(16, count) }, (_, i) => ({
+        x: Math.random() * neuralCanvas.width,
+        y: Math.random() * neuralCanvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 1,
+        isElectric: i % 2 === 0,
+      }));
+    }
+
+    function stepNeuralCanvas() {
+      nCtx.clearRect(0, 0, neuralCanvas.width, neuralCanvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > neuralCanvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > neuralCanvas.height) p.vy *= -1;
+
+        nCtx.beginPath();
+        nCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        nCtx.fillStyle = p.isElectric ? 'rgba(56, 189, 248, 0.55)' : 'rgba(192, 132, 252, 0.55)';
+        nCtx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            nCtx.beginPath();
+            nCtx.moveTo(p.x, p.y);
+            nCtx.lineTo(q.x, q.y);
+            nCtx.strokeStyle = p.isElectric
+              ? `rgba(56, 189, 248, ${(0.14 * (1 - dist / 130)).toFixed(3)})`
+              : `rgba(168, 85, 247, ${(0.14 * (1 - dist / 130)).toFixed(3)})`;
+            nCtx.lineWidth = 1;
+            nCtx.stroke();
           }
         }
-
-        animFrameId = requestAnimationFrame(step);
       }
 
-      document.getElementById('sim-plastic-btn').addEventListener('click', () => runItemTest('plastic'));
-      document.getElementById('sim-metal-btn').addEventListener('click', () => runItemTest('metal'));
-    })();
+      requestAnimationFrame(stepNeuralCanvas);
+    }
 
-    (function initElectricCodeCanvas() {
-      const canvas = document.getElementById('neural-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
-      let columns = [];
-      let sparks = [];
-
-      const codeSnippets = [
-        '01', '10', 'VOLT', 'ARDUINO', 'SERVO', 'PWM', 'ISR()', 'PIN_13',
-        'METAL_OK', 'PLASTIC', 'UART', 'I2C', 'SYNC', '⚡', '0xFF', 'STATE'
-      ];
-
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        const colGap = 46;
-        const colCount = Math.max(8, Math.floor(width / colGap));
-
-        columns = Array.from({ length: colCount }, (_, i) => ({
-          x: i * colGap + 14,
-          y: Math.random() * height,
-          speed: 1.1 + Math.random() * 1.8,
-          token: codeSnippets[Math.floor(Math.random() * codeSnippets.length)],
-          isViolet: i % 2 === 0,
-        }));
-
-        sparks = Array.from({ length: 30 }, (_, i) => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.4,
-          life: Math.random() * 100,
-          mode: i % 3, // 0: violet, 1: electric blue, 2: gold spark
-        }));
-      }
-
-      function animateCanvas() {
-        ctx.clearRect(0, 0, width, height);
-        ctx.font = '700 11px "JetBrains Mono", monospace';
-
-        for (let i = 0; i < columns.length; i++) {
-          const c = columns[i];
-          c.y += c.speed;
-          if (c.y > height + 30) {
-            c.y = -20;
-            c.token = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
-          }
-
-          ctx.fillStyle =
-            i % 7 === 0
-              ? 'rgba(251, 191, 36, 0.24)'
-              : c.isViolet
-              ? 'rgba(192, 132, 252, 0.17)'
-              : 'rgba(56, 189, 248, 0.17)';
-          ctx.fillText(c.token, c.x, c.y);
-        }
-
-        for (let i = 0; i < sparks.length; i++) {
-          const s = sparks[i];
-          s.x += s.vx;
-          s.y += s.vy;
-          s.life += 1.5;
-
-          if (s.x < 0 || s.x > width) s.vx *= -1;
-          if (s.y < 0 || s.y > height) s.vy *= -1;
-
-          const pulse = 0.35 + 0.45 * Math.sin(s.life * 0.08);
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.mode === 2 ? 2.1 : 1.8, 0, Math.PI * 2);
-          ctx.fillStyle =
-            s.mode === 2
-              ? `rgba(251, 191, 36, ${Math.min(0.95, pulse + 0.15)})`
-              : s.mode === 0
-              ? `rgba(168, 85, 247, ${pulse})`
-              : `rgba(56, 189, 248, ${pulse})`;
-          ctx.fill();
-
-          for (let j = i + 1; j < sparks.length; j++) {
-            const s2 = sparks[j];
-            const dist = Math.hypot(s.x - s2.x, s.y - s2.y);
-            if (dist < 145) {
-              ctx.beginPath();
-              ctx.moveTo(s.x, s.y);
-              ctx.lineTo(s2.x, s2.y);
-              ctx.strokeStyle =
-                (i + j) % 5 === 0
-                  ? `rgba(251, 191, 36, ${(1 - dist / 145) * 0.22})`
-                  : (i + j) % 2 === 0
-                  ? `rgba(168, 85, 247, ${(1 - dist / 145) * 0.19})`
-                  : `rgba(56, 189, 248, ${(1 - dist / 145) * 0.19})`;
-              ctx.lineWidth = 0.9;
-              ctx.stroke();
-            }
-          }
-        }
-
-        requestAnimationFrame(animateCanvas);
-      }
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      animateCanvas();
-    })();
+    window.addEventListener('resize', resizeNeuralCanvas);
+    resizeNeuralCanvas();
+    stepNeuralCanvas();
+    syncFromSupabase();
   </script>
 </body>
 </html>
