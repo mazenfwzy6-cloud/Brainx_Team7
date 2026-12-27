@@ -28,12 +28,13 @@
             orbitron: ['Orbitron', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
-          colors: {
+          colors: (function(){const t={50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14a08e',600:'#0f8a7a',700:'#0f766e',800:'#115e59',900:'#134e4a',950:'#042f2e'};return {
+            sky:t,indigo:t,purple:t,fuchsia:t,cyan:t,
             obsidian: '#050508',
             obsidianCard: '#0b0c14',
-            violetSurge: '#a855f7',
-            electricBlue: '#38bdf8',
-          },
+            violetSurge: '#14a08e',
+            electricBlue: '#2dd4bf',
+          };})(),
         },
       },
     };
@@ -41,13 +42,18 @@
 
   <style>
     :root {
-      --bg-obsidian: #050508;
-      --violet-primary: #a855f7;
-      --violet-bright: #d8b4fe;
-      --electric-blue: #38bdf8;
-      --electric-cyan: #22d3ee;
-      --gold-primary: #fbbf24;
-      --gold-bright: #fef08a;
+      --bg-base: #0d1520;
+      --bg-surface: #131d2b;
+      --bg-surface-elevated: #182536;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-accent: rgba(45, 212, 191, 0.42);
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent-primary: #2dd4bf;
+      --accent-indigo: #0f8a7a;
+      --accent-emerald: #10b981;
+      --accent-gold: #f59e0b;
     }
 
     @property --volt-angle {
@@ -56,206 +62,141 @@
       initial-value: 0deg;
     }
 
-    @keyframes spinVoltRing {
-      to {
-        --volt-angle: 360deg;
-      }
-    }
-
-    @keyframes orbitClockwise {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes orbitCounterClockwise {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes auroraMoveA {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-34px, 26px) scale(1.12); }
-    }
-
-    @keyframes auroraMoveB {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(36px, -24px) scale(1.14); }
-    }
-
+    @keyframes spinVoltRing { to { --volt-angle: 360deg; } }
+    @keyframes orbitClockwise { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes orbitCounterClockwise { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes auroraMoveA { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-24px, 18px) scale(1.08); } }
+    @keyframes auroraMoveB { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(26px, -18px) scale(1.1); } }
     @keyframes shakeInvalid {
       0%, 100% { transform: translateX(0); }
-      15%, 45%, 75% { transform: translateX(-8px); }
-      30%, 60%, 90% { transform: translateX(8px); }
+      15%, 45%, 75% { transform: translateX(-7px); }
+      30%, 60%, 90% { transform: translateX(7px); }
+    }
+    @keyframes fadeUpIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes laserScan { 0% { top: 0%; opacity: 0; } 15%, 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+    @keyframes shimmerSweep { 0% { transform: translateX(130%) skewX(-22deg); } 100% { transform: translateX(-230%) skewX(-22deg); } }
+    @keyframes beltTicks { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes codeScrollVertical { 0% { transform: translateY(0%); } 100% { transform: translateY(-50%); } }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes fadeUpIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
     }
-
-    @keyframes laserScan {
-      0% { top: 0%; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
-    }
-
-    @keyframes shimmerSweep {
-      0% { transform: translateX(130%) skewX(-22deg); }
-      100% { transform: translateX(-230%) skewX(-22deg); }
-    }
-
-    @keyframes beltTicks {
-      from { stroke-dashoffset: 24; }
-      to { stroke-dashoffset: 0; }
-    }
-
-    @keyframes sparkPulse {
-      0%, 100% {
-        box-shadow: 0 0 14px rgba(56, 189, 248, 0.38), 0 0 28px rgba(168, 85, 247, 0.28);
-      }
-      50% {
-        box-shadow: 0 0 22px rgba(251, 191, 36, 0.68), 0 0 38px rgba(56, 189, 248, 0.52);
-      }
-    }
-
-    @keyframes codeScrollVertical {
-      0% { transform: translateY(0%); }
-      100% { transform: translateY(-50%); }
-    }
-
-    @keyframes codeLineFlash {
-      0%, 100% { text-shadow: 0 0 6px rgba(56, 189, 248, 0.45); opacity: 0.85; }
-      50% { text-shadow: 0 0 15px rgba(192, 132, 252, 0.95), 0 0 24px rgba(56, 189, 248, 0.8); opacity: 1; }
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: var(--bg-obsidian);
-      color: #f8fafc;
+      min-height: 100dvh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(45, 212, 191, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(15, 138, 122, 0.09), transparent 38%);
+      color: var(--text-primary);
       font-family: 'Cairo', 'Tajawal', sans-serif;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #050508; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1520; }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #a855f7, #38bdf8);
+      background: linear-gradient(180deg, #2dd4bf, #0f8a7a);
       border-radius: 9999px;
     }
 
+    .no-scrollbar {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
     .royal-card {
-      background: linear-gradient(160deg, rgba(16, 14, 28, 0.92), rgba(6, 7, 13, 0.97));
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(168, 85, 247, 0.24);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(56, 189, 248, 0.1);
-      border-radius: 1.5rem;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      background: linear-gradient(165deg, rgba(15, 22, 41, 0.96), rgba(10, 15, 28, 0.98));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      border-radius: 1.25rem;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .royal-card:hover {
-      border-color: rgba(56, 189, 248, 0.48);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 26px rgba(168, 85, 247, 0.18);
+      border-color: rgba(45, 212, 191, 0.36);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(45, 212, 191, 0.08);
     }
 
     .royal-card-emerald {
-      background: linear-gradient(160deg, rgba(12, 18, 36, 0.9), rgba(6, 7, 13, 0.97));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(168, 85, 247, 0.18);
-      border-radius: 1.5rem;
+      background: linear-gradient(165deg, rgba(13, 27, 42, 0.96), rgba(9, 15, 28, 0.98));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(45, 212, 191, 0.08);
+      border-radius: 1.25rem;
     }
 
     .royal-card-sky {
-      background: linear-gradient(160deg, rgba(18, 13, 36, 0.9), rgba(6, 7, 13, 0.97));
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(168, 85, 247, 0.38);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(56, 189, 248, 0.18);
-      border-radius: 1.5rem;
+      background: linear-gradient(165deg, rgba(18, 25, 48, 0.96), rgba(10, 15, 28, 0.98));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(15, 138, 122, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(15, 138, 122, 0.08);
+      border-radius: 1.25rem;
     }
 
     .electric-code-box {
       position: relative;
-      background: linear-gradient(155deg, rgba(8, 9, 18, 0.95), rgba(16, 10, 30, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 1.25rem;
+      background: rgba(7, 11, 20, 0.94);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 1rem;
       overflow: hidden;
-      animation: sparkPulse 3.2s ease-in-out infinite;
-    }
-
-    .electric-code-box::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        115deg,
-        transparent 25%,
-        rgba(56, 189, 248, 0.12) 45%,
-        rgba(168, 85, 247, 0.18) 55%,
-        transparent 75%
-      );
-      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
 
     .electric-code-track {
       display: flex;
       flex-direction: column;
-      animation: codeScrollVertical 14s linear infinite;
+      animation: codeScrollVertical 16s linear infinite;
     }
 
     .electric-code-line {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.65;
       white-space: pre;
-      animation: codeLineFlash 2.6s ease-in-out infinite;
     }
 
     .login-hologram-shell {
       position: relative;
-      border-radius: 2rem;
+      border-radius: 1.75rem;
       padding: 1.5px;
       background: conic-gradient(
         from var(--volt-angle),
-        #fbbf24 0%,
-        #a855f7 28%,
-        #38bdf8 55%,
-        #fde047 80%,
-        #fbbf24 100%
+        rgba(45, 212, 191, 0.75) 0%,
+        rgba(15, 138, 122, 0.75) 35%,
+        rgba(245, 158, 11, 0.65) 65%,
+        rgba(45, 212, 191, 0.75) 100%
       );
-      animation: spinVoltRing 7.5s linear infinite;
+      animation: spinVoltRing 10s linear infinite;
       box-shadow:
-        0 30px 85px -15px rgba(0, 0, 0, 0.95),
-        0 0 38px rgba(251, 191, 36, 0.24),
-        0 0 38px rgba(168, 85, 247, 0.24);
+        0 25px 65px -15px rgba(0, 0, 0, 0.8),
+        0 0 32px rgba(45, 212, 191, 0.12);
       transform-style: preserve-3d;
-      transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+      transition: transform 0.16s ease-out;
     }
 
     .login-hologram-inner {
       position: relative;
-      border-radius: calc(2rem - 1.5px);
-      background: radial-gradient(
-        circle at 50% 0%,
-        rgba(25, 16, 48, 0.94) 0%,
-        rgba(9, 11, 22, 0.98) 62%,
-        rgba(5, 5, 8, 1) 100%
-      );
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      border-radius: calc(1.75rem - 1.5px);
+      background: linear-gradient(170deg, rgba(15, 22, 41, 0.97), rgba(7, 11, 20, 0.99));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       overflow: hidden;
     }
 
@@ -264,9 +205,9 @@
       inset: 0;
       pointer-events: none;
       background: radial-gradient(
-        380px circle at var(--spot-x, 50%) var(--spot-y, 20%),
-        rgba(168, 85, 247, 0.22),
-        rgba(56, 189, 248, 0.15) 45%,
+        340px circle at var(--spot-x, 50%) var(--spot-y, 15%),
+        rgba(45, 212, 191, 0.13),
+        rgba(15, 138, 122, 0.08) 45%,
         transparent 75%
       );
       z-index: 1;
@@ -278,108 +219,170 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 82% 75% at 50% 50%, #000 35%, transparent 100%);
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
     }
 
     .aurora-orb {
       position: fixed;
       border-radius: 9999px;
-      filter: blur(135px);
+      filter: blur(130px);
       pointer-events: none;
       z-index: 0;
+      opacity: 0.65;
     }
 
     .aurora-violet {
-      width: 31rem;
-      height: 31rem;
+      width: 28rem;
+      height: 28rem;
       top: -9rem;
       right: -7rem;
-      background: rgba(168, 85, 247, 0.24);
-      animation: auroraMoveA 13s ease-in-out infinite;
+      background: rgba(15, 138, 122, 0.18);
+      animation: auroraMoveA 14s ease-in-out infinite;
     }
 
     .aurora-electric {
-      width: 33rem;
-      height: 33rem;
+      width: 30rem;
+      height: 30rem;
       bottom: -9rem;
       left: -8rem;
-      background: rgba(56, 189, 248, 0.24);
-      animation: auroraMoveB 15s ease-in-out infinite;
+      background: rgba(14, 165, 233, 0.18);
+      animation: auroraMoveB 16s ease-in-out infinite;
     }
 
     .royal-gradient-text {
-      background: linear-gradient(125deg, #fef08a 0%, #fbbf24 28%, #c084fc 58%, #38bdf8 100%);
+      background: linear-gradient(120deg, #f8fafc 0%, #7dd3fc 42%, #818cf8 78%, #fde68a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-size: 200% auto;
+      background-size: 180% auto;
     }
 
-    .gold-shimmer-btn {
-      position: relative;
-      overflow: hidden;
-    }
-
+    .gold-shimmer-btn { position: relative; overflow: hidden; }
     .gold-shimmer-btn::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      top: 0; left: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
       transform: translateX(130%) skewX(-22deg);
     }
+    .gold-shimmer-btn:hover::after { animation: shimmerSweep 0.8s ease-in-out; }
 
-    .gold-shimmer-btn:hover::after {
-      animation: shimmerSweep 0.85s ease-in-out;
-    }
-
-    .orbit-cw {
-      transform-origin: 70px 70px;
-      animation: orbitClockwise 14s linear infinite;
-    }
-
-    .orbit-ccw {
-      transform-origin: 70px 70px;
-      animation: orbitCounterClockwise 9.5s linear infinite;
-    }
-
-    .animate-float-slow {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
-
-    .animate-shake-invalid {
-      animation: shakeInvalid 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-
-    .animate-panel-in {
-      animation: fadeUpIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .orbit-cw { transform-origin: 70px 70px; animation: orbitClockwise 16s linear infinite; }
+    .orbit-ccw { transform-origin: 70px 70px; animation: orbitCounterClockwise 11s linear infinite; }
+    .animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+    .animate-shake-invalid { animation: shakeInvalid 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .animate-panel-in { animation: fadeUpIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .verification-laser {
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #a855f7, #38bdf8, #e879f9, transparent);
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.85), 0 0 28px rgba(56, 189, 248, 0.8);
+      left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #2dd4bf, #0f8a7a, #2dd4bf, transparent);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.75);
       animation: laserScan 0.75s ease-in-out infinite;
     }
 
-    .belt-dash-anim {
-      animation: beltTicks 0.75s linear infinite;
+    .belt-dash-anim { animation: beltTicks 0.75s linear infinite; }
+    .belt-paused .belt-dash-anim { animation-play-state: paused; }
+
+    input, select, textarea {
+      color: #f8fafc !important;
+      background-color: #090e1c !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+    }
+    input::placeholder, textarea::placeholder { color: #94a3b8 !important; }
+    input:focus, select:focus, textarea:focus {
+      border-color: #2dd4bf !important;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16) !important;
+      outline: none !important;
+    }
+    select option {
+      background-color: #131d2b;
+      color: #f8fafc;
     }
 
-    .belt-paused .belt-dash-anim {
-      animation-play-state: paused;
+    @media (max-width: 640px) {
+      .royal-card, .royal-card-emerald, .royal-card-sky { border-radius: 1rem; }
+      .login-hologram-shell { border-radius: 1.35rem; transform: none !important; }
+      .login-hologram-inner { border-radius: calc(1.35rem - 1.5px); padding: 1.5rem 1.25rem !important; }
+      header nav { padding-bottom: 0.65rem; gap: 0.45rem; }
+      .member-tab-btn, .admin-slide-btn {
+        min-height: 40px;
+        padding: 0.5rem 0.85rem !important;
+        font-size: 0.78rem !important;
+      }
+      button { min-height: 40px; }
+      table { font-size: 0.75rem; }
+      th, td {
+        padding: 0.6rem 0.5rem !important;
+        white-space: nowrap;
+      }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style id="batu-theme">
+body,button,input,select,textarea{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif}
+body{background:#0d1520}
+#neural-canvas,.obsidian-grid,.aurora-orb,.electric-code-box,.login-spotlight,#login-card-inner>.absolute.w-5{display:none!important}
+.royal-card{background:#131d2b!important;box-shadow:none!important;border-color:#243246!important;transform:none!important}
+
+/* login */
+#login-view:not(.hidden){display:grid;grid-template-columns:minmax(420px,44%) 1fr;grid-template-rows:1fr auto auto 1fr;padding:0;background:#f6f9fc;color:#14233b;perspective:none!important}
+#login-view>div:first-of-type{grid-column:1;grid-row:2;justify-self:center;background:#e6f5f2!important;border-color:#bfe5de!important;margin:0 0 16px}
+#login-view>div:first-of-type *{color:#0f6b60!important}
+#login-card{grid-column:1;grid-row:3;justify-self:center;width:calc(100% - 48px);max-width:460px;transform:none!important;background:none!important;box-shadow:none!important;padding:0!important}
+#login-card::before,#login-card::after{display:none!important}
+#login-card-inner{background:#fff!important;border-radius:32px;box-shadow:0 18px 50px rgba(20,35,59,.10)}
+#login-view h1{background:none!important;-webkit-text-fill-color:#14233b;color:#14233b}
+#login-view form label,#login-view form label *,#login-view p,#login-card .text-sky-300{color:#4a5b73}
+#login-view #id-input{background:#eef3fd!important;color:#14233b!important;border-color:#dbe4f3}
+#login-view .blur{display:none}
+#login-view button[type=submit]{background:linear-gradient(90deg,#0f766e,#2bb5a1)!important;color:#fff!important;box-shadow:0 10px 24px rgba(15,118,110,.25)}
+#login-view #login-error{color:#b42318;background:#fef1f0}
+#login-view .text-amber-200{color:#0f766e!important;background:#e6f5f2;border-color:#bfe5de;box-shadow:none}
+#verify-overlay p{color:#fff!important}
+#bx-hero{grid-column:2;grid-row:1/-1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px;color:#fff;
+ background:radial-gradient(circle at 50% 45%,#1d8c7e,#0c3f46 55%,#0b1b2b);border-radius:0 46% 46% 0/0 50% 50% 0;box-shadow:12px 0 0 #9fdcd1,26px 0 0 #dcf3ef}
+#bx-hero>.relative{transform:scale(2);margin:70px 0}
+#bx-hero .bx-brand{position:absolute;top:48px;left:48px;text-align:left;line-height:1.2}
+#bx-hero .bx-brand strong{display:block;font-size:52px}
+#bx-hero .bx-tag{color:#fff;font-size:22px;font-weight:600;text-align:center;margin:0;border-bottom:4px solid #2dd4bf;padding-bottom:10px}
+@media(max-width:900px){
+ #login-view:not(.hidden){display:flex;flex-direction:column;justify-content:flex-start}
+ #bx-hero{order:-1;width:100%;padding:20px 16px 56px;gap:8px;border-radius:0 0 50% 50%/0 0 48px 48px;box-shadow:0 8px 0 #9fdcd1}
+ #bx-hero .bx-brand{position:static;text-align:center}#bx-hero .bx-brand strong{font-size:32px}
+ #bx-hero>.relative{transform:none;margin:0}#bx-hero .bx-tag{display:none}
+ #login-view>div:first-of-type{margin:22px 12px 14px}
+ #login-card{margin-bottom:24px;width:calc(100% - 24px)}
+}
+
+/* workspace */
+#workspace-view>header{background:#0f1826!important;border-color:#223047}
+#bx-welcome{margin:20px 24px 0;padding:22px 26px;border-radius:18px;background:linear-gradient(110deg,#0d4a45,#128575);color:#fff}
+#bx-welcome h2{margin:0;font-size:clamp(20px,3vw,30px);font-weight:700}
+#bx-welcome p{margin:4px 0 0;color:#d7f5ef}
+#bx-side{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#111a27;border-bottom:1px solid #223047}
+#bx-side>*{display:flex;gap:8px;margin:0!important;padding:0!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+#bx-side>.hidden,#bx-side button.hidden{display:none!important}
+#bx-side button{flex-shrink:0;background:transparent!important;color:#b7c4d8!important;border:0!important;box-shadow:none!important;border-radius:10px;font-size:15px;padding:12px 14px}
+#bx-side button:hover{background:#1a2738!important;color:#fff!important}
+#bx-side button[class*="from-sky-500"]{background:#123b3b!important;color:#7ef0dc!important;box-shadow:inset -4px 0 #2dd4bf!important}
+#workspace-view input,#workspace-view select,#workspace-view textarea{background:#0d1520!important;color:#f8fafc!important;border-color:#2b3b52!important}
+#workspace-view input:focus,#workspace-view select:focus,#workspace-view textarea:focus{border-color:#2dd4bf!important}
+:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
+@media(min-width:1024px){
+ #workspace-view:not(.hidden){display:block;padding-left:260px}
+ #bx-side{position:fixed;left:0;top:0;bottom:0;width:260px;flex-direction:column;overflow-y:auto;padding:22px 14px;z-index:45;border:0;border-right:1px solid #223047}
+ #bx-side::before{content:"Brainx Team";font-size:22px;font-weight:700;color:#fff;text-align:center;padding:14px;margin-bottom:12px;border-radius:14px;background:linear-gradient(120deg,#0d5a52,#128575);direction:ltr}
+ #bx-side>*{flex-direction:column}
+ #bx-side button{width:100%;justify-content:flex-start}
+}
+</style>
 </head>
-<body class="selection:bg-purple-600 selection:text-white">
+<body class="selection:bg-sky-500 selection:text-white">
   <canvas id="neural-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
   <div class="obsidian-grid"></div>
   <div class="aurora-orb aurora-violet"></div>
@@ -387,7 +390,7 @@
 
   <div
     id="royal-toast"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl border border-purple-400/50 bg-[#090914]/95 backdrop-blur-xl text-sky-200 text-sm font-bold shadow-[0_12px_35px_rgba(0,0,0,0.9)] items-center gap-2.5 max-w-[92vw]"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl border border-sky-400/45 bg-[#131d2b]/95 backdrop-blur-xl text-sky-200 text-sm font-bold shadow-[0_12px_35px_rgba(0,0,0,0.9)] items-center gap-2.5 max-w-[92vw]"
   >
     <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"></span>
     <span id="royal-toast-msg"></span>
@@ -398,13 +401,13 @@
     id="report-preview-modal"
     class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
   >
-    <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl bg-[#0b0c16] border border-purple-400/45 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 bg-[#06060d] border-b border-purple-400/25 flex flex-wrap items-center justify-between gap-3">
+    <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl bg-[#131d2b] border border-indigo-400/45 shadow-[0_25px_70px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#111a27] border-b border-sky-400/20 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span class="text-xl">🖨️</span>
           <div>
             <h4 id="report-modal-title" class="text-sm sm:text-base font-black text-white">معاينة التقرير الرسمي</h4>
-            <p class="text-[11px] text-slate-400">اضغط طباعة واختر Save as PDF لحفظ الملف على جهازك</p>
+            <p class="text-[11px] text-slate-300">اضغط طباعة واختر Save as PDF لحفظ الملف على جهازك</p>
           </div>
         </div>
 
@@ -412,7 +415,7 @@
           <button
             id="report-modal-print-btn"
             type="button"
-            class="gold-shimmer-btn px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-sky-400 text-white text-xs sm:text-sm font-black cursor-pointer"
+            class="gold-shimmer-btn px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs sm:text-sm font-black cursor-pointer"
           >
             🖨️ طباعة / حفظ PDF
           </button>
@@ -450,80 +453,50 @@
     style="perspective: 1200px;"
   >
     <div
-      class="mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-full royal-card border border-purple-400/35 text-xs sm:text-sm text-slate-200"
+      class="mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2 rounded-full royal-card border border-sky-400/30 text-xs sm:text-sm text-slate-200"
     >
       <span class="relative flex h-2.5 w-2.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
       </span>
-      <span class="font-extrabold text-purple-200">جامعة برج العرب التكنولوجية</span>
+      <span class="font-extrabold text-slate-100">جامعة برج العرب التكنولوجية</span>
       <span class="text-purple-400/40">|</span>
       <span class="font-bold text-sky-300">تكنولوجيا المعلومات • الفرقة الثانية</span>
     </div>
 
-    <div id="login-card" class="w-full max-w-[440px] login-hologram-shell">
-      <div id="login-card-inner" class="login-hologram-inner p-7 sm:p-10">
-        <div id="login-spotlight" class="login-spotlight"></div>
-
-        <div
-          id="verify-overlay"
-          class="hidden absolute inset-0 z-30 bg-[#050508]/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
-        >
-          <div class="verification-laser"></div>
-          <div
-            class="w-16 h-16 rounded-2xl border-2 border-sky-400/75 bg-purple-500/15 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(168,85,247,0.5)] animate-pulse"
-          >
-            <svg class="w-9 h-9 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-              />
-            </svg>
-          </div>
-          <p class="text-purple-200 font-black text-lg mb-1">جاري التحقق من البيانات...</p>
-          <p id="verify-greeting" class="text-sky-300 text-sm font-bold"></p>
-        </div>
-
-        <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-purple-400/70 rounded-tr-lg pointer-events-none z-10"></div>
-        <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-sky-400/70 rounded-tl-lg pointer-events-none z-10"></div>
-        <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-sky-400/70 rounded-br-lg pointer-events-none z-10"></div>
-        <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-purple-400/70 rounded-bl-lg pointer-events-none z-10"></div>
-
-        <div class="relative z-10">
-          <div class="flex flex-col items-center text-center mb-6">
-            <div class="relative w-28 h-28 mb-3 animate-float-slow flex items-center justify-center">
+    <aside id="bx-hero">
+      <div class="bx-brand" dir="ltr"><strong>Brainx</strong><span>Graduation Project Team</span></div>
+      <div class="relative w-28 h-28 mb-3 animate-float-slow flex items-center justify-center">
               <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-purple-500/25 via-sky-400/20 to-fuchsia-400/20 blur-xl"></div>
               <svg
                 viewBox="0 0 140 140"
-                class="w-28 h-28 relative z-10 drop-shadow-[0_0_22px_rgba(168,85,247,0.45)]"
+                class="w-28 h-28 relative z-10 drop-shadow-[0_0_22px_rgba(20,160,142,0.45)]"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <defs>
                   <linearGradient id="royalRingGrad" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#C084FC" />
-                    <stop offset="50%" stop-color="#38BDF8" />
-                    <stop offset="100%" stop-color="#A855F7" />
+                    <stop offset="0%" stop-color="#5eead4" />
+                    <stop offset="50%" stop-color="#2dd4bf" />
+                    <stop offset="100%" stop-color="#14a08e" />
                   </linearGradient>
                   <linearGradient id="boltGoldGrad" x1="55" y1="30" x2="85" y2="108" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F5D0FE" />
-                    <stop offset="55%" stop-color="#A855F7" />
-                    <stop offset="100%" stop-color="#38BDF8" />
+                    <stop offset="0%" stop-color="#ccfbf1" />
+                    <stop offset="55%" stop-color="#14a08e" />
+                    <stop offset="100%" stop-color="#2dd4bf" />
                   </linearGradient>
                 </defs>
 
                 <g class="orbit-cw">
                   <circle cx="70" cy="70" r="64" stroke="url(#royalRingGrad)" stroke-width="1.4" stroke-dasharray="10 6 2 6" opacity="0.85" />
-                  <circle cx="70" cy="6" r="3" fill="#E879F9" />
-                  <circle cx="70" cy="134" r="3" fill="#38BDF8" />
+                  <circle cx="70" cy="6" r="3" fill="#99f6e4" />
+                  <circle cx="70" cy="134" r="3" fill="#2dd4bf" />
                 </g>
 
                 <g class="orbit-ccw">
-                  <circle cx="70" cy="70" r="56" stroke="rgba(56, 189, 248, 0.4)" stroke-width="1" stroke-dasharray="4 8" />
-                  <circle cx="14" cy="70" r="2.5" fill="#38BDF8" />
-                  <circle cx="126" cy="70" r="2.5" fill="#C084FC" />
+                  <circle cx="70" cy="70" r="56" stroke="rgba(45, 212, 191, 0.4)" stroke-width="1" stroke-dasharray="4 8" />
+                  <circle cx="14" cy="70" r="2.5" fill="#2dd4bf" />
+                  <circle cx="126" cy="70" r="2.5" fill="#5eead4" />
                 </g>
 
                 <polygon
@@ -534,48 +507,84 @@
                 />
                 <polygon
                   points="70,25 109,47.5 109,92.5 70,115 31,92.5 31,47.5"
-                  stroke="rgba(168, 85, 247, 0.22)"
+                  stroke="rgba(15, 138, 122, 0.22)"
                   stroke-width="1"
                 />
 
                 <path
                   d="M62 42C50 42 42 50 42 60C42 64 44 68 46 70C43 73 42 77 43 82C45 89 52 94 60 94H63V42H62Z"
-                  stroke="#C084FC"
+                  stroke="#5eead4"
                   stroke-width="2.2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  fill="rgba(168, 85, 247, 0.12)"
+                  fill="rgba(15, 138, 122, 0.12)"
                 />
                 <path
                   d="M78 42C90 42 98 50 98 60C98 64 96 68 94 70C97 73 98 77 97 82C95 89 88 94 80 94H77V42H78Z"
-                  stroke="#38BDF8"
+                  stroke="#2dd4bf"
                   stroke-width="2.2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  fill="rgba(56, 189, 248, 0.12)"
+                  fill="rgba(45, 212, 191, 0.12)"
                 />
 
-                <circle cx="51" cy="58" r="2.3" fill="#E879F9" />
-                <circle cx="51" cy="78" r="2.3" fill="#E879F9" />
-                <path d="M51 58H58M51 78H58" stroke="#C084FC" stroke-width="1.6" />
-                <circle cx="89" cy="58" r="2.3" fill="#38BDF8" />
-                <circle cx="89" cy="78" r="2.3" fill="#38BDF8" />
-                <path d="M89 58H82M89 78H82" stroke="#38BDF8" stroke-width="1.6" />
+                <circle cx="51" cy="58" r="2.3" fill="#99f6e4" />
+                <circle cx="51" cy="78" r="2.3" fill="#99f6e4" />
+                <path d="M51 58H58M51 78H58" stroke="#5eead4" stroke-width="1.6" />
+                <circle cx="89" cy="58" r="2.3" fill="#2dd4bf" />
+                <circle cx="89" cy="78" r="2.3" fill="#2dd4bf" />
+                <path d="M89 58H82M89 78H82" stroke="#2dd4bf" stroke-width="1.6" />
 
                 <path
                   d="M73 31L56 70H69L65 108L85 64H71L73 31Z"
                   fill="url(#boltGoldGrad)"
-                  stroke="#F5D0FE"
+                  stroke="#ccfbf1"
                   stroke-width="1.1"
                   stroke-linejoin="round"
                 />
               </svg>
             </div>
+      <p class="bx-tag">التاسكات والميتنجات والدرجات<br>في منصة واحدة.</p>
+    </aside>
+
+    <div id="login-card" class="w-full max-w-[440px] login-hologram-shell">
+      <div id="login-card-inner" class="login-hologram-inner p-7 sm:p-10">
+        <div id="login-spotlight" class="login-spotlight"></div>
+
+        <div
+          id="verify-overlay"
+          class="hidden absolute inset-0 z-30 bg-[#0d1520]/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center"
+        >
+          <div class="verification-laser"></div>
+          <div
+            class="w-16 h-16 rounded-2xl border-2 border-sky-400/75 bg-indigo-500/15 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(20,160,142,0.5)] animate-pulse"
+          >
+            <svg class="w-9 h-9 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              />
+            </svg>
+          </div>
+          <p class="text-slate-100 font-black text-lg mb-1">جاري التحقق من البيانات...</p>
+          <p id="verify-greeting" class="text-sky-300 text-sm font-bold"></p>
+        </div>
+
+        <div class="absolute top-3.5 right-3.5 w-5 h-5 border-t-2 border-r-2 border-purple-400/70 rounded-tr-lg pointer-events-none z-10"></div>
+        <div class="absolute top-3.5 left-3.5 w-5 h-5 border-t-2 border-l-2 border-sky-400/70 rounded-tl-lg pointer-events-none z-10"></div>
+        <div class="absolute bottom-3.5 right-3.5 w-5 h-5 border-b-2 border-r-2 border-sky-400/70 rounded-br-lg pointer-events-none z-10"></div>
+        <div class="absolute bottom-3.5 left-3.5 w-5 h-5 border-b-2 border-l-2 border-purple-400/70 rounded-bl-lg pointer-events-none z-10"></div>
+
+        <div class="relative z-10">
+          <div class="flex flex-col items-center text-center mb-6">
+            
 
             <div
               class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-[11px] font-extrabold tracking-wider mb-2 shadow-[0_0_18px_rgba(251,191,36,0.2)]"
             >
-              <span>👑 BRAINX GOLD & VOLT PORTAL</span>
+              <span>⚡ BRAINX TEAM PORTAL</span>
             </div>
 
             <h1
@@ -590,7 +599,7 @@
           </div>
 
           <div class="electric-code-box p-3 mb-6 h-24" dir="ltr">
-            <div class="flex items-center justify-between text-[10px] font-mono text-sky-300/90 pb-1.5 mb-1.5 border-b border-purple-400/20 relative z-10">
+            <div class="flex items-center justify-between text-[10px] font-mono text-sky-300/90 pb-1.5 mb-1.5 border-b border-slate-700/60 relative z-10">
               <span class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                 <span class="text-amber-200">VOLT_CORE.INO</span>
@@ -601,11 +610,11 @@
               <div class="electric-code-track">
                 <div class="electric-code-line text-sky-300">if (inductiveSensor.readMetal() == HIGH) {</div>
                 <div class="electric-code-line text-amber-300">  servoGate.triggerPulse(90, GOLD_VOLT_SURGE);</div>
-                <div class="electric-code-line text-purple-300">  lineFollower.dispatchToDumpStation();</div>
+                <div class="electric-code-line text-sky-300">  lineFollower.dispatchToDumpStation();</div>
                 <div class="electric-code-line text-cyan-300">} else { routeToPlasticBin(CONVEYOR_PWM); }</div>
                 <div class="electric-code-line text-sky-300">if (inductiveSensor.readMetal() == HIGH) {</div>
                 <div class="electric-code-line text-amber-300">  servoGate.triggerPulse(90, GOLD_VOLT_SURGE);</div>
-                <div class="electric-code-line text-purple-300">  lineFollower.dispatchToDumpStation();</div>
+                <div class="electric-code-line text-sky-300">  lineFollower.dispatchToDumpStation();</div>
                 <div class="electric-code-line text-cyan-300">} else { routeToPlasticBin(CONVEYOR_PWM); }</div>
               </div>
             </div>
@@ -613,12 +622,12 @@
 
           <form id="login-form" class="space-y-5" novalidate>
             <div>
-              <label for="id-input" class="block text-sm font-extrabold text-purple-200 mb-2.5 flex items-center justify-between">
+              <label for="id-input" class="block text-sm font-extrabold text-slate-100 mb-2.5 flex items-center justify-between">
                 <span class="flex items-center gap-2">
                   <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                   <span>ادخل الايدي الخاص بك</span>
                 </span>
-                <span class="text-[11px] text-slate-400 font-semibold">دخول الأعضاء والليدرز</span>
+                <span class="text-[11px] text-slate-300 font-semibold">دخول الأعضاء والليدرز</span>
               </label>
 
               <div class="relative group">
@@ -632,7 +641,7 @@
                     inputmode="numeric"
                     autocomplete="off"
                     placeholder="اكتب الايدي هنا..."
-                    class="w-full px-5 py-4 rounded-2xl bg-[#050508]/95 border border-purple-400/30 text-white placeholder-slate-500 text-lg sm:text-xl font-black tracking-widest text-center focus:outline-none focus:border-sky-400 transition-all"
+                    class="w-full px-5 py-4 rounded-2xl bg-[#111a27]/95 border border-sky-400/25 text-white placeholder-slate-500 text-lg sm:text-xl font-black tracking-widest text-center focus:outline-none focus:border-sky-400 transition-all"
                   />
                 </div>
               </div>
@@ -664,12 +673,12 @@
             </button>
           </form>
 
-          <div class="mt-6 pt-4 border-t border-purple-400/20 text-center space-y-1">
+          <div class="mt-6 pt-4 border-t border-slate-700/60 text-center space-y-1">
             <div class="inline-flex items-center gap-2 text-xs text-sky-300 font-bold">
               <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
               <span>مشروع التخرج • الفرقة الثانية</span>
             </div>
-            <p class="text-[11px] text-slate-400">
+            <p class="text-[11px] text-slate-300">
               نظام فرز المخلفات البلاستيكية والمعدنية باستخدام سير ناقل
             </p>
           </div>
@@ -680,11 +689,11 @@
 
   <!-- 2. WORKSPACE & ADMIN VIEW -->
   <div id="workspace-view" class="hidden relative z-10 min-h-screen flex flex-col">
-    <header class="sticky top-0 z-40 border-b border-purple-400/25 bg-[#050508]/90 backdrop-blur-2xl">
+    <header class="sticky top-0 z-40 border-b border-sky-400/20 bg-[#111a27]/92 backdrop-blur-2xl">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
           <div
-            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500/25 to-sky-500/25 border border-sky-400/45 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.22)]"
+            class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500/25 to-sky-500/25 border border-sky-400/45 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(45,212,191,0.22)]"
           >
             <span class="font-orbitron font-black text-sky-300 text-lg">BX</span>
           </div>
@@ -693,7 +702,7 @@
               <span class="font-orbitron font-extrabold text-sm sm:text-base royal-gradient-text" dir="ltr">Brainx Team</span>
               <span
                 id="header-role-pill"
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40"
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/20 text-slate-100 border border-indigo-400/40"
               ></span>
             </div>
             <p class="text-sm sm:text-base font-black text-white truncate" id="header-user-name"></p>
@@ -712,7 +721,7 @@
           <button
             id="logout-btn"
             type="button"
-            class="px-4 py-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-red-400/50 text-slate-200 hover:text-red-200 text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1.5 cursor-pointer"
+            class="px-4 py-2 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-rose-400/60 text-slate-200 hover:text-red-200 text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -727,7 +736,7 @@
         </div>
       </div>
 
-      <nav id="member-tabs-bar" class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto">
+      <nav id="member-tabs-bar" class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button
           type="button"
           data-tab="project"
@@ -761,7 +770,7 @@
           <span>التاسكات</span>
           <span
             id="member-tasks-badge"
-            class="px-2 py-0.5 rounded-full text-[11px] bg-purple-500/25 text-purple-200 border border-purple-400/40"
+            class="px-2 py-0.5 rounded-full text-[11px] bg-indigo-500/25 text-slate-100 border border-indigo-400/40"
           >0</span>
         </button>
         <button
@@ -793,7 +802,7 @@
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
               <div class="space-y-3 max-w-3xl">
                 <div class="inline-flex flex-wrap items-center gap-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-500/20 text-slate-100 border border-indigo-400/40">
                     مقترح مشروع التخرج
                   </span>
                   <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/40">
@@ -809,26 +818,26 @@
                 </h2>
 
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  فكرة المشروع ببساطة هي عمل نموذج مصغر لخط فرز آلي بيفصل البلاستيك عن المعادن لوحده. القطع بتتحرك على سير ناقل وتعدي على حساس معادن متوصل بـ <span class="text-purple-300 font-bold" dir="ltr">Arduino</span>؛ لو القطعة بلاستيك بتروح لصندوق البلاستيك، ولو معدن البوابة بتفتح وتنزلها على عربية صغيرة ماشية بنظام تتبع الخط (<span class="text-sky-300 font-bold" dir="ltr">Line Follower</span>) توصلها لمكان التفريغ وترجع تاني.
+                  فكرة المشروع ببساطة هي عمل نموذج مصغر لخط فرز آلي بيفصل البلاستيك عن المعادن لوحده. القطع بتتحرك على سير ناقل وتعدي على حساس معادن متوصل بـ <span class="text-sky-300 font-bold" dir="ltr">Arduino</span>؛ لو القطعة بلاستيك بتروح لصندوق البلاستيك، ولو معدن البوابة بتفتح وتنزلها على عربية صغيرة ماشية بنظام تتبع الخط (<span class="text-sky-300 font-bold" dir="ltr">Line Follower</span>) توصلها لمكان التفريغ وترجع تاني.
                 </p>
               </div>
 
               <div class="grid grid-cols-2 gap-3 lg:w-80 shrink-0">
-                <div class="p-4 rounded-2xl bg-[#050508]/90 border border-purple-400/25">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">اسم التيم</p>
-                  <p class="text-sm font-black text-purple-300" dir="ltr">Brainx Team</p>
+                <div class="p-4 rounded-2xl bg-[#111a27]/92 border border-sky-400/20">
+                  <p class="text-[11px] text-slate-300 font-bold mb-1">اسم التيم</p>
+                  <p class="text-sm font-black text-sky-300" dir="ltr">Brainx Team</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-[#050508]/90 border border-sky-400/25">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">عدد الأعضاء</p>
+                <div class="p-4 rounded-2xl bg-[#111a27]/92 border border-sky-400/25">
+                  <p class="text-[11px] text-slate-300 font-bold mb-1">عدد الأعضاء</p>
                   <p id="project-members-count-badge" class="text-sm font-black text-sky-300">24 عضو</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-[#050508]/90 border border-white/10">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">القسم والفرقة</p>
+                <div class="p-4 rounded-2xl bg-[#111a27]/92 border border-white/10">
+                  <p class="text-[11px] text-slate-300 font-bold mb-1">القسم والفرقة</p>
                   <p class="text-xs font-extrabold text-white">IT • الفرقة الثانية</p>
                 </div>
-                <div class="p-4 rounded-2xl bg-[#050508]/90 border border-white/10">
-                  <p class="text-[11px] text-slate-400 font-bold mb-1">ليدر التيم</p>
-                  <p class="text-xs font-extrabold text-purple-200 truncate">مازن محمد فوزي</p>
+                <div class="p-4 rounded-2xl bg-[#111a27]/92 border border-white/10">
+                  <p class="text-[11px] text-slate-300 font-bold mb-1">ليدر التيم</p>
+                  <p class="text-xs font-extrabold text-slate-100 truncate">مازن محمد فوزي</p>
                 </div>
               </div>
             </div>
@@ -838,7 +847,7 @@
           <div class="royal-card p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <span class="text-xs font-extrabold text-purple-300">خريطة التنفيذ</span>
+                <span class="text-xs font-extrabold text-sky-300">خريطة التنفيذ</span>
                 <h3 class="text-lg sm:text-xl font-black text-white">مراحل تقدم المشروع</h3>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-black bg-sky-500/15 text-sky-300 border border-sky-400/35 self-start sm:self-auto">
@@ -847,7 +856,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-sky-400/45 space-y-1.5">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-sky-400/45 space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-black text-sky-300">
                   <span>01 • الفكرة</span>
                   <span>100%</span>
@@ -858,8 +867,8 @@
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-purple-400/45 space-y-1.5">
-                <div class="flex items-center justify-between text-xs font-black text-purple-300">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-indigo-400/45 space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-black text-sky-300">
                   <span>02 • المكونات</span>
                   <span>75%</span>
                 </div>
@@ -869,7 +878,7 @@
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-sky-400/35 space-y-1.5">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-sky-400/35 space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-black text-sky-300">
                   <span>03 • السوفت</span>
                   <span>55%</span>
@@ -880,7 +889,7 @@
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-white/10 space-y-1.5">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-white/10 space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-black text-slate-300">
                   <span>04 • التجميع</span>
                   <span>30%</span>
@@ -891,7 +900,7 @@
                 </div>
               </div>
 
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-white/10 space-y-1.5">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-white/10 space-y-1.5">
                 <div class="flex items-center justify-between text-xs font-black text-slate-300">
                   <span>05 • المناقشة</span>
                   <span>قريبًا</span>
@@ -926,7 +935,7 @@
                 <button
                   id="sim-metal-btn"
                   type="button"
-                  class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/45 text-purple-200 text-xs font-extrabold transition-all cursor-pointer"
+                  class="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-purple-500/30 border border-indigo-400/45 text-slate-100 text-xs font-extrabold transition-all cursor-pointer"
                 >
                   🥫 تجربة قطعة معدن
                 </button>
@@ -942,9 +951,9 @@
 
             <div
               id="sim-status-bar"
-              class="px-4 py-3 rounded-2xl bg-[#050508]/90 border border-purple-400/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm"
+              class="px-4 py-3 rounded-2xl bg-[#111a27]/92 border border-sky-400/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm"
             >
-              <div class="flex items-center gap-2 font-extrabold text-purple-200">
+              <div class="flex items-center gap-2 font-extrabold text-slate-100">
                 <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
                 <span id="sim-status-text">السير شغال — مستني قطعة تعدي قدام حساس المعادن</span>
               </div>
@@ -953,7 +962,7 @@
               </span>
             </div>
 
-            <div id="sim-svg-wrapper" class="rounded-2xl bg-[#050508] border border-white/10 p-3 sm:p-5 overflow-x-auto">
+            <div id="sim-svg-wrapper" class="rounded-2xl bg-[#090f1d] border border-white/10 p-3 sm:p-5 overflow-x-auto no-scrollbar">
               <svg viewBox="0 0 1040 430" class="w-full min-w-[680px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="beltGrad" x1="0" y1="0" x2="1" y2="0">
@@ -962,8 +971,8 @@
                     <stop offset="100%" stop-color="#1E1B4B" />
                   </linearGradient>
                   <linearGradient id="metalChuteGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#C084FC" />
-                    <stop offset="100%" stop-color="#38BDF8" />
+                    <stop offset="0%" stop-color="#5eead4" />
+                    <stop offset="100%" stop-color="#2dd4bf" />
                   </linearGradient>
                   <linearGradient id="plasticBinGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#0284C7" />
@@ -977,7 +986,7 @@
 
                 <path
                   d="M 735 372 L 920 372 Q 945 372 945 345 L 945 290"
-                  stroke="#C084FC"
+                  stroke="#5eead4"
                   stroke-width="5"
                   stroke-dasharray="10 6"
                   fill="none"
@@ -988,11 +997,11 @@
                 </text>
 
                 <g transform="translate(885, 135)">
-                  <rect x="0" y="0" width="115" height="148" rx="12" fill="#111026" stroke="#38BDF8" stroke-width="2.5" />
-                  <rect x="14" y="16" width="87" height="18" rx="6" fill="#38BDF8" opacity="0.22" />
+                  <rect x="0" y="0" width="115" height="148" rx="12" fill="#111026" stroke="#2dd4bf" stroke-width="2.5" />
+                  <rect x="14" y="16" width="87" height="18" rx="6" fill="#2dd4bf" opacity="0.22" />
                   <text x="57" y="29" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">محطة التفريغ</text>
                   <text x="57" y="45" fill="#94A3B8" font-size="10" text-anchor="middle">(Dumping Station)</text>
-                  <path d="M57 66 L73 94 L41 94 Z" stroke="#38BDF8" stroke-width="2.2" fill="none" />
+                  <path d="M57 66 L73 94 L41 94 Z" stroke="#2dd4bf" stroke-width="2.2" fill="none" />
                   <text x="57" y="122" fill="#E2E8F0" font-size="11" font-weight="bold" text-anchor="middle">تفريغ آلي</text>
                 </g>
 
@@ -1007,51 +1016,51 @@
                     y1="166"
                     x2="605"
                     y2="166"
-                    stroke="#38BDF8"
+                    stroke="#2dd4bf"
                     stroke-width="2.5"
                     stroke-dasharray="12 12"
                     class="belt-dash-anim"
                   />
 
-                  <circle cx="101" cy="166" r="13" fill="#090A16" stroke="#C084FC" stroke-width="2" />
-                  <circle cx="609" cy="166" r="13" fill="#090A16" stroke="#C084FC" stroke-width="2" />
+                  <circle cx="101" cy="166" r="13" fill="#090A16" stroke="#5eead4" stroke-width="2" />
+                  <circle cx="609" cy="166" r="13" fill="#090A16" stroke="#5eead4" stroke-width="2" />
 
-                  <rect x="125" y="112" width="150" height="28" rx="8" fill="#090A16" stroke="#38BDF8" stroke-width="1.5" />
+                  <rect x="125" y="112" width="150" height="28" rx="8" fill="#090A16" stroke="#2dd4bf" stroke-width="1.5" />
                   <text x="200" y="130" fill="#7DD3FC" font-size="12" font-weight="bold" text-anchor="middle">
                     السير الناقل (Conveyor Belt)
                   </text>
                 </g>
 
                 <g transform="translate(175, 206)">
-                  <rect x="0" y="0" width="128" height="72" rx="10" fill="#090916" stroke="#A855F7" stroke-width="2" />
+                  <rect x="0" y="0" width="128" height="72" rx="10" fill="#090916" stroke="#14a08e" stroke-width="2" />
                   <text x="64" y="26" fill="#D8B4FE" font-size="13" font-weight="bold" text-anchor="middle">وحدة التحكم</text>
-                  <text x="64" y="45" fill="#38BDF8" font-size="13" font-weight="900" text-anchor="middle">Arduino</text>
-                  <circle cx="110" cy="58" r="4" fill="#38BDF8" />
+                  <text x="64" y="45" fill="#2dd4bf" font-size="13" font-weight="900" text-anchor="middle">Arduino</text>
+                  <circle cx="110" cy="58" r="4" fill="#2dd4bf" />
                   <text x="58" y="62" fill="#94A3B8" font-size="10" text-anchor="middle">تحكم ذكي</text>
                 </g>
 
                 <g transform="translate(332, 86)">
-                  <rect x="-22" y="-34" width="144" height="28" rx="8" fill="#1A102E" stroke="#C084FC" stroke-width="1.5" />
+                  <rect x="-22" y="-34" width="144" height="28" rx="8" fill="#1A102E" stroke="#5eead4" stroke-width="1.5" />
                   <text x="50" y="-16" fill="#E9D5FF" font-size="11.5" font-weight="bold" text-anchor="middle">
                     حساس كشف المعادن (Sensor)
                   </text>
                   <rect x="34" y="12" width="32" height="50" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="2" />
-                  <polygon points="36,62 64,62 78,84 22,84" fill="#38BDF8" opacity="0.28" class="sensor-beam" />
+                  <polygon points="36,62 64,62 78,84 22,84" fill="#2dd4bf" opacity="0.28" class="sensor-beam" />
                 </g>
 
                 <g transform="translate(432, 92)">
-                  <rect x="-15" y="-34" width="126" height="28" rx="8" fill="#101830" stroke="#38BDF8" stroke-width="1.5" />
+                  <rect x="-15" y="-34" width="126" height="28" rx="8" fill="#101830" stroke="#2dd4bf" stroke-width="1.5" />
                   <text x="48" y="-16" fill="#7DD3FC" font-size="11.5" font-weight="bold" text-anchor="middle">
                     بوابة سيرفو (Servo Gate)
                   </text>
-                  <rect x="34" y="12" width="28" height="24" rx="5" fill="#1E1B4B" stroke="#C084FC" stroke-width="1.8" />
+                  <rect x="34" y="12" width="28" height="24" rx="5" fill="#1E1B4B" stroke="#5eead4" stroke-width="1.8" />
                   <line
                     id="servo-gate-flap"
                     x1="48"
                     y1="36"
                     x2="48"
                     y2="58"
-                    stroke="#38BDF8"
+                    stroke="#2dd4bf"
                     stroke-width="5"
                     stroke-linecap="round"
                     style="transform-origin: 48px 36px; transition: transform 0.35s ease;"
@@ -1074,41 +1083,41 @@
                   stroke-width="10"
                   stroke-linecap="round"
                 />
-                <rect x="635" y="162" width="132" height="26" rx="8" fill="#1A102E" stroke="#C084FC" stroke-width="1.4" />
+                <rect x="635" y="162" width="132" height="26" rx="8" fill="#1A102E" stroke="#5eead4" stroke-width="1.4" />
                 <text x="701" y="179" fill="#E9D5FF" font-size="11" font-weight="bold" text-anchor="middle">
                   مسار المعادن (Metal Chute)
                 </text>
 
                 <g id="line-follower-cart" transform="translate(650, 246)" style="transition: transform 0.9s ease-in-out;">
-                  <rect x="0" y="0" width="128" height="84" rx="10" fill="#161433" stroke="#A855F7" stroke-width="2.2" />
+                  <rect x="0" y="0" width="128" height="84" rx="10" fill="#161433" stroke="#14a08e" stroke-width="2.2" />
                   <text x="64" y="28" fill="#E9D5FF" font-size="12" font-weight="bold" text-anchor="middle">صندوق تجميع المعادن</text>
                   <text x="64" y="46" fill="#CBD5E1" font-size="10.5" text-anchor="middle">عربة تتبع الخط (Line Follower)</text>
-                  <text x="64" y="64" fill="#38BDF8" font-size="10.5" font-weight="bold" text-anchor="middle">متنقل تلقائيًا</text>
-                  <circle cx="24" cy="92" r="12" fill="#050508" stroke="#38BDF8" stroke-width="3" />
-                  <circle cx="104" cy="92" r="12" fill="#050508" stroke="#38BDF8" stroke-width="3" />
+                  <text x="64" y="64" fill="#2dd4bf" font-size="10.5" font-weight="bold" text-anchor="middle">متنقل تلقائيًا</text>
+                  <circle cx="24" cy="92" r="12" fill="#050508" stroke="#2dd4bf" stroke-width="3" />
+                  <circle cx="104" cy="92" r="12" fill="#050508" stroke="#2dd4bf" stroke-width="3" />
                 </g>
 
                 <g id="sim-test-item" class="hidden" filter="url(#softGlow)">
-                  <rect id="sim-item-box" x="-16" y="-14" width="32" height="22" rx="7" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2" />
+                  <rect id="sim-item-box" x="-16" y="-14" width="32" height="22" rx="7" fill="#2dd4bf" stroke="#FFFFFF" stroke-width="2" />
                   <text id="sim-item-label" x="0" y="1" fill="#050608" font-size="10" font-weight="900" text-anchor="middle">P</text>
                 </g>
               </svg>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-xl bg-[#050508]/90 border border-white/10">
-                <span class="font-black text-purple-300">1.</span>
+              <div class="p-3.5 rounded-xl bg-[#111a27]/92 border border-white/10">
+                <span class="font-black text-sky-300">1.</span>
                 <span class="text-slate-200 font-semibold">وضع القطعة (بلاستيك أو معدن) على بداية السير الناقل.</span>
               </div>
-              <div class="p-3.5 rounded-xl bg-[#050508]/90 border border-white/10">
-                <span class="font-black text-purple-300">2.</span>
+              <div class="p-3.5 rounded-xl bg-[#111a27]/92 border border-white/10">
+                <span class="font-black text-sky-300">2.</span>
                 <span class="text-slate-200 font-semibold">حساس المعادن بيكتشف نوع القطعة ويبعت إشارة للـ Arduino.</span>
               </div>
-              <div class="p-3.5 rounded-xl bg-[#050508]/90 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-[#111a27]/92 border border-white/10">
                 <span class="font-black text-sky-300">3.</span>
                 <span class="text-slate-200 font-semibold">لو بلاستيك، البوابة بتوجهها مباشرة لصندوق البلاستيك.</span>
               </div>
-              <div class="p-3.5 rounded-xl bg-[#050508]/90 border border-white/10">
+              <div class="p-3.5 rounded-xl bg-[#111a27]/92 border border-white/10">
                 <span class="font-black text-cyan-300">4.</span>
                 <span class="text-slate-200 font-semibold">لو معدن، بتكمل لعربية تتبع الخط وتروح لمحطة التفريغ.</span>
               </div>
@@ -1117,8 +1126,8 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="royal-card p-6 space-y-3">
-              <div class="flex items-center gap-2.5 text-purple-300">
-                <span class="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center font-black">⚠️</span>
+              <div class="flex items-center gap-2.5 text-sky-300">
+                <span class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-sky-400/30 flex items-center justify-center font-black">⚠️</span>
                 <h3 class="text-lg font-black text-white">المشكلة اللي بنحلها</h3>
               </div>
               <p class="text-slate-300 text-sm leading-relaxed">
@@ -1137,8 +1146,8 @@
             </div>
 
             <div class="royal-card p-6 space-y-3">
-              <div class="flex items-center gap-2.5 text-purple-300">
-                <span class="w-8 h-8 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center font-black">🎯</span>
+              <div class="flex items-center gap-2.5 text-sky-300">
+                <span class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-sky-400/30 flex items-center justify-center font-black">🎯</span>
                 <h3 class="text-lg font-black text-white">أهداف المشروع</h3>
               </div>
               <ul class="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside marker:text-sky-400">
@@ -1156,7 +1165,7 @@
                 <h3 class="text-lg font-black text-white">خطوات التنفيذ</h3>
               </div>
               <p class="text-slate-300 text-sm leading-relaxed">
-                المشروع مكون من سير ناقل رئيسي وحساس كشف معادن وبوابة بتتحرك بموتور سيرفو متوصلين بـ <span class="text-purple-300 font-bold" dir="ltr">Arduino</span>. البلاستيك بيتوجه لصندوقه، والمعدن بيكمل على مجرى مائل ينزل جوه عربية تتبع الخط اللي بتوصله لمحطة التفريغ وترجع مكانها تاني.
+                المشروع مكون من سير ناقل رئيسي وحساس كشف معادن وبوابة بتتحرك بموتور سيرفو متوصلين بـ <span class="text-sky-300 font-bold" dir="ltr">Arduino</span>. البلاستيك بيتوجه لصندوقه، والمعدن بيكمل على مجرى مائل ينزل جوه عربية تتبع الخط اللي بتوصله لمحطة التفريغ وترجع مكانها تاني.
               </p>
             </div>
           </div>
@@ -1169,7 +1178,7 @@
           >
             <div class="flex items-center gap-3.5">
               <div
-                class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-2xl shrink-0"
+                class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-2xl shrink-0"
               >
                 💬
               </div>
@@ -1191,11 +1200,11 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">سجل حضورك في الميتنجات</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  حالة الحضور والغياب الخاصة بـ <span id="meeting-owner-name" class="text-purple-300 font-bold"></span>.
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  حالة الحضور والغياب الخاصة بـ <span id="meeting-owner-name" class="text-sky-300 font-bold"></span>.
                 </p>
               </div>
-              <span class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs font-extrabold self-start sm:self-auto">
+              <span class="px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-sky-400/30 text-slate-100 text-xs font-extrabold self-start sm:self-auto">
                 سجلك الشخصي
               </span>
             </div>
@@ -1207,7 +1216,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">مواعيد الميتنجات الجاية</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
                   المواعيد اللي بيحددها الليدرز أو المشرفة للتيم بالعداد التنازلي.
                 </p>
               </div>
@@ -1229,8 +1238,8 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">درجاتك وتقييمك في المشروع</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                  الدرجة المسجلة لحساب <span id="grades-owner-name" class="text-purple-300 font-bold"></span>.
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                  الدرجة المسجلة لحساب <span id="grades-owner-name" class="text-sky-300 font-bold"></span>.
                 </p>
               </div>
               <span class="px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-extrabold self-start sm:self-auto">
@@ -1248,14 +1257,14 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">التاسكات المطلوبة منك</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
                   التاسكات العامة للتيم، أو تاسكات تيم السوفت والهارد، أو تاسكات خاصة بيك.
                 </p>
               </div>
               <button
                 id="refresh-member-tasks-btn"
                 type="button"
-                class="px-4 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 text-xs font-extrabold transition-all cursor-pointer self-start sm:self-auto"
+                class="px-4 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-sky-400/30 text-slate-100 text-xs font-extrabold transition-all cursor-pointer self-start sm:self-auto"
               >
                 🔄 تحديث التاسكات
               </button>
@@ -1271,12 +1280,12 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">أعضاء Brainx Team</h3>
-                <p id="members-directory-subtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p id="members-directory-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1">
                   كل أعضاء الفريق (24 عضو) وتقسيمهم بين تيم السوفت وير وتيم الهارد وير.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                <span id="members-directory-count-badge" class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs font-extrabold">
+                <span id="members-directory-count-badge" class="px-3 py-1 rounded-full bg-indigo-500/15 border border-sky-400/30 text-slate-100 text-xs font-extrabold">
                   24 عضو
                 </span>
               </div>
@@ -1287,7 +1296,7 @@
                 id="dir-filter-all-btn"
                 type="button"
                 data-dir-filter="all"
-                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-500 to-sky-400 text-white transition-all cursor-pointer"
+                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-indigo-500 text-white transition-all cursor-pointer"
               >
                 الكل (24)
               </button>
@@ -1301,7 +1310,7 @@
               <button
                 type="button"
                 data-dir-filter="hard"
-                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 transition-all cursor-pointer"
+                class="dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-500/15 hover:bg-indigo-500/25 border border-sky-400/30 text-slate-100 transition-all cursor-pointer"
               >
                 🔧 تيم الهارد وير
               </button>
@@ -1342,30 +1351,30 @@
 
               <form id="leader-add-task-form" class="space-y-4">
                 <div>
-                  <label for="leader-task-title" class="block text-xs font-extrabold text-purple-200 mb-1.5">عنوان التاسك</label>
+                  <label for="leader-task-title" class="block text-xs font-extrabold text-slate-100 mb-1.5">عنوان التاسك</label>
                   <input
                     type="text"
                     id="leader-task-title"
                     required
                     placeholder="اكتب اسم التاسك..."
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
                 <div>
-                  <label for="leader-task-target" class="block text-xs font-extrabold text-purple-200 mb-1.5">التاسك لمين؟</label>
+                  <label for="leader-task-target" class="block text-xs font-extrabold text-slate-100 mb-1.5">التاسك لمين؟</label>
                   <select
                     id="leader-task-target"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                   ></select>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="leader-task-priority" class="block text-xs font-extrabold text-purple-200 mb-1.5">الأهمية</label>
+                    <label for="leader-task-priority" class="block text-xs font-extrabold text-slate-100 mb-1.5">الأهمية</label>
                     <select
                       id="leader-task-priority"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                     >
                       <option value="عالية">عالية</option>
                       <option value="متوسطة" selected>متوسطة</option>
@@ -1374,30 +1383,30 @@
                   </div>
 
                   <div>
-                    <label for="leader-task-deadline" class="block text-xs font-extrabold text-purple-200 mb-1.5">آخر ميعاد للتسليم</label>
+                    <label for="leader-task-deadline" class="block text-xs font-extrabold text-slate-100 mb-1.5">آخر ميعاد للتسليم</label>
                     <input
                       type="text"
                       id="leader-task-deadline"
                       placeholder="مثال: 05/12/2026"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label for="leader-task-desc" class="block text-xs font-extrabold text-purple-200 mb-1.5">تفاصيل المطلوب</label>
+                  <label for="leader-task-desc" class="block text-xs font-extrabold text-slate-100 mb-1.5">تفاصيل المطلوب</label>
                   <textarea
                     id="leader-task-desc"
                     rows="3"
                     required
                     placeholder="اشرح المطلوب تنفيذه في التاسك..."
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-purple-500 to-sky-400 text-white font-black text-sm shadow-[0_10px_25px_rgba(168,85,247,0.3)] hover:from-purple-400 hover:to-sky-300 transition-all cursor-pointer"
+                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-black text-sm shadow-[0_10px_25px_rgba(20,160,142,0.3)] hover:from-purple-400 hover:to-sky-300 transition-all cursor-pointer"
                 >
                   🚀 نشر التاسك للتيم
                 </button>
@@ -1435,9 +1444,9 @@
 
       <!-- ADMIN COMMAND DASHBOARD -->
       <div id="admin-workspace" class="hidden animate-panel-in space-y-6">
-        <div class="royal-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 border border-purple-400/40">
+        <div class="royal-card p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 border border-indigo-400/40">
           <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-black">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-slate-100 text-xs font-black">
               <span id="admin-banner-badge">👑 لوحة تحكم الأدمن</span>
             </div>
             <h2 id="admin-main-heading" class="text-2xl sm:text-3xl font-black text-white">إدارة مهام ودرجات وحضور Brainx Team</h2>
@@ -1457,7 +1466,7 @@
             <button
               id="admin-reload-data-btn"
               type="button"
-              class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/40 text-purple-200 text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-slate-100 text-xs sm:text-sm font-extrabold transition-all cursor-pointer"
             >
               🔄 تحديث البيانات
             </button>
@@ -1466,24 +1475,24 @@
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">عدد أعضاء التيم</p>
-            <p id="admin-stat-members-count" class="text-2xl sm:text-3xl font-black text-purple-300 mt-1">24</p>
+            <p class="text-xs text-slate-300 font-bold">عدد أعضاء التيم</p>
+            <p id="admin-stat-members-count" class="text-2xl sm:text-3xl font-black text-sky-300 mt-1">24</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">التاسكات الحالية</p>
+            <p class="text-xs text-slate-300 font-bold">التاسكات الحالية</p>
             <p id="admin-stat-tasks" class="text-2xl sm:text-3xl font-black text-sky-300 mt-1">0</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">حضور الميتنج المحدد</p>
+            <p class="text-xs text-slate-300 font-bold">حضور الميتنج المحدد</p>
             <p id="admin-stat-present" class="text-2xl sm:text-3xl font-black text-white mt-1">23 / 24</p>
           </div>
           <div class="royal-card p-5">
-            <p class="text-xs text-slate-400 font-bold">تيم السوفت / الهارد</p>
+            <p class="text-xs text-slate-300 font-bold">تيم السوفت / الهارد</p>
             <p id="admin-stat-tracks" class="text-lg sm:text-xl font-black text-cyan-300 mt-1.5">0 سوفت • 0 هارد</p>
           </div>
         </div>
 
-        <div class="royal-card p-2.5 flex items-center gap-2 overflow-x-auto border border-purple-400/30">
+        <div class="royal-card p-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border border-sky-400/25">
           <button
             type="button"
             data-admin-slide="tasks"
@@ -1546,21 +1555,21 @@
 
               <form id="admin-add-task-form" class="space-y-4">
                 <div>
-                  <label for="task-title" class="block text-xs font-extrabold text-purple-200 mb-1.5">عنوان التاسك</label>
+                  <label for="task-title" class="block text-xs font-extrabold text-slate-100 mb-1.5">عنوان التاسك</label>
                   <input
                     type="text"
                     id="task-title"
                     required
                     placeholder="مثال: تجهيز دائرة حساس المعادن أو كود الأردوينو"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
                 <div>
-                  <label for="task-target" class="block text-xs font-extrabold text-purple-200 mb-1.5">التاسك لمين؟</label>
+                  <label for="task-target" class="block text-xs font-extrabold text-slate-100 mb-1.5">التاسك لمين؟</label>
                   <select
                     id="task-target"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                   >
                     <option value="all">جميع أعضاء التيم (الكل)</option>
                     <option value="team:soft">💻 تيم السوفت وير بالكامل</option>
@@ -1571,10 +1580,10 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="task-priority" class="block text-xs font-extrabold text-purple-200 mb-1.5">الأهمية</label>
+                    <label for="task-priority" class="block text-xs font-extrabold text-slate-100 mb-1.5">الأهمية</label>
                     <select
                       id="task-priority"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                     >
                       <option value="عالية">عالية</option>
                       <option value="متوسطة" selected>متوسطة</option>
@@ -1583,30 +1592,30 @@
                   </div>
 
                   <div>
-                    <label for="task-deadline" class="block text-xs font-extrabold text-purple-200 mb-1.5">آخر ميعاد للتسليم</label>
+                    <label for="task-deadline" class="block text-xs font-extrabold text-slate-100 mb-1.5">آخر ميعاد للتسليم</label>
                     <input
                       type="text"
                       id="task-deadline"
                       placeholder="مثال: 05/12/2026"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label for="task-desc" class="block text-xs font-extrabold text-purple-200 mb-1.5">تفاصيل التاسك</label>
+                  <label for="task-desc" class="block text-xs font-extrabold text-slate-100 mb-1.5">تفاصيل التاسك</label>
                   <textarea
                     id="task-desc"
                     rows="3"
                     required
                     placeholder="اكتب المطلوب تنفيذه بوضوح..."
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-sky-500 text-white font-black text-sm shadow-[0_10px_25px_rgba(168,85,247,0.32)] hover:from-purple-500 hover:to-sky-400 transition-all cursor-pointer"
+                  class="gold-shimmer-btn w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 text-white font-black text-sm shadow-[0_10px_25px_rgba(20,160,142,0.32)] hover:from-purple-500 hover:to-sky-400 transition-all cursor-pointer"
                 >
                   🚀 نشر التاسك للتيم
                 </button>
@@ -1646,7 +1655,7 @@
                     id="meeting-title-input"
                     required
                     placeholder="مثال: ميتنج مراجعة كود الأردوينو والسير"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
@@ -1659,7 +1668,7 @@
                       required
                       dir="ltr"
                       placeholder="مثال: 2026-12-05 أو 05/12/2026"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold text-center focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold text-center focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -1669,7 +1678,7 @@
                       type="time"
                       id="meeting-time-input"
                       required
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                     />
                   </div>
                 </div>
@@ -1681,7 +1690,7 @@
                     id="meeting-location-input"
                     required
                     placeholder="مثال: أونلاين Google Meet أو مبنى المعامل"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-sky-400"
                   />
                 </div>
 
@@ -1691,13 +1700,13 @@
                     id="meeting-notes-input"
                     rows="2"
                     placeholder="اكتب الحاجات المطلوب تجهيزها قبل الميتنج..."
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-sky-400"
                   ></textarea>
                 </div>
 
                 <button
                   type="submit"
-                  class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm shadow-[0_10px_25px_rgba(56,189,248,0.28)] transition-all cursor-pointer"
+                  class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm shadow-[0_10px_25px_rgba(45,212,191,0.28)] transition-all cursor-pointer"
                 >
                   📢 نشر ميعاد الميتنج
                 </button>
@@ -1710,7 +1719,7 @@
                   <span class="text-xl">🗓️</span>
                   <h3 class="text-lg font-black text-white">مواعيد الميتنجات وتعديل الوقت بالدقيقة</h3>
                 </div>
-                <span id="admin-meetings-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-200 border border-purple-400/35">
+                <span id="admin-meetings-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-500/15 text-slate-100 border border-sky-400/30">
                   0 مواعيد
                 </span>
               </div>
@@ -1726,22 +1735,22 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl font-black text-white">توزيع الأعضاء على تيم السوفت وتيم الهارد</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
                   اختار العضو وحدد مكانه (سوفت وير، هارد وير، أو الاتنين مع بعض علشان يظهر في القائمتين وتوصله تاسكاتهم).
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2 text-xs font-black">
                 <span class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-200 border border-sky-400/35">💻 ليدر السوفت: محمد منير</span>
-                <span class="px-3 py-1.5 rounded-xl bg-purple-500/15 text-purple-200 border border-purple-400/35">🔧 ليدر الهارد: رزان</span>
+                <span class="px-3 py-1.5 rounded-xl bg-indigo-500/15 text-slate-100 border border-sky-400/30">🔧 ليدر الهارد: رزان</span>
               </div>
             </div>
 
             <form id="admin-track-assign-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
               <div class="md:col-span-5">
-                <label for="track-member-select" class="block text-xs font-extrabold text-purple-200 mb-1.5">اختار العضو</label>
+                <label for="track-member-select" class="block text-xs font-extrabold text-slate-100 mb-1.5">اختار العضو</label>
                 <select
                   id="track-member-select"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                 ></select>
               </div>
 
@@ -1749,7 +1758,7 @@
                 <label for="track-type-select" class="block text-xs font-extrabold text-sky-200 mb-1.5">التيم</label>
                 <select
                   id="track-type-select"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-sky-400/35 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-sky-400/35 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                 >
                   <option value="soft">💻 تيم السوفت وير (Software)</option>
                   <option value="hard">🔧 تيم الهارد وير (Hardware)</option>
@@ -1761,7 +1770,7 @@
               <div class="md:col-span-3">
                 <button
                   type="submit"
-                  class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm transition-all shadow-[0_8px_22px_rgba(56,189,248,0.28)] cursor-pointer"
+                  class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm transition-all shadow-[0_8px_22px_rgba(45,212,191,0.28)] cursor-pointer"
                 >
                   💾 حفظ التوزيع
                 </button>
@@ -1783,13 +1792,13 @@
               <div id="admin-soft-team-list" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1"></div>
             </div>
 
-            <div class="royal-card p-6 space-y-4 border border-purple-400/30">
+            <div class="royal-card p-6 space-y-4 border border-sky-400/25">
               <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div class="flex items-center gap-2">
                   <span class="text-xl">🔧</span>
-                  <h4 class="text-lg font-black text-purple-200">تيم الهارد وير (Hardware Team)</h4>
+                  <h4 class="text-lg font-black text-slate-100">تيم الهارد وير (Hardware Team)</h4>
                 </div>
-                <span id="hard-team-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-200 border border-purple-400/35">
+                <span id="hard-team-count-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-500/15 text-slate-100 border border-sky-400/30">
                   0 أعضاء
                 </span>
               </div>
@@ -1804,14 +1813,14 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h3 class="text-xl font-black text-white">تعديل الدرجات وحضور الميتنجات</h3>
-                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
                   اختار الميتنج والعضو علشان تسجل حضوره أو غيابه في الميتنج ده، وتعدل درجته الإجمالية (من 60).
                 </p>
               </div>
               <button
                 type="button"
                 onclick="printGradesAndAttendanceReport()"
-                class="px-4 py-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/40 text-purple-200 text-xs font-black transition-all cursor-pointer self-start sm:self-auto"
+                class="px-4 py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-slate-100 text-xs font-black transition-all cursor-pointer self-start sm:self-auto"
               >
                 🖨️ طباعة كشف الدرجات والحضور PDF
               </button>
@@ -1822,23 +1831,23 @@
                 <label for="record-meeting-select" class="block text-xs font-extrabold text-sky-200 mb-1.5">اختار الميتنج</label>
                 <select
                   id="record-meeting-select"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-sky-400/30 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-sky-400/30 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                 ></select>
               </div>
 
               <div class="md:col-span-2">
-                <label for="record-member-select" class="block text-xs font-extrabold text-purple-200 mb-1.5">اختار العضو</label>
+                <label for="record-member-select" class="block text-xs font-extrabold text-slate-100 mb-1.5">اختار العضو</label>
                 <select
                   id="record-member-select"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-purple-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-purple-400"
                 ></select>
               </div>
 
               <div>
-                <label for="record-attendance-select" class="block text-xs font-extrabold text-purple-200 mb-1.5">الحضور في الميتنج ده</label>
+                <label for="record-attendance-select" class="block text-xs font-extrabold text-slate-100 mb-1.5">الحضور في الميتنج ده</label>
                 <select
                   id="record-attendance-select"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-purple-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-purple-400"
                 >
                   <option value="تم الحضور">تم الحضور</option>
                   <option value="لم يتم الحضور">لم يتم الحضور</option>
@@ -1847,7 +1856,7 @@
               </div>
 
               <div>
-                <label for="record-grade-input" class="block text-xs font-extrabold text-purple-200 mb-1.5">الدرجة (من 60)</label>
+                <label for="record-grade-input" class="block text-xs font-extrabold text-slate-100 mb-1.5">الدرجة (من 60)</label>
                 <input
                   type="number"
                   id="record-grade-input"
@@ -1855,34 +1864,34 @@
                   max="60"
                   step="0.5"
                   required
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-black focus:outline-none focus:border-purple-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-black focus:outline-none focus:border-purple-400"
                 />
               </div>
 
               <div class="md:col-span-2">
-                <label for="record-note-input" class="block text-xs font-extrabold text-purple-200 mb-1.5">ملاحظة للعضو (اختياري)</label>
+                <label for="record-note-input" class="block text-xs font-extrabold text-slate-100 mb-1.5">ملاحظة للعضو (اختياري)</label>
                 <input
                   type="text"
                   id="record-note-input"
                   placeholder="مثال: التزام ممتاز في تسليم الشغل"
-                  class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-purple-400"
+                  class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-purple-400"
                 />
               </div>
 
               <div class="md:col-span-4 flex justify-end">
                 <button
                   type="submit"
-                  class="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm transition-all shadow-[0_8px_22px_rgba(56,189,248,0.28)] cursor-pointer"
+                  class="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-300 hover:to-purple-400 text-white font-black text-sm transition-all shadow-[0_8px_22px_rgba(45,212,191,0.28)] cursor-pointer"
                 >
                   💾 حفظ الحضور والدرجة
                 </button>
               </div>
             </form>
 
-            <div class="overflow-x-auto pt-2">
+            <div class="overflow-x-auto no-scrollbar pt-2">
               <table class="w-full text-right border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr class="border-b border-purple-400/25 text-purple-200">
+                  <tr class="border-b border-sky-400/20 text-slate-100">
                     <th class="py-3 px-3 font-extrabold">#</th>
                     <th class="py-3 px-3 font-extrabold">اسم العضو</th>
                     <th class="py-3 px-3 font-extrabold">الصفة والتيم</th>
@@ -1898,10 +1907,10 @@
 
         <!-- SLIDE 5: PRINT & PDF REPORTS -->
         <div id="admin-slide-reports" class="admin-slide-panel hidden animate-panel-in space-y-6">
-          <div class="royal-card p-6 sm:p-8 space-y-6 border border-purple-400/35">
+          <div class="royal-card p-6 sm:p-8 space-y-6 border border-sky-400/30">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-black mb-1.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-slate-100 text-xs font-black mb-1.5">
                   <span>🖨️ تقارير رسمية جاهزة للطباعة أو الحفظ كـ PDF</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-black text-white">تصدير كشوفات Brainx Team للدكتور المشرف ورئيس القسم</h3>
@@ -1912,7 +1921,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div class="p-6 rounded-2xl bg-[#050508]/95 border border-sky-400/35 flex flex-col justify-between gap-5">
+              <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-sky-400/35 flex flex-col justify-between gap-5">
                 <div class="space-y-2.5">
                   <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-2xl">
                     📊
@@ -1926,15 +1935,15 @@
                 <button
                   type="button"
                   onclick="printGradesAndAttendanceReport()"
-                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(56,189,248,0.25)] cursor-pointer"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(45,212,191,0.25)] cursor-pointer"
                 >
                   🖨️ معاينة وطباعة PDF
                 </button>
               </div>
 
-              <div class="p-6 rounded-2xl bg-[#050508]/95 border border-purple-400/35 flex flex-col justify-between gap-5">
+              <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-sky-400/30 flex flex-col justify-between gap-5">
                 <div class="space-y-2.5">
-                  <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-2xl">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-sky-400/30 flex items-center justify-center text-2xl">
                     💻🔧
                   </div>
                   <h4 class="text-lg font-black text-white">كشف توزيع تيم السوفت والهارد</h4>
@@ -1946,13 +1955,13 @@
                 <button
                   type="button"
                   onclick="printTeamsDistributionReport()"
-                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-400 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(168,85,247,0.25)] cursor-pointer"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-400 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(20,160,142,0.25)] cursor-pointer"
                 >
                   🖨️ معاينة وطباعة PDF
                 </button>
               </div>
 
-              <div class="p-6 rounded-2xl bg-[#050508]/95 border border-fuchsia-400/35 flex flex-col justify-between gap-5">
+              <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-fuchsia-400/35 flex flex-col justify-between gap-5">
                 <div class="space-y-2.5">
                   <div class="w-12 h-12 rounded-2xl bg-fuchsia-500/15 border border-fuchsia-400/35 flex items-center justify-center text-2xl">
                     📑
@@ -1966,7 +1975,7 @@
                 <button
                   type="button"
                   onclick="printFullProjectReport()"
-                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-sky-500 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(168,85,247,0.28)] cursor-pointer"
+                  class="gold-shimmer-btn w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-indigo-500 to-cyan-500 text-white font-black text-xs sm:text-sm shadow-[0_8px_22px_rgba(20,160,142,0.28)] cursor-pointer"
                 >
                   🖨️ معاينة وطباعة PDF
                 </button>
@@ -1995,13 +2004,13 @@
 
               <form id="super-admin-add-member-form" class="space-y-4">
                 <div>
-                  <label for="new-member-name" class="block text-xs font-extrabold text-purple-200 mb-1.5">اسم العضو بالكامل</label>
+                  <label for="new-member-name" class="block text-xs font-extrabold text-slate-100 mb-1.5">اسم العضو بالكامل</label>
                   <input
                     type="text"
                     id="new-member-name"
                     required
                     placeholder="مثال: أحمد محمد علي محمود"
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -2013,7 +2022,7 @@
                     inputmode="numeric"
                     required
                     placeholder="اكتب رقم الايدي..."
-                    class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-amber-400/35 text-white placeholder-slate-500 text-sm font-black tracking-wider text-center focus:outline-none focus:border-amber-400"
+                    class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-amber-400/35 text-white placeholder-slate-500 text-sm font-black tracking-wider text-center focus:outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -2022,7 +2031,7 @@
                     <label for="new-member-track" class="block text-xs font-extrabold text-sky-200 mb-1.5">التخصص</label>
                     <select
                       id="new-member-track"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white text-sm font-bold focus:outline-none focus:border-sky-400"
                     >
                       <option value="none">عام (لسه متحددش)</option>
                       <option value="soft">💻 تيم السوفت وير</option>
@@ -2032,12 +2041,12 @@
                   </div>
 
                   <div>
-                    <label for="new-member-badge" class="block text-xs font-extrabold text-purple-200 mb-1.5">الصفة / اللقب</label>
+                    <label for="new-member-badge" class="block text-xs font-extrabold text-slate-100 mb-1.5">الصفة / اللقب</label>
                     <input
                       type="text"
                       id="new-member-badge"
                       placeholder="اختياري (مثال: عضو)"
-                      class="w-full px-4 py-3 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-purple-400"
+                      class="w-full px-4 py-3 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:border-purple-400"
                     />
                   </div>
                 </div>
@@ -2067,7 +2076,7 @@
                   type="text"
                   id="super-roster-search"
                   placeholder="🔍 ابحث بالاسم أو الايدي..."
-                  class="w-full px-4 py-2.5 rounded-xl bg-[#050508] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#090f1d] border border-white/15 text-white placeholder-slate-500 text-xs sm:text-sm font-bold focus:outline-none focus:border-sky-400"
                 />
               </div>
 
@@ -2186,14 +2195,14 @@
       if (track === 'both') {
         return `
           <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40">💻 سوفت</span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40">🔧 هارد</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/40">🔧 هارد</span>
         `;
       }
       if (track === 'soft') {
         return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40">💻 تيم السوفت</span>`;
       }
       if (track === 'hard') {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40">🔧 تيم الهارد</span>`;
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/40">🔧 تيم الهارد</span>`;
       }
       return '';
     }
@@ -2319,7 +2328,7 @@
         } else {
           el.textContent = `⏳ باقي: ${info.text}`;
           el.className =
-            'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/45 font-mono';
+            'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/45 font-mono';
         }
       });
     }
@@ -2508,7 +2517,7 @@
         if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-red-400 shrink-0';
       } else {
         toast.className =
-          'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl border border-purple-400/50 bg-[#090914]/95 backdrop-blur-xl text-sky-200 text-sm font-bold shadow-[0_12px_35px_rgba(0,0,0,0.9)] flex items-center gap-2.5 max-w-[92vw]';
+          'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl border border-sky-400/45 bg-[#131d2b]/95 backdrop-blur-xl text-sky-200 text-sm font-bold shadow-[0_12px_35px_rgba(0,0,0,0.9)] flex items-center gap-2.5 max-w-[92vw]';
         if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
       }
 
@@ -2655,6 +2664,7 @@
     const verifyGreeting = document.getElementById('verify-greeting');
 
     loginCard.addEventListener('mousemove', (e) => {
+      if (window.matchMedia('(max-width: 640px)').matches) return;
       const rect = loginCard.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -2776,7 +2786,7 @@
         headerUserName.textContent = adminInfo.name;
         headerRolePill.textContent = adminInfo.roleLabel;
         headerRolePill.className =
-          'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40';
+          'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/20 text-slate-100 border border-indigo-400/40';
         document.getElementById('admin-banner-badge').textContent = adminInfo.bannerBadge;
         document.getElementById('admin-main-heading').textContent = adminInfo.heading;
 
@@ -2809,7 +2819,7 @@
         headerRolePill.textContent = pillParts.filter(Boolean).join(' • ');
         headerRolePill.className = isTrackLeader
           ? 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/45'
-          : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/40';
+          : 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/20 text-slate-100 border border-indigo-400/40';
 
         const leaderTabBtn = document.getElementById('leader-manage-tab-btn');
         const leaderTabLabel = document.getElementById('leader-manage-tab-label');
@@ -2847,7 +2857,7 @@
         const isRosterBtn = btn.id === 'super-admin-roster-slide-btn';
         if (isActive) {
           btn.className =
-            'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-purple-500 to-sky-400 text-white shadow-[0_6px_20px_rgba(168,85,247,0.35)]';
+            'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-[0_6px_20px_rgba(20,160,142,0.35)]';
         } else if (isRosterBtn && isSuperAdmin) {
           btn.className =
             'admin-slide-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 border border-amber-400/45 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200';
@@ -2874,8 +2884,8 @@
         const isLeaderTab = btn.dataset.tab === 'leaderManage';
         if (isActive) {
           btn.className = isLeaderTab
-            ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-sky-400 to-purple-500 text-white shadow-[0_6px_20px_rgba(56,189,248,0.32)]'
-            : 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-purple-500 to-sky-400 text-white shadow-[0_6px_20px_rgba(168,85,247,0.32)]';
+            ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-[0_6px_20px_rgba(45,212,191,0.32)]'
+            : 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-[0_6px_20px_rgba(20,160,142,0.32)]';
         } else {
           btn.className = isLeaderTab
             ? 'member-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/40'
@@ -2915,13 +2925,13 @@
       if (bannerEl) {
         bannerEl.className = isSoft
           ? 'royal-card-sky p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4'
-          : 'royal-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-purple-400/40';
+          : 'royal-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-indigo-400/40';
       }
       if (badgeEl) {
         badgeEl.textContent = isSoft ? '💻 صلاحية ليدر تيم السوفت' : '🔧 صلاحية ليدر تيم الهارد';
         badgeEl.className = isSoft
           ? 'px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-black'
-          : 'px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-black';
+          : 'px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-slate-100 text-xs font-black';
       }
       if (headingEl) {
         headingEl.textContent = isSoft
@@ -2993,7 +3003,7 @@
       if (leaderTasksListEl) {
         if (leaderRelevantTasks.length === 0) {
           leaderTasksListEl.innerHTML = `
-            <div class="p-7 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-xs sm:text-sm font-bold">
+            <div class="p-7 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-xs sm:text-sm font-bold">
               مفيش تاسكات مضافة لتيمك لحد دلوقتي. ضيف أول تاسك من الفورم اللي جنبك.
             </div>
           `;
@@ -3001,14 +3011,14 @@
           leaderTasksListEl.innerHTML = leaderRelevantTasks
             .map(
               (task) => `
-                <div class="p-4 rounded-2xl bg-[#050508]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-sm sm:text-base font-black text-white">${escapeHtml(task.title)}</span>
                       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-200 border border-sky-400/35">
                         ${escapeHtml(formatTaskTargetBadge(task.assigned_to))}
                       </span>
-                      <span class="text-[11px] text-purple-300 font-bold">
+                      <span class="text-[11px] text-sky-300 font-bold">
                         ${escapeHtml(task.priority || 'متوسطة')} • ${escapeHtml(task.deadline || 'مفتوح')}
                       </span>
                     </div>
@@ -3033,7 +3043,7 @@
       if (membersListEl) {
         if (teamMembers.length === 0) {
           membersListEl.innerHTML = `
-            <div class="col-span-full p-5 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">
+            <div class="col-span-full p-5 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-xs font-bold">
               لسه مفيش أعضاء متوزعين على تيمك من لوحة الأدمن.
             </div>
           `;
@@ -3041,13 +3051,13 @@
           membersListEl.innerHTML = teamMembers
             .map(
               (m, idx) => `
-                <div class="p-3.5 rounded-xl bg-[#050508]/95 border border-white/10 flex items-center gap-2.5">
+                <div class="p-3.5 rounded-xl bg-[#111a27]/95 border border-white/10 flex items-center gap-2.5">
                   <span class="w-7 h-7 rounded-lg bg-white/10 text-sky-300 text-xs font-black flex items-center justify-center shrink-0">
                     ${idx + 1}
                   </span>
                   <div class="min-w-0">
                     <p class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[11px] text-slate-400">${escapeHtml(m.badge || m.role)}</p>
+                    <p class="text-[11px] text-slate-300">${escapeHtml(m.badge || m.role)}</p>
                   </div>
                 </div>
               `
@@ -3153,37 +3163,37 @@
             ? 'border-sky-400/35'
             : isAbsent
             ? 'border-red-500/45'
-            : 'border-purple-400/30';
+            : 'border-sky-400/25';
 
           const badgeHtml = isAttended
             ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-sky-500/20 text-sky-200 border border-sky-400/45">✅ تم الحضور</span>`
             : isAbsent
             ? `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-red-500/20 text-red-300 border border-red-500/50">❌ لم يتم الحضور</span>`
-            : `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-purple-500/15 text-purple-200 border border-purple-400/35">⏳ قادم / لسه متسجلش</span>`;
+            : `<span class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black self-start sm:self-center shrink-0 bg-indigo-500/15 text-slate-100 border border-sky-400/30">⏳ قادم / لسه متسجلش</span>`;
 
           const cd = !m.isPrimary && m.targetMs ? formatCountdownParts(m.targetMs) : null;
           const timerHtml = cd
             ? `<div class="pt-1"><span data-meeting-countdown-ms="${m.targetMs}" class="${
                 cd.started
                   ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-sky-500/25 text-sky-200 border border-sky-400/60 animate-pulse'
-                  : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/45 font-mono'
+                  : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/45 font-mono'
               }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ باقي: ${cd.text}`}</span></div>`
             : '';
 
           return `
-            <div class="p-5 rounded-2xl bg-[#050508]/95 border ${cardBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="p-5 rounded-2xl bg-[#111a27]/95 border ${cardBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1.5">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-white/10 text-slate-200">
                     ميتنج #${idx + 1}
                   </span>
                   <span class="text-base sm:text-lg font-black text-white">${escapeHtml(m.title)}</span>
-                  <span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-200 border border-purple-400/35">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-indigo-500/15 text-slate-100 border border-sky-400/30">
                     📅 ${escapeHtml(m.date)}${m.time ? ' • ⏰ ' + escapeHtml(m.time) : ''}
                   </span>
                 </div>
                 ${timerHtml}
-                <p class="text-xs sm:text-sm text-slate-400">
+                <p class="text-xs sm:text-sm text-slate-300">
                   📍 المكان / الرابط: <span class="text-slate-200 font-bold">${escapeHtml(m.location)}</span>
                 </p>
                 ${
@@ -3213,10 +3223,10 @@
       if (upcomingListEl) {
         if (upcomingMeetings.length === 0) {
           upcomingListEl.innerHTML = `
-            <div class="col-span-full p-7 rounded-2xl bg-[#050508]/90 border border-white/10 text-center space-y-1.5">
+            <div class="col-span-full p-7 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center space-y-1.5">
               <p class="text-2xl">🗓️</p>
               <p class="text-base font-black text-white">مفيش مواعيد ميتنجات جديدة متسجلة دلوقتي</p>
-              <p class="text-xs sm:text-sm text-slate-400">أول ما يتحدد ميعاد جديد هيظهرلك هنا بالعداد التنازلي.</p>
+              <p class="text-xs sm:text-sm text-slate-300">أول ما يتحدد ميعاد جديد هيظهرلك هنا بالعداد التنازلي.</p>
             </div>
           `;
         } else {
@@ -3228,12 +3238,12 @@
                   ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
                       cd.started
                         ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-sky-500/25 text-sky-200 border border-sky-400/60 animate-pulse'
-                        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-purple-500/20 text-purple-200 border border-purple-400/45 font-mono'
+                        : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/45 font-mono'
                     }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ باقي: ${cd.text}`}</span>`
                   : '';
 
                 return `
-                <div class="p-5 rounded-2xl bg-[#050508]/95 border border-sky-400/30 flex flex-col justify-between gap-3">
+                <div class="p-5 rounded-2xl bg-[#111a27]/95 border border-sky-400/30 flex flex-col justify-between gap-3">
                   <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                       <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/35">
@@ -3241,13 +3251,13 @@
                       </span>
                       ${
                         m.time
-                          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/15 text-purple-200 border border-purple-400/35">⏰ ${escapeHtml(m.time)}</span>`
+                          ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/15 text-slate-100 border border-sky-400/30">⏰ ${escapeHtml(m.time)}</span>`
                           : ''
                       }
                     </div>
                     <h4 class="text-base sm:text-lg font-black text-white">${escapeHtml(m.title)}</h4>
                     <div class="pt-1">${countdownBadgeHtml}</div>
-                    <p class="text-xs sm:text-sm text-purple-200 font-bold">
+                    <p class="text-xs sm:text-sm text-slate-100 font-bold">
                       📍 المكان / الرابط: <span class="text-slate-200 font-semibold">${escapeHtml(m.location)}</span>
                     </p>
                     ${
@@ -3271,27 +3281,27 @@
       const pct = Math.min(100, Math.max(0, Math.round((gradeNum / 60) * 100)));
 
       gradesContentEl.innerHTML = `
-        <div class="p-6 rounded-2xl bg-[#050508]/95 border border-purple-400/35 flex flex-col justify-between">
-          <span class="text-xs font-extrabold text-purple-300">درجتك الحالية</span>
+        <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-sky-400/30 flex flex-col justify-between">
+          <span class="text-xs font-extrabold text-sky-300">درجتك الحالية</span>
           <div class="my-3">
             <span class="text-4xl font-black text-white">${gradeNum}</span>
-            <span class="text-lg font-extrabold text-purple-300"> من 60</span>
+            <span class="text-lg font-extrabold text-sky-300"> من 60</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-purple-500 to-sky-400" style="width: ${pct}%"></div>
+            <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width: ${pct}%"></div>
           </div>
         </div>
 
-        <div class="p-6 rounded-2xl bg-[#050508]/95 border border-sky-400/25 flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-sky-400/25 flex flex-col justify-between">
           <span class="text-xs font-extrabold text-sky-300">النسبة المئوية</span>
           <p class="text-4xl font-black text-sky-300 my-3">${pct}%</p>
-          <p class="text-xs text-slate-400 font-semibold">تقييم مستمر طول فترة المشروع</p>
+          <p class="text-xs text-slate-300 font-semibold">تقييم مستمر طول فترة المشروع</p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-[#050508]/95 border border-white/10 flex flex-col justify-between">
+        <div class="p-6 rounded-2xl bg-[#111a27]/95 border border-white/10 flex flex-col justify-between">
           <span class="text-xs font-extrabold text-slate-300">بيانات العضو</span>
           <p class="text-base font-black text-white my-2">${escapeHtml(memberData.name)}</p>
-          <p class="text-xs text-purple-200 font-bold">
+          <p class="text-xs text-slate-100 font-bold">
             ${memberData.note ? escapeHtml(memberData.note) : 'مفيش ملاحظات إضافية مسجلة لحد دلوقتي'}
           </p>
         </div>
@@ -3326,10 +3336,10 @@
       const listEl = document.getElementById('member-tasks-list');
       if (relevantTasks.length === 0) {
         listEl.innerHTML = `
-          <div class="col-span-full p-8 rounded-2xl bg-[#050508]/90 border border-white/10 text-center space-y-2">
+          <div class="col-span-full p-8 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center space-y-2">
             <p class="text-2xl">📭</p>
             <p class="text-base font-black text-white">مفيش تاسكات مطلوبة منك دلوقتي</p>
-            <p class="text-xs sm:text-sm text-slate-400">أول ما ينزل تاسك جديد للتيم أو لتخصصك هيظهرلك هنا علطول.</p>
+            <p class="text-xs sm:text-sm text-slate-300">أول ما ينزل تاسك جديد للتيم أو لتخصصك هيظهرلك هنا علطول.</p>
           </div>
         `;
         return;
@@ -3347,26 +3357,26 @@
             targetBadgeCls = 'bg-sky-500/20 text-sky-200 border border-sky-400/40';
           } else if (target === 'team:hard') {
             targetBadgeText = '🔧 تيم الهارد';
-            targetBadgeCls = 'bg-purple-500/20 text-purple-200 border border-purple-400/40';
+            targetBadgeCls = 'bg-indigo-500/20 text-slate-100 border border-indigo-400/40';
           } else if (target === 'team:both') {
             targetBadgeText = '⚡ السوفت والهارد';
             targetBadgeCls = 'bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40';
           } else if (target !== 'all') {
             targetBadgeText = 'تاسك خاص بيك';
-            targetBadgeCls = 'bg-purple-500/20 text-purple-200 border border-purple-400/40';
+            targetBadgeCls = 'bg-indigo-500/20 text-slate-100 border border-indigo-400/40';
           }
 
           return `
-            <div class="p-5 rounded-2xl bg-[#050508]/95 border ${
-              isDone ? 'border-sky-400/45' : 'border-purple-400/25'
+            <div class="p-5 rounded-2xl bg-[#111a27]/95 border ${
+              isDone ? 'border-sky-400/45' : 'border-sky-400/20'
             } flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2 flex-wrap">
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${targetBadgeCls}">
                     ${targetBadgeText}
                   </span>
-                  <span class="text-[11px] font-bold text-slate-400">
-                    الأهمية: <strong class="text-purple-200">${escapeHtml(task.priority || 'متوسطة')}</strong>
+                  <span class="text-[11px] font-bold text-slate-300">
+                    الأهمية: <strong class="text-slate-100">${escapeHtml(task.priority || 'متوسطة')}</strong>
                   </span>
                 </div>
 
@@ -3379,7 +3389,7 @@
               </div>
 
               <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
-                <span class="text-slate-400 font-bold">
+                <span class="text-slate-300 font-bold">
                   التسليم: <span class="text-sky-200">${escapeHtml(task.deadline || 'مفتوح')}</span>
                 </span>
 
@@ -3389,7 +3399,7 @@
                   class="px-3.5 py-1.5 rounded-xl font-extrabold transition-all cursor-pointer ${
                     isDone
                       ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40'
-                      : 'bg-white/10 hover:bg-purple-500/20 text-slate-200 hover:text-purple-200 border border-white/15'
+                      : 'bg-white/10 hover:bg-indigo-500/20 text-slate-200 hover:text-slate-100 border border-white/15'
                   }"
                 >
                   ${isDone ? '✓ خلصته' : 'علم كـ خلص'}
@@ -3437,7 +3447,7 @@
 
       if (filteredMembers.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full p-8 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-sm font-bold">
+          <div class="col-span-full p-8 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-sm font-bold">
             لسه مفيش أعضاء متسجلين في القسم ده.
           </div>
         `;
@@ -3454,7 +3464,7 @@
         let specialBadgeHtml = '';
         if (isTeamLeader) {
           specialBadgeHtml = `
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/45">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/45">
               👑 ليدر التيم
             </span>
           `;
@@ -3472,7 +3482,7 @@
           `;
         } else if (isHardLeader) {
           specialBadgeHtml = `
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-purple-500/25 text-purple-200 border border-purple-400/50">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-indigo-500/25 text-slate-100 border border-sky-400/45">
               🔧 ليدر تيم الهارد
             </span>
           `;
@@ -3486,17 +3496,17 @@
 
         const trackBadges = getTrackBadgesHtml(track);
         const borderClass = isTeamLeader
-          ? 'border-purple-400/50'
+          ? 'border-sky-400/45'
           : isSupervisor
           ? 'border-sky-400/50'
           : isSoftLeader
           ? 'border-sky-400/50'
           : isHardLeader
-          ? 'border-purple-400/50'
+          ? 'border-sky-400/45'
           : 'border-white/10';
 
         return `
-          <div class="p-4 rounded-2xl bg-[#050508]/90 border ${borderClass} flex flex-col justify-between gap-2.5">
+          <div class="p-4 rounded-2xl bg-[#111a27]/92 border ${borderClass} flex flex-col justify-between gap-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs font-black text-sky-300 shrink-0">
@@ -3504,7 +3514,7 @@
                 </span>
                 <div class="min-w-0">
                   <p class="text-sm font-extrabold text-white truncate">${escapeHtml(m.name)}</p>
-                  <p class="text-[11px] text-slate-400 font-semibold">${escapeHtml(m.role)}</p>
+                  <p class="text-[11px] text-slate-300 font-semibold">${escapeHtml(m.role)}</p>
                 </div>
               </div>
             </div>
@@ -3524,7 +3534,7 @@
         document.querySelectorAll('.dir-filter-btn').forEach((b) => {
           const active = b.dataset.dirFilter === currentDirFilter;
           b.className = active
-            ? 'dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-purple-500 to-sky-400 text-white transition-all cursor-pointer'
+            ? 'dir-filter-btn px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-indigo-500 text-white transition-all cursor-pointer'
             : 'dir-filter-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white/5 hover:bg-white/10 border border-white/15 text-slate-300 transition-all cursor-pointer';
         });
         renderMembersDirectory();
@@ -3632,17 +3642,17 @@
       if (softListEl) {
         softListEl.innerHTML =
           softMembers.length === 0
-            ? `<div class="p-6 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">مفيش أعضاء في تيم السوفت لحد دلوقتي.</div>`
+            ? `<div class="p-6 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-xs font-bold">مفيش أعضاء في تيم السوفت لحد دلوقتي.</div>`
             : softMembers
                 .map(
                   (m, idx) => `
-                  <div class="p-3.5 rounded-2xl bg-[#050508]/95 border border-sky-400/25 flex items-center justify-between gap-2">
+                  <div class="p-3.5 rounded-2xl bg-[#111a27]/95 border border-sky-400/25 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                       <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-200 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
                       <div class="min-w-0">
                         <p class="text-xs sm:text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
                         <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
-                          ${m.badge ? `<span class="text-[10px] font-extrabold text-purple-300">${escapeHtml(m.badge)}</span>` : ''}
+                          ${m.badge ? `<span class="text-[10px] font-extrabold text-sky-300">${escapeHtml(m.badge)}</span>` : ''}
                           ${m.track === 'both' ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/35">⚡ مشترك سوفت وهارد</span>` : ''}
                         </div>
                       </div>
@@ -3663,13 +3673,13 @@
       if (hardListEl) {
         hardListEl.innerHTML =
           hardMembers.length === 0
-            ? `<div class="p-6 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-xs font-bold">مفيش أعضاء في تيم الهارد لحد دلوقتي.</div>`
+            ? `<div class="p-6 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-xs font-bold">مفيش أعضاء في تيم الهارد لحد دلوقتي.</div>`
             : hardMembers
                 .map(
                   (m, idx) => `
-                  <div class="p-3.5 rounded-2xl bg-[#050508]/95 border border-purple-400/25 flex items-center justify-between gap-2">
+                  <div class="p-3.5 rounded-2xl bg-[#111a27]/95 border border-sky-400/20 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-200 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-slate-100 text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
                       <div class="min-w-0">
                         <p class="text-xs sm:text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
                         <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
@@ -3834,12 +3844,12 @@
           ? 'bg-sky-500/15 text-sky-300'
           : absent
           ? 'bg-red-500/15 text-red-300'
-          : 'bg-purple-500/15 text-purple-200';
+          : 'bg-indigo-500/15 text-slate-100';
         return `
           <tr class="hover:bg-white/[0.03]">
-            <td class="py-2.5 px-3 font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-300">${idx + 1}</td>
             <td class="py-2.5 px-3 font-extrabold text-white">${escapeHtml(eff.name)}</td>
-            <td class="py-2.5 px-3 text-xs text-purple-200 font-bold">${escapeHtml(roleLabel)}</td>
+            <td class="py-2.5 px-3 text-xs text-slate-100 font-bold">${escapeHtml(roleLabel)}</td>
             <td class="py-2.5 px-3">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeCls}">
                 ${escapeHtml(attStatus)}
@@ -3884,7 +3894,7 @@
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="p-6 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-xs text-slate-400 font-bold">
+          <div class="p-6 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-xs text-slate-300 font-bold">
             لا يوجد عضو مطابق لنتيجة البحث.
           </div>
         `;
@@ -3895,7 +3905,7 @@
         .map((m, idx) => {
           const track = getMemberTrack(m);
           return `
-            <div class="p-3.5 rounded-2xl bg-[#050508]/95 border border-white/10 hover:border-amber-400/35 flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#111a27]/95 border border-white/10 hover:border-amber-400/35 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-200 text-xs font-black flex items-center justify-center shrink-0">
                   ${idx + 1}
@@ -3908,7 +3918,7 @@
                     </span>
                     ${
                       m.badge
-                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-500/20 text-purple-200 border border-purple-400/35">${escapeHtml(m.badge)}</span>`
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500/20 text-slate-100 border border-sky-400/30">${escapeHtml(m.badge)}</span>`
                         : ''
                     }
                     ${getTrackBadgesHtml(track)}
@@ -4089,7 +4099,7 @@
       const adminTasksList = document.getElementById('admin-tasks-list');
       if (regularTasks.length === 0) {
         adminTasksList.innerHTML = `
-          <div class="p-8 rounded-2xl bg-[#050508]/90 border border-white/10 text-center text-slate-400 text-sm font-bold">
+          <div class="p-8 rounded-2xl bg-[#111a27]/92 border border-white/10 text-center text-slate-300 text-sm font-bold">
             مفيش تاسكات منشورة لحد دلوقتي. ضيف أول تاسك من الفورم اللي جنبك.
           </div>
         `;
@@ -4097,11 +4107,11 @@
         adminTasksList.innerHTML = regularTasks
           .map(
             (task) => `
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-sm sm:text-base font-black text-white">${escapeHtml(task.title)}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-500/15 text-purple-200 border border-purple-400/35">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/15 text-slate-100 border border-sky-400/30">
                       ${escapeHtml(formatTaskTargetBadge(task.assigned_to))}
                     </span>
                     <span class="text-[11px] text-sky-300 font-bold">
@@ -4134,7 +4144,7 @@
               ? `<span data-meeting-countdown-ms="${m.targetMs}" class="${
                   cd.started
                     ? 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-sky-500/20 text-sky-200 border border-sky-400/40'
-                    : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-purple-500/20 text-purple-200 border border-purple-400/40 font-mono'
+                    : 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-indigo-500/20 text-slate-100 border border-indigo-400/40 font-mono'
                 }">${cd.started ? '🟢 الميتنج بدأ دلوقتي' : `⏳ ${cd.text}`}</span>`
               : `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-white/10 text-slate-300">ميتنج أساسي</span>`;
 
@@ -4145,7 +4155,7 @@
                   <button
                     type="button"
                     onclick="adjustMeetingMinutes('${m.id}', -1)"
-                    class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-purple-500/20 border border-white/15 text-purple-200 text-xs font-black cursor-pointer"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-indigo-500/20 border border-white/15 text-slate-100 text-xs font-black cursor-pointer"
                     title="نقص دقيقة"
                   >
                     -1 د
@@ -4169,7 +4179,7 @@
               `;
 
             return `
-              <div class="p-4 rounded-2xl bg-[#050508]/95 border border-sky-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="p-4 rounded-2xl bg-[#111a27]/95 border border-sky-400/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1 min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-xs font-black text-sky-300">#${idx + 1}</span>
@@ -5050,7 +5060,7 @@
 
         nCtx.beginPath();
         nCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        nCtx.fillStyle = p.isElectric ? 'rgba(56, 189, 248, 0.55)' : 'rgba(192, 132, 252, 0.55)';
+        nCtx.fillStyle = p.isElectric ? 'rgba(56, 189, 248, 0.38)' : 'rgba(129, 140, 248, 0.36)';
         nCtx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -5064,7 +5074,7 @@
             nCtx.lineTo(q.x, q.y);
             nCtx.strokeStyle = p.isElectric
               ? `rgba(56, 189, 248, ${(0.14 * (1 - dist / 130)).toFixed(3)})`
-              : `rgba(168, 85, 247, ${(0.14 * (1 - dist / 130)).toFixed(3)})`;
+              : `rgba(99, 102, 241, ${(0.14 * (1 - dist / 130)).toFixed(3)})`;
             nCtx.lineWidth = 1;
             nCtx.stroke();
           }
@@ -5079,5 +5089,24 @@
     stepNeuralCanvas();
     syncFromSupabase();
   </script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), ws=$('workspace-view'), head=ws.querySelector('header'),
+        admin=$('admin-workspace'), name=$('header-user-name');
+  const side=document.createElement('aside'); side.id='bx-side';
+  const adminNav=document.querySelector('.admin-slide-btn').parentElement;
+  side.append($('member-tabs-bar'),adminNav); head.after(side);
+  const hi=document.createElement('section'); hi.id='bx-welcome';
+  hi.innerHTML='<h2></h2><p>نورت منصة Brainx Team، يلا نكمل المشروع سوا.</p>'; side.after(hi);
+  function sync(){
+    adminNav.classList.toggle('hidden',admin.classList.contains('hidden'));
+    const g=new Date().getHours()<12?'صباح الخير':'مساء الخير';
+    hi.firstChild.textContent=g+(name.textContent?'، '+name.textContent:'');
+  }
+  new MutationObserver(sync).observe(admin,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(sync).observe(name,{childList:true});
+  sync();
+})();
+</script>
 </body>
 </html>
